@@ -390,19 +390,20 @@ $render_card = static function ($post, $meta, $wide = false) use ($normalize_pos
       <?php endforeach; ?>
     </div>
 
-    <section class="mt-4 overflow-hidden rounded-3xl bg-brand-text px-5 py-8 text-white sm:px-8 lg:px-10 lg:py-10">
-      <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+    <section class="relative mt-4 overflow-hidden rounded-3xl haco-brand-panel border border-brand-gold/20 px-5 py-8 text-white shadow-xl sm:px-8 lg:px-10 lg:py-10">
+      <div class="pointer-events-none absolute inset-0 haco-brand-grid opacity-40" aria-hidden="true"></div>
+      <div class="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-[0.18em] text-amber-400"><?php _e('Cần tư vấn theo dự án?', 'hacoled'); ?></p>
+          <p class="text-[10px] font-black uppercase tracking-[0.18em] text-brand-gold"><?php _e('Cần tư vấn theo dự án?', 'hacoled'); ?></p>
           <h2 class="mt-2 text-2xl font-black leading-tight sm:text-3xl"><?php _e('Trao đổi trực tiếp với chuyên gia HacoLED', 'hacoled'); ?></h2>
-          <p class="mt-3 max-w-2xl text-sm leading-6 text-white/65"><?php _e('Gửi nhu cầu về kích thước, khoảng cách nhìn hoặc ngân sách để nhận cấu hình phù hợp.', 'hacoled'); ?></p>
+          <p class="mt-3 max-w-2xl text-sm leading-6 text-white/75"><?php _e('Gửi nhu cầu về kích thước, khoảng cách nhìn hoặc ngân sách để nhận cấu hình phù hợp.', 'hacoled'); ?></p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row">
-          <a href="tel:0342324488" class="inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 px-5 py-3 text-[11px] font-black uppercase tracking-wider text-amber-950 transition-colors hover:bg-white">
+          <a href="tel:0342324488" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold px-5 py-3 text-[11px] font-black uppercase tracking-wider text-amber-950 transition-colors hover:bg-white">
             <i class="ph-fill ph-phone-call" aria-hidden="true"></i>
             034.232.4488
           </a>
-          <a href="<?php echo esc_url(hacoled_managed_page_url('contact')); ?>" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-[11px] font-black uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand-text">
+          <a href="<?php echo esc_url(hacoled_managed_page_url('contact')); ?>" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-[11px] font-black uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand-red">
             <?php _e('Gửi yêu cầu', 'hacoled'); ?>
             <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
           </a>
