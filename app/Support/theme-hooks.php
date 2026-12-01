@@ -1120,12 +1120,31 @@ function hacoled_delay_third_party_scripts($html) {
     return $html;
 }
 
+/**
+ * Bỏ khối gtag.js nhập tay bị trùng khi Site Kit đã nạp Google tag (GT-…) cho cùng luồng GA4.
+ * Nạp 2 lần làm tải thêm ~190 KB JS và có thể đếm trùng page_view.
+ */
+function hacoled_dedupe_google_tags($html) {
+    if (!defined('GOOGLESITEKIT_VERSION')) {
+        return $html;
+    }
+    $ids = apply_filters('hacoled_sitekit_ga4_ids', ['G-RKC9TXVLNW']);
+    foreach ($ids as $id) {
+        $q = preg_quote($id, '#');
+        // <script async src=".../gtag/js?id=G-…"></script> + khối cấu hình gtag('config', 'G-…') ngay sau
+        $html = preg_replace('#<!--\s*Google tag \(gtag\.js\)\s*-->\s*#i', '', $html);
+        $html = preg_replace('#<script[^>]*src=["\'][^"\']*gtag/js\?id=' . $q . '[^"\']*["\'][^>]*>\s*</script>\s*#i', '', $html);
+        $html = preg_replace('#<script>(?:(?!</script>).)*gtag\(\s*[\'"]config[\'"]\s*,\s*[\'"]' . $q . '[\'"](?:(?!</script>).)*</script>\s*#is', '', $html);
+    }
+    return $html;
+}
+
 // Hook to output header scripts
 add_action('wp_head', function() {
     $scripts = get_theme_mod('hacoled_header_scripts');
     if (!empty($scripts)) {
         echo "\n<!-- Start HacoLED Header Scripts -->\n";
-        echo hacoled_delay_third_party_scripts($scripts);
+        echo hacoled_delay_third_party_scripts(hacoled_dedupe_google_tags($scripts));
         echo "\n<!-- End HacoLED Header Scripts -->\n";
     }
 }, 100);
