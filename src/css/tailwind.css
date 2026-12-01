@@ -215,7 +215,7 @@
 
 .bg-dongson {
   position: absolute;
-  background-image: url('../images/dongson.png');
+  background-image: url('../images/dongson-optimized.webp');
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -276,7 +276,7 @@
   /* top/left set dynamically by JS to center on logo */
   width: 580px;
   height: 580px;
-  background-image: url('../images/dongson.png');
+  background-image: url('../images/dongson-optimized.webp');
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -820,7 +820,7 @@
   position: absolute;
   right: -20px; top: 50%; transform: translateY(-50%);
   width: 160px; height: 160px;
-  background-image: url('../images/dongson.png');
+  background-image: url('../images/dongson-optimized.webp');
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;

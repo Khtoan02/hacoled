@@ -70,7 +70,7 @@ $insight_chips = [__('Phân tích', 'hacoled'), __('Ứng dụng', 'hacoled'), _
 
   <div class="relative flex flex-1 flex-col p-4 md:p-5">
     <div class="pointer-events-none absolute -right-14 -bottom-16 h-44 w-44 bg-contain bg-center bg-no-repeat opacity-[0.045]"
-         style="background-image: url('<?php echo esc_url($theme_uri . '/assets/images/dongson.png'); ?>'); filter: url(#to-gold-light);"></div>
+         style="background-image: url('<?php echo esc_url($theme_uri . '/assets/images/dongson-optimized.webp'); ?>'); filter: url(#to-gold-light);"></div>
 
     <div class="relative z-10 flex flex-wrap items-center gap-1.5">
       <span class="inline-flex items-center gap-1 rounded-full border border-amber-200/80 bg-amber-50/90 px-2 py-1 text-[8px] font-black uppercase tracking-wider text-amber-700">

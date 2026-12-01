@@ -79,12 +79,6 @@ function hacoled_scripts() {
             [],
             filemtime(get_template_directory() . '/assets/css/fonts.css')
         );
-        wp_enqueue_style(
-            'hacoled-font-display',
-            'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap',
-            [],
-            null
-        );
     }
 
     // Use a homepage-specific Tailwind build to avoid shipping utilities that
@@ -1095,12 +1089,43 @@ function hacoled_sanitize_raw_html($value) {
     return $value;
 }
 
+/**
+ * Trì hoãn script bên thứ ba không cần cho lần hiển thị đầu (chat Subiz, Microsoft Clarity):
+ * chỉ chạy khi khách tương tác (cuộn, chạm, bấm, rê chuột, gõ phím). Tránh để ảnh popup chat
+ * thành LCP và giảm thời gian xử lý JS trên mobile. GTM/GA giữ nguyên để không mất số liệu.
+ */
+function hacoled_delay_third_party_scripts($html) {
+    $patterns = apply_filters('hacoled_delayed_script_patterns', ['clarity.ms', 'subiz', 'sbzaccid']);
+    $count = 0;
+    $html = preg_replace_callback('#<script\b([^>]*)>(.*?)</script>#is', static function ($m) use ($patterns, &$count) {
+        $attrs = $m[1];
+        if (stripos($attrs, 'type=') !== false && !preg_match('#type=["\']?(text/javascript|module)#i', $attrs)) {
+            return $m[0]; // JSON-LD, template... giữ nguyên
+        }
+        foreach ($patterns as $p) {
+            if (stripos($m[0], $p) !== false) {
+                $count++;
+                $attrs = preg_replace('#\stype=["\'][^"\']*["\']#i', '', $attrs);
+                return '<script type="text/hacoled-delay"' . $attrs . '>' . $m[2] . '</script>';
+            }
+        }
+        return $m[0];
+    }, (string) $html);
+
+    static $loader_done = false;
+    if ($count && !$loader_done) {
+        $loader_done = true;
+        $html .= "\n<script id=\"hacoled-delay-loader\">(function(){var d=document,done=false,ev=['scroll','pointerdown','touchstart','keydown','mousemove'];function run(){if(done)return;if(d.readyState==='loading'){d.addEventListener('DOMContentLoaded',run,{once:true});return;}done=true;ev.forEach(function(e){removeEventListener(e,run,{passive:true});});d.querySelectorAll('script[type=\"text/hacoled-delay\"]').forEach(function(o){var n=d.createElement('script');for(var i=0;i<o.attributes.length;i++){var a=o.attributes[i];if(a.name!=='type')n.setAttribute(a.name,a.value);}n.text=o.text;o.parentNode.replaceChild(n,o);});}ev.forEach(function(e){addEventListener(e,run,{passive:true,once:true});});})();</script>\n";
+    }
+    return $html;
+}
+
 // Hook to output header scripts
 add_action('wp_head', function() {
     $scripts = get_theme_mod('hacoled_header_scripts');
     if (!empty($scripts)) {
         echo "\n<!-- Start HacoLED Header Scripts -->\n";
-        echo $scripts;
+        echo hacoled_delay_third_party_scripts($scripts);
         echo "\n<!-- End HacoLED Header Scripts -->\n";
     }
 }, 100);
@@ -1120,7 +1145,7 @@ add_action('wp_footer', function() {
     $scripts = get_theme_mod('hacoled_footer_scripts');
     if (!empty($scripts)) {
         echo "\n<!-- Start HacoLED Footer Scripts -->\n";
-        echo $scripts;
+        echo hacoled_delay_third_party_scripts($scripts);
         echo "\n<!-- End HacoLED Footer Scripts -->\n";
     }
 }, 100);

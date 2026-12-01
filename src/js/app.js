@@ -165,22 +165,3 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
-
-// Flatsome early initialization patch for sticky headers and click delay
-function flatsomeEarlyInit() {
-  setTimeout(() => {
-    try {
-      window.dispatchEvent(new PointerEvent('pointermove', {
-        bubbles: true, cancelable: true, clientX: 1, clientY: 1
-      }));
-    } catch(e) {}
-    try {
-      window.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true }));
-    } catch(e) {}
-  }, 0);
-}
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', flatsomeEarlyInit, { once: true });
-} else {
-  flatsomeEarlyInit();
-}

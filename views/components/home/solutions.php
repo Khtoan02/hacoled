@@ -316,7 +316,7 @@
             title: 'Màn hình LED Phòng họp',
             badgeIcon: 'ph-presentation',
             url: '<?php echo esc_url(home_url('/man-hinh-led-phong-hop-hoi-truong/')); ?>',
-            image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+            image: '<?php echo esc_url(get_template_directory_uri() . "/assets/images/home-solution-phong-hop.webp"); ?>',
             description: 'Giải pháp trình chiếu chuyên nghiệp, sắc nét cho phòng họp doanh nghiệp & hội nghị online.',
             specs: {
                 pixelPitch: 'P1.25 / P1.53 / P1.86',
@@ -338,7 +338,7 @@
             title: 'Màn hình LED Sân khấu',
             badgeIcon: 'ph-sparkle',
             url: '<?php echo esc_url(home_url('/man-hinh-led-san-khau/')); ?>',
-            image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80',
+            image: '<?php echo esc_url(get_template_directory_uri() . "/assets/images/home-solution-san-khau.webp"); ?>',
             description: 'Hiệu ứng hình ảnh sống động, tần số quét cực cao phục vụ biểu diễn nghệ thuật & liveshow.',
             specs: {
                 pixelPitch: 'P2.6 / P2.97 / P3.91',
@@ -360,7 +360,7 @@
             title: 'Màn hình LED Trường học',
             badgeIcon: 'ph-chalkboard-teacher',
             url: '<?php echo esc_url(home_url('/man-hinh-led-truong-hoc/')); ?>',
-            image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80',
+            image: '<?php echo esc_url(get_template_directory_uri() . "/assets/images/home-solution-truong-hoc.webp"); ?>',
             description: 'Trình chiếu giảng dạy & truyền thông trực quan cho môi trường giáo dục hiện đại.',
             specs: {
                 pixelPitch: 'P2.0 / P2.5',
@@ -382,7 +382,7 @@
             title: 'Màn hình LED Tiệc & Đám cưới',
             badgeIcon: 'ph-wine',
             url: '<?php echo esc_url(home_url('/man-hinh-led-tiec-cuoi-nha-hang/')); ?>',
-            image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
+            image: '<?php echo esc_url(get_template_directory_uri() . "/assets/images/home-solution-tiec-cuoi.webp"); ?>',
             description: 'Tạo không gian sang trọng, hiệu ứng 3D chân thực tôn vinh trọn vẹn khoảnh khắc tiệc cưới.',
             specs: {
                 pixelPitch: 'P2.5 / P3.0',
