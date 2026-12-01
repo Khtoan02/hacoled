@@ -63,8 +63,8 @@
     if (!empty($contact_page))
       $contact_url = get_permalink($contact_page[0]->ID);
 
-    $custom_logo_id = get_theme_mod('custom_logo');
-    $logo = $custom_logo_id ? wp_get_attachment_image_url($custom_logo_id, 'full') : home_url('/wp-content/uploads/2026/06/HacoLED-Logo-Moi.png');
+    // Logo chuẩn nhận diện (bản phẳng, nền thẻ trắng) — cố định trong theme, không lấy custom_logo từ WP Admin
+    $logo = get_template_directory_uri() . '/assets/images/hacoled-logo.webp';
     $showcase_led = get_template_directory_uri() . '/assets/images/showcase-led.png';
     $showcase_audio = get_template_directory_uri() . '/assets/images/showcase-audio.png';
 
@@ -204,7 +204,7 @@
             <!-- Logo -->
             <div class="hdr-logo" id="hdr-logo-el">
               <a href="<?php echo esc_url(home_url('/')); ?>" class="hdr-logo-link" aria-label="HacoLED">
-                <img src="<?php echo esc_url($logo); ?>" alt="HacoLED" class="h-[72px] w-auto object-contain" width="300" height="72" />
+                <img src="<?php echo esc_url($logo); ?>" alt="HacoLED" class="h-[72px] w-auto object-contain" width="306" height="72" />
               </a>
             </div>
 
@@ -300,7 +300,7 @@
               :class="scrolled ? '!w-[115px] xl:!w-[125px] !opacity-100 !mr-5 lg:!mr-8 !pointer-events-auto' : 'w-0 opacity-0 mr-0 pointer-events-none'">
               <div class="hdr-logo-ds"></div>
               <a href="<?php echo esc_url(home_url('/')); ?>" :tabindex="scrolled ? 0 : -1" class="block relative z-10">
-                <img src="<?php echo esc_url($logo); ?>" alt="HacoLED" class="h-7 w-auto object-contain rounded" width="116" height="28" />
+                <img src="<?php echo esc_url($logo); ?>" alt="HacoLED" class="h-7 w-auto object-contain rounded" width="119" height="28" />
               </a>
             </div>
 
@@ -1051,7 +1051,7 @@
           <div class="flex flex-col items-center text-center space-y-4 pb-5 border-b border-white/10">
             <a href="<?php echo esc_url(home_url('/')); ?>" class="inline-block">
               <img class="w-[180px] h-auto object-contain rounded shadow-sm"
-                src="<?php echo esc_url(home_url('/wp-content/uploads/2026/06/HacoLED-Logo-Moi.png')); ?>"
+                src="<?php echo esc_url($logo); ?>" width="180" height="42"
                 alt="HacoLED Logo" />
             </a>
             <p class="text-xs text-white/70 leading-relaxed max-w-xs">

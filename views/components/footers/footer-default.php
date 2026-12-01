@@ -3,11 +3,8 @@
  * HacoLED Executive Brand Footer Template
  */
 
-$custom_logo_id = get_theme_mod('custom_logo');
-$footer_logo    = $custom_logo_id ? wp_get_attachment_image_url($custom_logo_id, 'full') : home_url('/wp-content/uploads/2026/06/HacoLED-Logo-Moi.png');
-if (empty($footer_logo)) {
-    $footer_logo = get_template_directory_uri() . '/assets/images/logo-haco.png';
-}
+// Logo chuẩn nhận diện — cố định trong theme
+$footer_logo = get_template_directory_uri() . '/assets/images/hacoled-logo.webp';
 ?>
 <!-- HacoLED Brand Footer -->
 <footer class="relative overflow-hidden text-white pt-0 pb-0 leading-relaxed font-sans z-10 haco-brand-shell">
@@ -30,7 +27,7 @@ if (empty($footer_logo)) {
           <a class="relative z-10 inline-block" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php echo esc_attr(get_bloginfo('name')); ?>">
             <img class="w-[220px] max-w-full h-auto object-contain transition-all duration-300 hover:scale-[1.02] rounded" 
                  src="<?php echo esc_url($footer_logo); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>"
-                 width="220" height="53" />
+                 width="220" height="52" />
           </a>
         </div>
 

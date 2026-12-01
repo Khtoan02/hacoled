@@ -1,9 +1,6 @@
 <?php
-$custom_logo_id = get_theme_mod('custom_logo');
-$footer_logo    = $custom_logo_id ? wp_get_attachment_image_url($custom_logo_id, 'full') : home_url('/wp-content/uploads/2026/06/HacoLED-Logo-Moi.png');
-if (empty($footer_logo)) {
-    $footer_logo = get_template_directory_uri() . '/assets/images/logo-haco.png';
-}
+// Logo chuẩn nhận diện — cố định trong theme
+$footer_logo = get_template_directory_uri() . '/assets/images/hacoled-logo.webp';
 ?>
 <!-- Minimal Footer Module (HacoLED Brand Maroon Theme) -->
 <footer class="bg-primary text-slate-400 border-t-2 border-accent-gold py-8 text-xs font-sans z-10 relative">
