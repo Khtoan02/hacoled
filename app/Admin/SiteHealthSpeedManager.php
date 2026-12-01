@@ -18,6 +18,9 @@ class SiteHealthSpeedManager {
         add_action('wp_ajax_hacoled_test_page_speed', [$this, 'handleAjaxTestPageSpeed']);
         add_action('wp_ajax_hacoled_run_pagespeed_api', [$this, 'handleAjaxPageSpeedApi']);
         add_action('wp_ajax_hacoled_clear_all_caches', [$this, 'handleAjaxClearAllCaches']);
+
+        $image_audit = new ImageAuditManager();
+        $image_audit->register();
     }
 
     public function addMenuPages() {
