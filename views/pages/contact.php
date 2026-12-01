@@ -122,26 +122,68 @@ $this->renderHeader($header_type ?? 'default');
               <?php _e('Hãy điền yêu cầu của bạn, đội ngũ tư vấn viên HacoLED sẽ liên hệ phản hồi trong 15 phút.', 'hacoled'); ?>
             </p>
             
-            <form class="space-y-4 pt-2">
+            <form id="contact-lead-form" class="space-y-4 pt-2" novalidate>
+              <input type="text" name="website_hp" value="" style="display:none !important;" tabindex="-1" autocomplete="off" aria-hidden="true">
               <div>
                 <label class="block text-[10px] font-bold text-slate-600 uppercase tracking-widest mb-1.5"><?php _e('Họ và tên', 'hacoled'); ?></label>
-                <input type="text" placeholder="<?php _e('Ví dụ: Nguyễn Văn A', 'hacoled'); ?>" 
+                <input type="text" name="name" autocomplete="name" placeholder="<?php _e('Ví dụ: Nguyễn Văn A', 'hacoled'); ?>" 
                        class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-accent-red focus:ring-1 focus:ring-accent-red transition-all duration-300">
               </div>
               <div>
-                <label class="block text-[10px] font-bold text-slate-600 uppercase tracking-widest mb-1.5"><?php _e('Số điện thoại / Email', 'hacoled'); ?></label>
-                <input type="text" placeholder="<?php _e('Ví dụ: 0987654321 hoặc cty@hacoled.com', 'hacoled'); ?>" 
+                <label class="block text-[10px] font-bold text-slate-600 uppercase tracking-widest mb-1.5"><?php _e('Số điện thoại / Zalo', 'hacoled'); ?></label>
+                <input type="tel" name="phone" required inputmode="tel" autocomplete="tel" placeholder="<?php _e('Ví dụ: 0987654321', 'hacoled'); ?>" 
                        class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-accent-red focus:ring-1 focus:ring-accent-red transition-all duration-300">
               </div>
               <div>
                 <label class="block text-[10px] font-bold text-slate-600 uppercase tracking-widest mb-1.5"><?php _e('Nội dung yêu cầu báo giá', 'hacoled'); ?></label>
-                <textarea rows="4" placeholder="<?php _e('Vui lòng ghi rõ dòng màn hình LED quan tâm (ví dụ: LED P2.5 trong nhà 10m2...)', 'hacoled'); ?>" 
+                <textarea name="product_interest" rows="4" maxlength="500" placeholder="<?php _e('Vui lòng ghi rõ dòng màn hình LED quan tâm (ví dụ: LED P2.5 trong nhà 10m2...)', 'hacoled'); ?>" 
                           class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-accent-red focus:ring-1 focus:ring-accent-red transition-all duration-300"></textarea>
               </div>
-              <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-accent-red to-accent-rose hover:opacity-90 font-extrabold text-xs text-white uppercase tracking-widest shadow-lg hover:shadow-accent-red/20 transition-all duration-300">
+              <p id="contact-lead-msg" class="hidden text-xs font-semibold" role="status" aria-live="polite"></p>
+              <button type="submit" id="contact-lead-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-accent-red to-accent-rose hover:opacity-90 font-extrabold text-xs text-white uppercase tracking-widest shadow-lg hover:shadow-accent-red/20 transition-all duration-300">
                 <?php _e('Gửi yêu cầu ngay', 'hacoled'); ?>
               </button>
             </form>
+            <script>
+            (function () {
+              var form = document.getElementById('contact-lead-form');
+              if (!form) return;
+              var msg = document.getElementById('contact-lead-msg');
+              var btn = document.getElementById('contact-lead-btn');
+              var label = btn ? btn.innerHTML : '';
+              function show(text, ok) {
+                msg.textContent = text;
+                msg.className = 'text-xs font-semibold ' + (ok ? 'text-emerald-700' : 'text-accent-red');
+              }
+              form.addEventListener('submit', function (ev) {
+                ev.preventDefault();
+                var fd = new FormData(form);
+                var phone = String(fd.get('phone') || '').replace(/[^0-9]/g, '');
+                if (phone.length < 9) { show('<?php echo esc_js(__('Vui lòng nhập số điện thoại hoặc Zalo hợp lệ.', 'hacoled')); ?>', false); return; }
+                var interest = String(fd.get('product_interest') || '').trim() || 'Liên hệ báo giá';
+                fd.set('product_interest', interest.slice(0, 500));
+                var q = new URLSearchParams(location.search);
+                fd.append('action', 'hacoled_submit_lead');
+                fd.append('page_url', location.href);
+                fd.append('utm_source', q.get('utm_source') || (document.referrer ? 'Referrer: ' + document.referrer : 'Trực tiếp / Website'));
+                btn.disabled = true;
+                btn.textContent = '<?php echo esc_js(__('Đang gửi...', 'hacoled')); ?>';
+                fetch('<?php echo esc_url(admin_url('admin-ajax.php')); ?>', { method: 'POST', body: fd })
+                  .then(function (r) { return r.json(); })
+                  .then(function (d) {
+                    if (d && d.success) {
+                      show(d.data && d.data.message ? d.data.message : '<?php echo esc_js(__('Đã gửi yêu cầu thành công.', 'hacoled')); ?>', true);
+                      form.reset();
+                      if (typeof window.hacoledTrackLead === 'function') window.hacoledTrackLead('trang_lien_he', 'Liên hệ báo giá');
+                    } else {
+                      show(d && d.data && d.data.message ? d.data.message : '<?php echo esc_js(__('Chưa gửi được, vui lòng gọi hotline.', 'hacoled')); ?>', false);
+                    }
+                  })
+                  .catch(function () { show('<?php echo esc_js(__('Chưa gửi được, vui lòng gọi hotline.', 'hacoled')); ?>', false); })
+                  .finally(function () { btn.disabled = false; btn.innerHTML = label; });
+              });
+            })();
+            </script>
           </div>
         </div>
       </div>

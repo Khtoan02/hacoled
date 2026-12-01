@@ -7,8 +7,7 @@ defined('ABSPATH') || exit;
 
 $assets = get_template_directory_uri() . '/assets/images/';
 $category_url = static function ($slug) {
-    $category = get_category_by_slug($slug);
-    return $category ? get_category_link($category->term_id) : home_url('/' . trim($slug, '/') . '/');
+    return hacoled_category_url($slug, home_url('/' . trim($slug, '/') . '/'));
 };
 
 return [

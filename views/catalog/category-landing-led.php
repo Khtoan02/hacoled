@@ -791,6 +791,8 @@ $solutions_data = [
     <!-- Render Each of the 7 Subcategory Sections -->
     <?php 
     $sec_count = 0;
+    $schema_products = [];
+    $schema_product_seen = [];
     foreach ($subcat_definitions as $slug => $def): 
         $sec_count++;
         $is_even = ($sec_count % 2 === 0);
@@ -817,6 +819,14 @@ $solutions_data = [
 
         // Use curated fallback products if database has 0 products
         $final_products = !empty($matched_products) ? $matched_products : $def['fallback_products'];
+
+        // Gom sản phẩm có trang riêng để xuất Schema ItemList cuối trang
+        foreach ($final_products as $prod) {
+            if (!empty($prod['permalink']) && empty($schema_product_seen[$prod['permalink']])) {
+                $schema_product_seen[$prod['permalink']] = true;
+                $schema_products[] = ['url' => $prod['permalink'], 'name' => $prod['name'] ?? '', 'image' => $prod['image'] ?? ''];
+            }
+        }
     ?>
       <section id="sec-<?php echo esc_attr($slug); ?>" data-track-section="sec-<?php echo esc_attr($slug); ?>" data-section-name="<?php echo esc_attr($def['name']); ?>" class="py-24 lg:py-28 px-4 lg:px-8 <?php echo $section_bg; ?> border-b border-slate-200/80 relative overflow-hidden scroll-mt-20">
         
@@ -1201,55 +1211,54 @@ $solutions_data = [
         <div class="lg:col-span-7 space-y-4">
           <h3 class="text-2xl font-black text-slate-900 mb-6">Câu Hỏi Thường Gặp (FAQ)</h3>
 
-          <!-- FAQ Item 1 -->
+          <?php
+          $landing_faqs = [
+              ['HacoLED có hỗ trợ dựng bản vẽ và mô phỏng 3D miễn phí không?', 'Có. 100% khách hàng khi liên hệ HacoLED đều được kỹ sư đến khảo sát thực địa và dựng bản vẽ phối cảnh 3D góc nhìn mô phỏng miễn phí để duyệt trước khi ký hợp đồng.'],
+              ['Nên chọn màn hình LED P1.5, P2.0 hay P2.5 cho phòng họp?', 'Phụ thuộc vào khoảng cách người ngồi gần nhất đến màn hình. Nếu cự ly từ 1.5m - 2m nên chọn P1.5 hoặc P1.8. Cự ly từ 2.5m trở lên thì P2.0 hoặc P2.5 là lựa chọn tối ưu chi phí và cực kỳ sắc nét.'],
+              ['Thời gian giao hàng và lắp đặt hoàn thiện mất bao lâu?', 'Kho HacoLED luôn có sẵn vật tư module từ P0.9 đến P10. Các dự án quy mô dưới 30m² được thi công hoàn thiện bàn giao trong vòng 24 - 48 giờ làm việc.'],
+              ['Chính sách bảo hành và sửa chữa sự cố như thế nào?', 'HacoLED áp dụng gói Bảo Hành Vàng 36 tháng. Khi phát sinh sự cố, kỹ sư thường trực tại Hà Nội và TP.HCM có mặt tại công trình trong vòng 2 giờ để xử lý và đổi mới vật tư linh kiện.'],
+          ];
+          foreach ($landing_faqs as [$faq_q, $faq_a]): ?>
           <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
             <button class="faq-toggle w-full p-5 text-left font-bold text-sm text-slate-900 hover:text-[#B31217] flex justify-between items-center cursor-pointer transition-colors">
-              <span>HacoLED có hỗ trợ dựng bản vẽ và mô phỏng 3D miễn phí không?</span>
+              <span><?php echo esc_html($faq_q); ?></span>
               <i class="ph-bold ph-caret-down text-[#B31217] faq-icon transition-transform"></i>
             </button>
             <div class="faq-content hidden px-5 pb-5 text-xs text-slate-600 font-normal leading-relaxed border-t border-slate-200/60 pt-3">
-              Có. 100% khách hàng khi liên hệ HacoLED đều được kỹ sư đến khảo sát thực địa và dựng bản vẽ phối cảnh 3D góc nhìn mô phỏng miễn phí để duyệt trước khi ký hợp đồng.
+              <?php echo esc_html($faq_a); ?>
             </div>
           </div>
-
-          <!-- FAQ Item 2 -->
-          <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
-            <button class="faq-toggle w-full p-5 text-left font-bold text-sm text-slate-900 hover:text-[#B31217] flex justify-between items-center cursor-pointer transition-colors">
-              <span>Nên chọn màn hình LED P1.5, P2.0 hay P2.5 cho phòng họp?</span>
-              <i class="ph-bold ph-caret-down text-[#B31217] faq-icon transition-transform"></i>
-            </button>
-            <div class="faq-content hidden px-5 pb-5 text-xs text-slate-600 font-normal leading-relaxed border-t border-slate-200/60 pt-3">
-              Phụ thuộc vào khoảng cách người ngồi gần nhất đến màn hình. Nếu cự ly từ 1.5m - 2m nên chọn P1.5 hoặc P1.8. Cự ly từ 2.5m trở lên thì P2.0 hoặc P2.5 là lựa chọn tối ưu chi phí và cực kỳ sắc nét.
-            </div>
-          </div>
-
-          <!-- FAQ Item 3 -->
-          <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
-            <button class="faq-toggle w-full p-5 text-left font-bold text-sm text-slate-900 hover:text-[#B31217] flex justify-between items-center cursor-pointer transition-colors">
-              <span>Thời gian giao hàng và lắp đặt hoàn thiện mất bao lâu?</span>
-              <i class="ph-bold ph-caret-down text-[#B31217] faq-icon transition-transform"></i>
-            </button>
-            <div class="faq-content hidden px-5 pb-5 text-xs text-slate-600 font-normal leading-relaxed border-t border-slate-200/60 pt-3">
-              Kho HacoLED luôn có sẵn vật tư module từ P0.9 đến P10. Các dự án quy mô dưới 30m² được thi công hoàn thiện bàn giao trong vòng 24 - 48 giờ làm việc.
-            </div>
-          </div>
-
-          <!-- FAQ Item 4 -->
-          <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
-            <button class="faq-toggle w-full p-5 text-left font-bold text-sm text-slate-900 hover:text-[#B31217] flex justify-between items-center cursor-pointer transition-colors">
-              <span>Chính sách bảo hành và sửa chữa sự cố như thế nào?</span>
-              <i class="ph-bold ph-caret-down text-[#B31217] faq-icon transition-transform"></i>
-            </button>
-            <div class="faq-content hidden px-5 pb-5 text-xs text-slate-600 font-normal leading-relaxed border-t border-slate-200/60 pt-3">
-              HacoLED áp dụng gói Bảo Hành Vàng 36 tháng. Khi phát sinh sự cố, kỹ sư thường trực tại Hà Nội và TP.HCM có mặt tại công trình trong vòng 2 giờ để xử lý và đổi mới vật tư linh kiện.
-            </div>
-          </div>
+          <?php endforeach; ?>
 
         </div>
 
       </div>
     </div>
   </section>
+
+  <?php
+  // Schema: FAQPage (đúng các câu hỏi hiển thị ở trên) + ItemList sản phẩm của trang danh mục
+  $faq_schema = [
+      '@context'   => 'https://schema.org',
+      '@type'      => 'FAQPage',
+      'mainEntity' => array_map(static function ($f) {
+          return ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]];
+      }, $landing_faqs),
+  ];
+  echo '<script type="application/ld+json">' . wp_json_encode($faq_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+  if (!empty($schema_products)) {
+      $item_list = [
+          '@context'        => 'https://schema.org',
+          '@type'           => 'ItemList',
+          'name'            => 'Màn hình LED HacoLED',
+          'numberOfItems'   => count($schema_products),
+          'itemListElement' => array_map(static function ($prod, $i) {
+              return ['@type' => 'ListItem', 'position' => $i + 1, 'url' => $prod['url'], 'name' => $prod['name']];
+          }, $schema_products, array_keys($schema_products)),
+      ];
+      echo '<script type="application/ld+json">' . wp_json_encode($item_list, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+  }
+  ?>
 
 </main>
 
@@ -1849,19 +1858,9 @@ $solutions_data = [
     .then(res => res.json())
     .then(data => {
       if (data && data.success) {
-        // Dispatch Tracking Events for Google Ads, Facebook Pixel, TikTok Ads
-        if (typeof window.dataLayer !== 'undefined') {
-          window.dataLayer.push({
-            event: 'generate_lead',
-            lead_category: interest,
-            lead_source: 'landing_led_ads'
-          });
-        }
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', 'conversion', { 'send_to': 'AW-CONVERSION_ID', 'value': 1.0 });
-        }
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'Lead', { content_name: interest });
+        // GA4 generate_lead + dataLayer (GTM/Google Ads) + Facebook Lead — app/Support/lead-tracking.php
+        if (typeof window.hacoledTrackLead === 'function') {
+          window.hacoledTrackLead('landing_man_hinh_led', interest);
         }
         // OpenAI / ChatGPT Ads Pixel (Standard Measurement Event: lead_created)
         if (typeof window.oaiq === 'function') {

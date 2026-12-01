@@ -51,49 +51,34 @@
     $news_url = home_url('/tin-tuc/');
     $posts_url = home_url('/bai-viet/');
 
-    $about_page = get_pages(array('meta_key' => '_wp_page_template', 'meta_value' => 'template-about.php'));
-    if (!empty($about_page))
-      $about_url = get_permalink($about_page[0]->ID);
+    $about_url = hacoled_template_page_url('template-about.php', $about_url);
 
-    $services_page = get_pages(array('meta_key' => '_wp_page_template', 'meta_value' => 'template-services.php'));
-    if (!empty($services_page))
-      $services_url = get_permalink($services_page[0]->ID);
+    $services_url = hacoled_template_page_url('template-services.php', $services_url);
 
-    $contact_page = get_pages(array('meta_key' => '_wp_page_template', 'meta_value' => 'template-contact.php'));
-    if (!empty($contact_page))
-      $contact_url = get_permalink($contact_page[0]->ID);
+    $contact_url = hacoled_template_page_url('template-contact.php', $contact_url);
 
     // Logo chuẩn nhận diện (bản phẳng, nền thẻ trắng) — cố định trong theme, không lấy custom_logo từ WP Admin
     $logo = get_template_directory_uri() . '/assets/images/hacoled-logo.webp';
     $showcase_led = get_template_directory_uri() . '/assets/images/showcase-led.png';
     $showcase_audio = get_template_directory_uri() . '/assets/images/showcase-audio.png';
 
-    $led_cat = get_category_by_slug('blog-man-hinh-led');
-    $led_url = $led_cat ? get_category_link($led_cat->term_id) : home_url('/blog-man-hinh-led/');
+    $led_url = hacoled_category_url('blog-man-hinh-led', home_url('/blog-man-hinh-led/'));
 
-    $audio_cat = get_category_by_slug('blog-am-thanh');
-    $audio_url = $audio_cat ? get_category_link($audio_cat->term_id) : home_url('/blog-am-thanh/');
+    $audio_url = hacoled_category_url('blog-am-thanh', home_url('/blog-am-thanh/'));
 
-    $tech_cat = get_category_by_slug('huong-dan-ky-thuat');
-    $tech_url = $tech_cat ? get_category_link($tech_cat->term_id) : home_url('/kien-thuc-ky-thuat/');
+    $tech_url = hacoled_category_url('huong-dan-ky-thuat', home_url('/kien-thuc-ky-thuat/'));
 
-    $news_cat = get_category_by_slug('tin-tuc');
-    $news_url = $news_cat ? get_category_link($news_cat->term_id) : home_url('/tin-tuc/');
+    $news_url = hacoled_category_url('tin-tuc', home_url('/tin-tuc/'));
 
-    $project_in_cat = get_category_by_slug('du-an-trong-nha');
-    $project_in_url = $project_in_cat ? get_category_link($project_in_cat->term_id) : home_url('/du-an-trong-nha/');
+    $project_in_url = hacoled_category_url('du-an-trong-nha', home_url('/du-an-trong-nha/'));
 
-    $project_out_cat = get_category_by_slug('du-an-ngoai-troi');
-    $project_out_url = $project_out_cat ? get_category_link($project_out_cat->term_id) : home_url('/du-an-ngoai-troi/');
+    $project_out_url = hacoled_category_url('du-an-ngoai-troi', home_url('/du-an-ngoai-troi/'));
 
-    $project_school_cat = get_category_by_slug('du-an-truong-hoc');
-    $project_school_url = $project_school_cat ? get_category_link($project_school_cat->term_id) : home_url('/du-an-truong-hoc/');
+    $project_school_url = hacoled_category_url('du-an-truong-hoc', home_url('/du-an-truong-hoc/'));
 
-    $project_videowall_cat = get_category_by_slug('du-an-man-hinh-ghep');
-    $project_videowall_url = $project_videowall_cat ? get_category_link($project_videowall_cat->term_id) : home_url('/du-an-man-hinh-ghep/');
+    $project_videowall_url = hacoled_category_url('du-an-man-hinh-ghep', home_url('/du-an-man-hinh-ghep/'));
 
-    $project_audio_cat = get_category_by_slug('du-an-am-thanh');
-    $project_audio_url = $project_audio_cat ? get_category_link($project_audio_cat->term_id) : home_url('/du-an-am-thanh/');
+    $project_audio_url = hacoled_category_url('du-an-am-thanh', home_url('/du-an-am-thanh/'));
     ?>
   </php-block>
 
@@ -125,28 +110,7 @@
 
         <!-- ══ BREAKING NEWS TICKER (Top Header Bar — inside red wrapper) ══ -->
         <?php
-        $ticker_posts_query = new WP_Query([
-            'post_type'           => 'post',
-            'posts_per_page'      => 6,
-            'post_status'         => 'publish',
-            'orderby'             => 'date',
-            'order'               => 'DESC',
-            'ignore_sticky_posts' => true,
-        ]);
-        $ticker_items = [];
-        if ($ticker_posts_query->have_posts()) {
-            while ($ticker_posts_query->have_posts()) {
-                $ticker_posts_query->the_post();
-                $cats = get_the_category();
-                $cat_name = !empty($cats) ? $cats[0]->name : __('Tin mới', 'hacoled');
-                $ticker_items[] = [
-                    'title'     => get_the_title(),
-                    'permalink' => get_permalink(),
-                    'category'  => $cat_name,
-                ];
-            }
-            wp_reset_postdata();
-        }
+        $ticker_items = hacoled_ticker_items();
 
         if (empty($ticker_items)) {
             $ticker_items = [
@@ -728,34 +692,16 @@
   $footer_commitment_url = home_url('/cam-ket-chat-luong/');
   $footer_careers_url = home_url('/tuyen-dung/');
 
-  $footer_about_pages = get_pages(array('meta_key' => '_wp_page_template', 'meta_value' => 'template-about.php'));
-  if (!empty($footer_about_pages))
-    $footer_about_url = get_permalink($footer_about_pages[0]->ID);
+  $footer_about_url = hacoled_template_page_url('template-about.php', $footer_about_url);
 
-  $footer_services_pages = get_pages(array('meta_key' => '_wp_page_template', 'meta_value' => 'template-services.php'));
-  if (!empty($footer_services_pages))
-    $footer_services_url = get_permalink($footer_services_pages[0]->ID);
+  $footer_services_url = hacoled_template_page_url('template-services.php', $footer_services_url);
 
-  $footer_contact_pages = get_pages(array('meta_key' => '_wp_page_template', 'meta_value' => 'template-contact.php'));
-  if (!empty($footer_contact_pages))
-    $footer_contact_url = get_permalink($footer_contact_pages[0]->ID);
+  $footer_contact_url = hacoled_template_page_url('template-contact.php', $footer_contact_url);
 
-  $footer_commitment_pages = get_pages(array('meta_key' => '_wp_page_template', 'meta_value' => 'template-commitment.php'));
-  if (!empty($footer_commitment_pages))
-    $footer_commitment_url = get_permalink($footer_commitment_pages[0]->ID);
+  $footer_commitment_url = hacoled_template_page_url('template-commitment.php', $footer_commitment_url);
 
-  $footer_careers_pages = get_pages(array('meta_key' => '_wp_page_template', 'meta_value' => 'template-careers.php'));
-  if (!empty($footer_careers_pages))
-    $footer_careers_url = get_permalink($footer_careers_pages[0]->ID);
+  $footer_careers_url = hacoled_template_page_url('template-careers.php', $footer_careers_url);
 
-  $footer_job_args = array(
-    'post_type' => 'job',
-    'posts_per_page' => 5,
-    'post_status' => 'publish',
-    'orderby' => 'date',
-    'order' => 'DESC'
-  );
-  $footer_jobs = get_posts($footer_job_args);
   ?>
   <!-- Mobile Bottom Navigation & Drawers (lg:hidden) -->
   <div x-data="{ activeDrawer: null }" class="haco-mobile-navigation lg:hidden">
