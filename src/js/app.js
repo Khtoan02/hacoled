@@ -1,13 +1,6 @@
 import Alpine from 'alpinejs';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-// Register GSAP ScrollTrigger plugin
-gsap.registerPlugin(ScrollTrigger);
-
 // Set window global references for flexibility in inline scripts if needed
 window.Alpine = Alpine;
-window.gsap = gsap;
 
 // Handle image fallbacks without inline event attributes so CSP and audits stay clean.
 document.addEventListener('error', (event) => {
@@ -126,31 +119,18 @@ Alpine.start();
 
 // Premium Animations and Interactions
 document.addEventListener('DOMContentLoaded', () => {
-  // GSAP Fade in scroll reveal animations
-  const fadeElements = document.querySelectorAll('.gsap-reveal');
-  fadeElements.forEach((element) => {
-    const delay = element.dataset.delay || 0;
-    const direction = element.dataset.direction || 'up';
-    
-    let fromVars = {
-      opacity: 0,
-      duration: 1,
-      delay: parseFloat(delay),
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: element,
-        start: 'top 85%',
-        toggleActions: 'play none none none'
-      }
-    };
-    
-    if (direction === 'up') fromVars.y = 40;
-    else if (direction === 'down') fromVars.y = -40;
-    else if (direction === 'left') fromVars.x = 40;
-    else if (direction === 'right') fromVars.x = -40;
-    
-    gsap.from(element, fromVars);
-  });
+  // GSAP chỉ tải khi trang thật sự có phần tử .gsap-reveal (bundle reveal.js riêng)
+  if (document.querySelector('.gsap-reveal')) {
+    const base = document.currentScript && document.currentScript.src;
+    const loader = document.querySelector('script[src*="/assets/js/app.js"]');
+    const src = (loader ? loader.src : base || '').replace(/app\.js(\?.*)?$/, 'reveal.js$1');
+    if (src) {
+      const tag = document.createElement('script');
+      tag.src = src;
+      tag.async = true;
+      document.head.appendChild(tag);
+    }
+  }
 
   // Glowing mouse-follow effect for premium LED product cards
   const glowCards = document.querySelectorAll('.glow-card');
