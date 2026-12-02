@@ -222,26 +222,29 @@ add_filter('wpcf7_load_css', static fn($load) => is_front_page() ? false : $load
  * the LCP element. The theme ships a re-encoded WebP at ≤100 KB. This filter swaps the URL
  * on the front page so the LCP resource is never the original upload.
  */
-add_filter('theme_mod_hacoled_hero_slide_1', static function ($url) {
-    if (!is_front_page()) {
-        return $url;
-    }
-    static $map = null;
-    if ($map === null) {
-        $base = get_template_directory_uri() . '/assets/images/';
-        $map = [
-            'anh-doi-ky-thuat-hacoled-cung-voi-bac-chinh' => $base . 'hero-team-hacoled-1200.webp',
-        ];
-    }
-    if (!empty($url)) {
-        foreach ($map as $needle => $replacement) {
-            if (strpos($url, $needle) !== false) {
-                return $replacement;
-            }
+// Swap heavy WP-uploads hero images with pre-compressed WebP theme assets.
+foreach ([
+    'hacoled_hero_slide_1' => 'anh-doi-ky-thuat-hacoled-cung-voi-bac-chinh',
+    'hacoled_hero_slide_2' => 'man-hinh-led-p2.5-trong-nha-9',
+    'hacoled_hero_slide_3' => 'man-hinh-led-p2-trong-nha',
+] as $_hsl_mod => $_hsl_needle) {
+    add_filter("theme_mod_{$_hsl_mod}", static function ($url) use ($_hsl_needle) {
+        if (!is_front_page() || empty($url) || strpos($url, $_hsl_needle) === false) {
+            return $url;
         }
-    }
-    return $url;
-});
+        static $bases = [];
+        if (!isset($bases[$_hsl_needle])) {
+            $map = [
+                'anh-doi-ky-thuat-hacoled-cung-voi-bac-chinh' => 'hero-team-hacoled-1200.webp',
+                'man-hinh-led-p2.5-trong-nha-9'               => 'hero-led-p2-5-1200.webp',
+                'man-hinh-led-p2-trong-nha'                   => 'hero-led-p2-1200.webp',
+            ];
+            $bases[$_hsl_needle] = get_template_directory_uri() . '/assets/images/' . $map[$_hsl_needle];
+        }
+        return $bases[$_hsl_needle];
+    });
+}
+unset($_hsl_mod, $_hsl_needle);
 
 /**
  * Preload LCP hero background image on front page to eliminate 1.2s resource load delay.
