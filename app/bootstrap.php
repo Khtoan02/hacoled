@@ -20,7 +20,6 @@ require_once __DIR__ . '/Support/render-cache.php';
 require_once __DIR__ . '/Support/lead-manager.php';
 require_once __DIR__ . '/Support/landing-analytics.php';
 require_once __DIR__ . '/Support/lead-tracking.php';
-require_once __DIR__ . '/Support/ga4-events.php';
 
 if (is_admin()) {
     $page_template_manager = new HacoLED\Theme\Admin\PageTemplateManager();
