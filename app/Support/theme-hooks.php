@@ -216,6 +216,34 @@ add_filter('wpcf7_load_js', static fn($load) => is_front_page() ? false : $load)
 add_filter('wpcf7_load_css', static fn($load) => is_front_page() ? false : $load);
 
 /**
+ * Serve optimised WebP hero slides when the customiser URL points to a known heavy JPG/AVIF.
+ *
+ * The first hero slide (anh-doi-ky-thuat…) is a 1 920 × 1 080 JPG at ~957 KB and becomes
+ * the LCP element. The theme ships a re-encoded WebP at ≤100 KB. This filter swaps the URL
+ * on the front page so the LCP resource is never the original upload.
+ */
+add_filter('theme_mod_hacoled_hero_slide_1', static function ($url) {
+    if (!is_front_page()) {
+        return $url;
+    }
+    static $map = null;
+    if ($map === null) {
+        $base = get_template_directory_uri() . '/assets/images/';
+        $map = [
+            'anh-doi-ky-thuat-hacoled-cung-voi-bac-chinh' => $base . 'hero-team-hacoled-1200.webp',
+        ];
+    }
+    if (!empty($url)) {
+        foreach ($map as $needle => $replacement) {
+            if (strpos($url, $needle) !== false) {
+                return $replacement;
+            }
+        }
+    }
+    return $url;
+});
+
+/**
  * Preload LCP hero background image on front page to eliminate 1.2s resource load delay.
  */
 function hacoled_preload_front_page_hero_lcp() {
