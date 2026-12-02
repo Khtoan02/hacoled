@@ -151,9 +151,9 @@ for ($i = 1; $i <= 6; $i++) {
 }
 $press_data = $final_press_data;
 ?>
-    <!-- Preload only the first visible hero image. -->
+    <!-- Preload only the first visible hero image (mobile and desktop). -->
     <?php
-    if (!wp_is_mobile()) {
+    {
     $hero_slides_preload = array();
     $default_slides_preload = array(
         get_template_directory_uri() . '/assets/images/home-solution-led.webp',
@@ -177,12 +177,26 @@ $press_data = $final_press_data;
     }
     if (isset($hero_slides_preload[0])) {
         $preload_url = $hero_slides_preload[0];
-        $preload_768 = preg_replace('/\.webp(?:\?.*)?$/i', '-768.webp', $preload_url);
-        $preload_path = str_replace(get_template_directory_uri(), get_template_directory(), $preload_768);
-        if ($preload_768 && is_file($preload_path)) {
-            $preload_url = $preload_768;
+        $preload_srcset = '';
+        // For theme-local webp files, prefer the -768 variant on mobile
+        if (strpos($preload_url, get_template_directory_uri()) !== false) {
+            $preload_768 = preg_replace('/\.webp(?:\?.*)?$/i', '-768.webp', $preload_url);
+            $preload_path = str_replace(get_template_directory_uri(), get_template_directory(), $preload_768);
+            if ($preload_768 && is_file($preload_path)) {
+                $preload_url = $preload_768;
+            }
         }
-        echo '<link rel="preload" href="' . esc_url($preload_url) . '" as="image" fetchpriority="high" />';
+        // For WP uploads, resolve attachment ID and build imagesrcset for responsive preload
+        if (strpos($preload_url, '/wp-content/uploads/') !== false) {
+            $att_id = attachment_url_to_postid($preload_url);
+            if ($att_id) {
+                $srcset = wp_get_attachment_image_srcset($att_id, 'full');
+                if ($srcset) {
+                    $preload_srcset = ' imagesrcset="' . esc_attr($srcset) . '" imagesizes="(max-width:767px) 100vw, 50vw"';
+                }
+            }
+        }
+        echo '<link rel="preload" href="' . esc_url($preload_url) . '" as="image" fetchpriority="high"' . $preload_srcset . ' />';
     }
     }
     ?>
@@ -764,19 +778,30 @@ function haco_render_product_slides($categories) {
               <!-- Main 3D Coverflow Slider -->
               <div class="swiper hero-main-swiper sp-3d-gallery sp-3d-container !pt-4 !pb-14">
                   <div class="swiper-wrapper">
-                      <?php 
+                      <?php
                       $slide_idx = 0;
-                      foreach ($hero_slides as $slide_img): 
+                      foreach ($hero_slides as $slide_img):
                           $is_initial = ($slide_idx === $initial_slide);
                           $priority = $is_initial ? 'fetchpriority="high" decoding="sync"' : '';
                           $loading = $is_initial ? '' : 'loading="lazy" fetchpriority="low"';
+                          // Build srcset for WP uploads attachments so mobile loads the smallest fitting size
+                          $slide_srcset = '';
+                          if (strpos($slide_img, '/wp-content/uploads/') !== false) {
+                              $att_id = attachment_url_to_postid($slide_img);
+                              if ($att_id) {
+                                  $srcset_val = wp_get_attachment_image_srcset($att_id, 'full');
+                                  if ($srcset_val) {
+                                      $slide_srcset = ' srcset="' . esc_attr($srcset_val) . '"';
+                                  }
+                              }
+                          }
                           $slide_idx++;
                       ?>
                       <div class="swiper-slide sp-3d-slide group relative <?php echo $is_initial ? 'is-hero-primary' : ''; ?>">
-                          <img src="<?php echo esc_url($slide_img); ?>" 
+                          <img src="<?php echo esc_url($slide_img); ?>"<?php echo $slide_srcset; ?>
                                data-fallback-src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-hero.webp'); ?>"
-                               class="w-full h-full object-cover" 
-                               alt="<?php echo esc_attr('Không gian trình chiếu HacoLED ' . $slide_idx); ?>" 
+                               class="w-full h-full object-cover"
+                               alt="<?php echo esc_attr('Không gian trình chiếu HacoLED ' . $slide_idx); ?>"
                                <?php echo $priority; ?>
                                <?php echo $loading; ?>
                                sizes="(max-width: 767px) 100vw, 50vw"
