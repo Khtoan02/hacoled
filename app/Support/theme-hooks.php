@@ -225,6 +225,22 @@ function hacoled_preload_front_page_hero_lcp() {
             echo '<link rel="preload" as="image" href="' . esc_url($hero_bg) . '" fetchpriority="high">' . "\n";
         }
     }
+    // Category landing pages: static hero background image
+    if (is_tax() || is_category()) {
+        $hero_bg = get_template_directory_uri() . '/assets/images/hero-led-outdoor-building.webp';
+        echo '<link rel="preload" as="image" href="' . esc_url($hero_bg) . '" fetchpriority="high">' . "\n";
+    }
+    // Single product: preload WooCommerce featured image
+    if (is_singular('product')) {
+        global $post;
+        $img_id = get_post_thumbnail_id($post->ID ?? 0);
+        if ($img_id) {
+            $src = wp_get_attachment_image_url($img_id, 'woocommerce_single');
+            if ($src) {
+                echo '<link rel="preload" as="image" href="' . esc_url($src) . '" fetchpriority="high">' . "\n";
+            }
+        }
+    }
 }
 add_action('wp_head', 'hacoled_preload_front_page_hero_lcp', 1);
 
@@ -1115,7 +1131,11 @@ function hacoled_delay_third_party_scripts($html) {
     static $loader_done = false;
     if ($count && !$loader_done) {
         $loader_done = true;
-        $html .= "\n<script id=\"hacoled-delay-loader\">(function(){var d=document,done=false,ev=['scroll','pointerdown','touchstart','keydown','mousemove'];function run(){if(done)return;if(d.readyState==='loading'){d.addEventListener('DOMContentLoaded',run,{once:true});return;}done=true;ev.forEach(function(e){removeEventListener(e,run,{passive:true});});d.querySelectorAll('script[type=\"text/hacoled-delay\"]').forEach(function(o){var n=d.createElement('script');for(var i=0;i<o.attributes.length;i++){var a=o.attributes[i];if(a.name!=='type')n.setAttribute(a.name,a.value);}n.text=o.text;o.parentNode.replaceChild(n,o);});}ev.forEach(function(e){addEventListener(e,run,{passive:true,once:true});});})();</script>\n";
+        // Delay loader: fires when BOTH conditions are met — (1) user has interacted
+        // AND (2) at least 5 s have elapsed since page load.
+        // The 5-second floor prevents Subiz/Clarity from becoming the LCP element because
+        // their background-image renders after the widget script finishes injecting the DOM.
+        $html .= "\n<script id=\"hacoled-delay-loader\">(function(){var d=document,done=false,timerDone=false,interacted=false,ev=['scroll','pointerdown','touchstart','keydown','mousemove'];function load(){if(done||!timerDone||!interacted)return;done=true;ev.forEach(function(e){removeEventListener(e,onInt,{passive:true});});d.querySelectorAll('script[type=\"text/hacoled-delay\"]').forEach(function(o){var n=d.createElement('script');for(var i=0;i<o.attributes.length;i++){var a=o.attributes[i];if(a.name!=='type')n.setAttribute(a.name,a.value);}n.text=o.text;o.parentNode.replaceChild(n,o);});}function onInt(){interacted=true;load();}setTimeout(function(){timerDone=true;load();},5000);ev.forEach(function(e){addEventListener(e,onInt,{passive:true,once:true});});})();</script>\n";
     }
     return $html;
 }

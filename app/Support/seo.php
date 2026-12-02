@@ -9,11 +9,11 @@
 defined('ABSPATH') || exit;
 
 function hacoled_home_seo_title() {
-    return 'HacoLED – Màn hình LED, màn hình ghép & âm thanh cao cấp';
+    return 'HacoLED – Giải pháp màn hình LED, màn hình ghép & âm thanh B2B';
 }
 
 function hacoled_home_seo_description() {
-    return 'HacoLED cung cấp, thi công màn hình LED, màn hình ghép, âm thanh và ánh sáng chuyên nghiệp; giải pháp đồng bộ, bảo hành rõ ràng trên toàn quốc.';
+    return 'HacoLED tư vấn, cung cấp và thi công trọn gói màn hình LED phòng họp, hội trường, ngoài trời, màn hình ghép và âm thanh cho doanh nghiệp, cơ quan toàn quốc.';
 }
 
 function hacoled_home_social_image() {
@@ -184,7 +184,7 @@ function hacoled_output_home_structured_data() {
                 'name' => 'Chính sách bảo hành và bảo trì hệ thống ra sao?',
                 'acceptedAnswer' => [
                     '@type' => 'Answer',
-                    'text' => 'HacoLED áp dụng bảo hành tại nơi lắp đặt từ 24 đến 36 tháng, hỗ trợ kỹ thuật trực tuyến 24/7 và bố trí xử lý tại hiện trường khi cần thiết.',
+                    'text' => 'HacoLED áp dụng chính sách bảo hành tại nơi lắp đặt theo điều khoản hợp đồng và cấu hình từng dự án, kèm hỗ trợ kỹ thuật trực tuyến và xử lý tại hiện trường khi cần thiết.',
                 ],
             ],
             [
