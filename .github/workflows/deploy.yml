@@ -1,13 +1,19 @@
-name: Validate and deploy HacoLED theme
+name: Validate HacoLED theme
+
+# Deploy thật do WP Pusher (Push-to-Deploy, nhánh main) kéo code về hacoled.com.
+# Workflow này KHÔNG deploy: nó kiểm tra mỗi lần push để bắt lỗi trước khi
+# WP Pusher đưa code lên web. Bước SFTP cũ đã bỏ vì server chặn SSH cổng 22
+# (chưa từng deploy thành công qua GitHub Actions).
 
 on:
   push:
     branches:
-      - main # (Đổi thành 'master' nếu nhánh của bạn tên là master)
+      - main
+  pull_request:
 
 jobs:
-  web-deploy:
-    name: Validate and deploy via SFTP
+  validate:
+    name: Validate theme before WP Pusher deploy
     runs-on: ubuntu-latest
     steps:
     - name: Checkout source
@@ -25,6 +31,17 @@ jobs:
     - name: Build frontend assets
       run: npm run build
 
+    # WP Pusher triển khai đúng những gì có trong repo, không chạy build.
+    # Nếu CSS/JS build ra khác bản đã commit thì web sẽ chạy bản cũ.
+    - name: Built assets must be committed
+      shell: bash
+      run: |
+        if ! git diff --quiet -- assets; then
+          echo "::error::Assets build ra khác bản đã commit. Chạy 'npm run build' rồi commit thư mục assets/."
+          git diff --stat -- assets
+          exit 1
+        fi
+
     - name: Set up PHP
       uses: shivammathur/setup-php@v2
       with:
@@ -34,21 +51,18 @@ jobs:
       shell: bash
       run: find . -path './node_modules' -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
 
-    - name: Deploy theme to WordPress
-      uses: wlixcc/SFTP-Deploy-Action@v1.2.6
-      with:
-        server: ${{ secrets.FTP_SERVER }}
-        username: ${{ secrets.FTP_USERNAME }}
-        password: ${{ secrets.FTP_PASSWORD }}
-        
-        # Ép buộc kết nối qua cổng 22 của SFTP
-        port: 22 
-        
-        # Đường dẫn thư mục code hiện tại trên GitHub
-        local_path: './' 
-        
-        # Must match the active theme directory/stylesheet slug.
-        remote_path: '/public_html/wp-content/themes/hacoled/'
-        
-        # Danh sách loại trừ (Không đẩy thư mục node_modules, .git lên hosting)
-        rsyncArgs: '--exclude=node_modules --exclude=.git --exclude=.github --exclude=README.md --exclude=ARCHITECTURE.md --exclude=.DS_Store'
+    # Bắt đúng lỗi đã làm sập site ngày 02/12: require một file chưa được commit.
+    - name: Every required PHP file exists in the repo
+      shell: bash
+      run: |
+        missing=0
+        while IFS= read -r line; do
+          src="${line%%:*}"
+          rel="$(sed -E "s/.*__DIR__ *\. *'([^']+)'.*/\1/" <<<"$line")"
+          target="$(dirname "$src")/${rel#/}"
+          if [ ! -f "$target" ]; then
+            echo "::error file=$src::require trỏ tới file không có trong repo: $target"
+            missing=1
+          fi
+        done < <(grep -rnoE "require(_once)?[ (]*__DIR__ *\. *'[^']+'" --include='*.php' . --exclude-dir=node_modules | sed -E 's/^([^:]+):[0-9]+:/\1:/')
+        exit $missing
