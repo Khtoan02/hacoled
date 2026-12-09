@@ -234,7 +234,7 @@ foreach ([
     'hacoled_hero_slide_3' => 'man-hinh-led-p2-trong-nha',
 ] as $_hsl_mod => $_hsl_needle) {
     add_filter("theme_mod_{$_hsl_mod}", static function ($url) use ($_hsl_needle) {
-        if (!is_front_page() || empty($url) || strpos($url, $_hsl_needle) === false) {
+        if (empty($url) || strpos($url, $_hsl_needle) === false) {
             return $url;
         }
         static $bases = [];
@@ -250,6 +250,30 @@ foreach ([
     });
 }
 unset($_hsl_mod, $_hsl_needle);
+
+// Also swap URLs inside the gallery string (hacoled_hero_slides = comma-separated URLs).
+add_filter('theme_mod_hacoled_hero_slides', static function ($value) {
+    if (empty($value)) {
+        return $value;
+    }
+    $map = [
+        'anh-doi-ky-thuat-hacoled-cung-voi-bac-chinh' => 'hero-team-hacoled-1200.webp',
+        'man-hinh-led-p2.5-trong-nha-9'               => 'hero-led-p2-5-1200.webp',
+        'man-hinh-led-p2-trong-nha'                   => 'hero-led-p2-1200.webp',
+    ];
+    $base = get_template_directory_uri() . '/assets/images/';
+    $urls = explode(',', $value);
+    foreach ($urls as &$url) {
+        foreach ($map as $needle => $webp) {
+            if (strpos($url, $needle) !== false) {
+                $url = $base . $webp;
+                break;
+            }
+        }
+    }
+    unset($url);
+    return implode(',', $urls);
+});
 
 /**
  * Responsive srcset for a theme-local hero image that ships a -768 variant
