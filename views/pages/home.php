@@ -178,13 +178,11 @@ $press_data = $final_press_data;
     if (isset($hero_slides_preload[0])) {
         $preload_url = $hero_slides_preload[0];
         $preload_srcset = '';
-        // For theme-local webp files, prefer the -768 variant on mobile
-        if (strpos($preload_url, get_template_directory_uri()) !== false) {
-            $preload_768 = preg_replace('/\.webp(?:\?.*)?$/i', '-768.webp', $preload_url);
-            $preload_path = str_replace(get_template_directory_uri(), get_template_directory(), $preload_768);
-            if ($preload_768 && is_file($preload_path)) {
-                $preload_url = $preload_768;
-            }
+        // For theme-local webp files with a -768 variant, preload responsively
+        // so mobile fetches the small file and desktop the large one.
+        $preload_local_srcset = hacoled_home_hero_local_srcset($preload_url);
+        if ($preload_local_srcset) {
+            $preload_srcset = ' imagesrcset="' . esc_attr($preload_local_srcset) . '" imagesizes="(max-width:767px) 100vw, 50vw"';
         }
         // For WP uploads, resolve attachment ID and build imagesrcset for responsive preload
         if (strpos($preload_url, '/wp-content/uploads/') !== false) {
@@ -521,7 +519,7 @@ function haco_render_product_slides($categories) {
   <div class="absolute inset-0 z-0 opacity-[0.08] sm:opacity-[0.12] lg:opacity-[0.15] mix-blend-luminosity">
       <img src="<?php echo esc_url(get_theme_mod('hacoled_hero_bg') ?: get_template_directory_uri() . '/assets/images/services-hero.webp'); ?>"
            alt="Đội ngũ HacoLED" class="w-full h-full object-cover" style="object-position: center 30%;"
-           fetchpriority="high" decoding="async"
+           fetchpriority="low" decoding="async"
            data-fallback-src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-hero.webp'); ?>">
       <div class="absolute inset-0 bg-gradient-to-r from-[#0A0000] via-[#0A0000]/80 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-[#0A0000] via-transparent to-[#0A0000]/80"></div>
@@ -786,7 +784,10 @@ function haco_render_product_slides($categories) {
                           $loading = $is_initial ? '' : 'loading="lazy" fetchpriority="low"';
                           // Build srcset for WP uploads attachments so mobile loads the smallest fitting size
                           $slide_srcset = '';
-                          if (strpos($slide_img, '/wp-content/uploads/') !== false) {
+                          $local_srcset = hacoled_home_hero_local_srcset($slide_img);
+                          if ($local_srcset) {
+                              $slide_srcset = ' srcset="' . esc_attr($local_srcset) . '"';
+                          } elseif (strpos($slide_img, '/wp-content/uploads/') !== false) {
                               $att_id = attachment_url_to_postid($slide_img);
                               if ($att_id) {
                                   $srcset_val = wp_get_attachment_image_srcset($att_id, 'full');

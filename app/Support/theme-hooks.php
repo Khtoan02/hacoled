@@ -195,7 +195,12 @@ function hacoled_front_page_asset_cleanup() {
         'wc-add-to-cart',
         'woocommerce',
         'jquery-blockui',
+        'wc-jquery-blockui',
         'js-cookie',
+        'wc-js-cookie',
+        // Site Kit's WooCommerce event provider depends on jQuery + woocommerce
+        // and re-pulls them; the homepage has no add-to-cart to track.
+        'googlesitekit-events-provider-woocommerce',
         'sourcebuster-js',
         'wc-order-attribution',
         'jquery-migrate',
@@ -247,15 +252,33 @@ foreach ([
 unset($_hsl_mod, $_hsl_needle);
 
 /**
+ * Responsive srcset for a theme-local hero image that ships a -768 variant
+ * (e.g. hero-team-hacoled-1200.webp + hero-team-hacoled-768.webp).
+ * Returns '' when the URL is not a theme asset or no small variant exists.
+ */
+function hacoled_home_hero_local_srcset($url) {
+    $base_uri = get_template_directory_uri() . '/assets/images/';
+    if (!is_string($url) || strpos($url, $base_uri) !== 0) {
+        return '';
+    }
+    $file = substr(strtok($url, '?'), strlen($base_uri));
+    if (!preg_match('/^(.+?)-1200\.webp$/i', $file, $m)) {
+        return '';
+    }
+    $small = $m[1] . '-768.webp';
+    if (!is_file(get_template_directory() . '/assets/images/' . $small)) {
+        return '';
+    }
+    return $base_uri . $small . ' 768w, ' . $base_uri . $file . ' 1200w';
+}
+
+/**
  * Preload LCP hero background image on front page to eliminate 1.2s resource load delay.
  */
 function hacoled_preload_front_page_hero_lcp() {
-    if (is_front_page()) {
-        $hero_bg = get_theme_mod('hacoled_hero_bg') ?: (get_template_directory_uri() . '/assets/images/services-hero.webp');
-        if (!empty($hero_bg)) {
-            echo '<link rel="preload" as="image" href="' . esc_url($hero_bg) . '" fetchpriority="high">' . "\n";
-        }
-    }
+    // Front page: the hero background is a decorative layer at 8-15% opacity,
+    // so it must not compete with the real LCP image (first hero slide), which
+    // views/pages/home.php preloads itself.
     // Category landing pages: static hero background image
     if (is_tax() || is_category()) {
         $hero_bg = get_template_directory_uri() . '/assets/images/hero-led-outdoor-building.webp';

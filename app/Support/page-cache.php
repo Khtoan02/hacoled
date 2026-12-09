@@ -84,12 +84,35 @@ function hacoled_page_cache_is_cacheable_request() {
 }
 
 /**
+ * Drop ad/analytics tracking parameters from the cache key so visitors coming
+ * from Google Ads, Facebook or Zalo links (utm_*, gclid, fbclid...) are served
+ * the same cached page instead of forcing a 1-3s PHP render every time.
+ * The parameters stay in the browser URL, so GA4 attribution is unaffected.
+ */
+function hacoled_page_cache_normalize_uri($uri) {
+    $parts = explode('?', $uri, 2);
+    if (count($parts) < 2 || $parts[1] === '') {
+        return $parts[0];
+    }
+    $kept = [];
+    foreach (explode('&', $parts[1]) as $pair) {
+        $name = strtolower(urldecode(strtok($pair, '=')));
+        if ($name === '' || strpos($name, 'utm_') === 0
+            || in_array($name, ['gclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid', 'fbclid', 'msclkid', 'zarsrc', '_gl', 'srsltid', 'ttclid', 'mc_cid', 'mc_eid'], true)) {
+            continue;
+        }
+        $kept[] = $pair;
+    }
+    return $kept ? $parts[0] . '?' . implode('&', $kept) : $parts[0];
+}
+
+/**
  * Generate a unique cache key based on URL, scheme and device type.
  */
 function hacoled_page_cache_key() {
     $scheme = is_ssl() ? 'https' : 'http';
     $host   = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
-    $uri    = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+    $uri    = hacoled_page_cache_normalize_uri((string) ($_SERVER['REQUEST_URI'] ?? '/'));
     $device = wp_is_mobile() ? 'mobile' : 'desktop';
 
     return HACOLED_PAGE_CACHE_GROUP . ':' . md5($scheme . '://' . $host . $uri . '|' . $device);
