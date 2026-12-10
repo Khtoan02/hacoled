@@ -38,7 +38,7 @@ $subcat_definitions = [
         'watermark'   => 'INDOOR',
         'badge'       => 'DANH MỤC 01 · BÁN CHẠY NHẤT',
         'subtitle'    => 'Hội Trường, Phòng Họp Trực Tuyến & Tiệc Cưới',
-        'desc'        => 'Dòng sản phẩm LED siêu nét P0.9, P1.25, P1.53, P2.0, P2.5, P3.0 chuyên dụng cho hội trường, phòng hội nghị và trung tâm tiệc cưới. Tần số quét 3840Hz, góc nhìn 160° bảo vệ mắt.',
+        'desc'        => 'Màn hình LED trong nhà P0.9 – P3 cho hội trường, phòng họp, giảng đường và sảnh sự kiện. Điểm ảnh được chọn theo khoảng cách quan sát để hình ảnh, chữ và dữ liệu luôn sắc nét.',
         'highlight'   => 'Công nghệ COB & SMD cao cấp · Tần số quét 3840Hz · Chống lóa mắt góc rộng 160°',
         'fallback_products' => [
             [
@@ -90,7 +90,7 @@ $subcat_definitions = [
         'watermark'   => 'OUTDOOR',
         'badge'       => 'DANH MỤC 02 · KHÁNG NƯỚC IP65',
         'subtitle'    => 'Chống Chói Nắng, Độ Sáng 8000 Nits & Bền Bỉ Thời Tiết',
-        'desc'        => 'Dòng màn hình LED ngoài trời P2.5, P3.0, P4.0, P5.0, P10 chuyên dụng cho sự kiện quảng trường, sân vận động và biển hiệu mặt tiền tòa nhà cao tầng.',
+        'desc'        => 'Màn hình LED ngoài trời P3 – P10 độ sáng cao cho mặt tiền công trình, cơ quan, trường học và biển quảng cáo; cabinet phù hợp môi trường mưa, bụi, nắng gió, kết cấu thiết kế theo vị trí lắp đặt.',
         'highlight'   => 'Kháng nước chuẩn IP65 · Độ sáng vượt trội 6000-8000 nits · Chịu nhiệt từ -20°C đến +65°C',
         'fallback_products' => [
             [
@@ -142,7 +142,7 @@ $subcat_definitions = [
         'watermark'   => 'BILLBOARD',
         'badge'       => 'DANH MỤC 03 · DOOH QUẢNG CÁO TẤM LỚN',
         'subtitle'    => 'Mặt Tiền Tòa Nhà, TTTM & Poster Điện Tử Di Động',
-        'desc'        => 'Giải pháp quảng cáo kỹ thuật số ngoài trời (DOOH), poster LED di động showroom và biển bảng màn hình LED trung tâm thương mại điều khiển từ xa qua Cloud.',
+        'desc'        => 'Giải pháp LED quảng cáo cho mặt tiền tòa nhà, trung tâm thương mại và showroom; quản lý và lập lịch nội dung qua Media Player hoặc Cloud CMS.',
         'highlight'   => 'Điều khiển nội dung từ xa qua Cloud IoT · Tiết kiệm điện năng 35% · Khung thép kết cấu chịu bão',
         'fallback_products' => [
             [
@@ -187,7 +187,7 @@ $subcat_definitions = [
         'watermark'   => 'SOLUTIONS',
         'badge'       => 'DANH MỤC 04 · GIẢI PHÁP TRỌN GÓI',
         'subtitle'    => 'Tối Ưu Hóa Theo Ngành Nghề & Mục Đích Sử Dụng',
-        'desc'        => 'Các gói giải pháp màn hình LED trọn gói cho Trung tâm điều hành thông minh (NOC/SOC), Giáo dục trường học, Bệnh viện y tế và Nhà hàng khách sạn.',
+        'desc'        => 'Giải pháp màn hình LED trọn gói theo ngành: trung tâm điều hành, giáo dục, y tế, nhà hàng – khách sạn và không gian văn hóa.',
         'highlight'   => 'Tích hợp phần mềm điều khiển đa nhiệm · Hỗ trợ chia nhiều khung hình 4K song song',
         'fallback_products' => [
             [
@@ -232,7 +232,7 @@ $subcat_definitions = [
         'watermark'   => 'STUDIO xR',
         'badge'       => 'DANH MỤC 05 · TRƯỜNG QUAY ẢO',
         'subtitle'    => 'Virtual Production, Phim Trường Điện Ảnh & Đài Truyền Hình',
-        'desc'        => 'Màn hình LED trường quay ảo đỉnh cao với tần số quét 7680Hz, tái tạo màu HDR10, phục vụ ghi hình trực tiếp không sọc nhiễu (anti-moire).',
+        'desc'        => 'Màn hình LED cho trường quay, phim trường và đài truyền hình; cấu hình tần số quét và xử lý hình ảnh phù hợp ghi hình, hạn chế sọc nhiễu trên camera.',
         'highlight'   => 'Tần số quét 7680Hz siêu mượt · Hỗ trợ Genlock chống quét sọc · Sàn LED chịu lực 2 tấn/m²',
         'fallback_products' => [
             [
@@ -277,7 +277,7 @@ $subcat_definitions = [
         'watermark'   => 'CURVED 3D',
         'badge'       => 'DANH MỤC 06 · MẶT CONG NGHỆ THUẬT',
         'subtitle'    => 'Uốn Lượn 360° Kiến Trúc & Hiệu Ứng 3D Không Cần Kính',
-        'desc'        => 'Module dẻo linh hoạt uốn cong theo mọi kết cấu kiến trúc cột tròn, mặt dựng lượn sóng hoặc màn hình góc vuông 90 độ hiệu ứng 3D sống động.',
+        'desc'        => 'Module LED dẻo uốn theo cột tròn, mặt dựng cong hoặc góc 90 độ, tạo hiệu ứng thị giác 3D cho sảnh và mặt tiền công trình.',
         'highlight'   => 'Khung CNC uốn cong chuẩn xác từng mm · Góc nối liền mạch không tì vết · Hiệu ứng 3D sống động',
         'fallback_products' => [
             [
@@ -322,7 +322,7 @@ $subcat_definitions = [
         'watermark'   => 'FILM GLASS',
         'badge'       => 'DANH MỤC 07 · CÔNG NGHỆ ĐỘT PHÁ',
         'subtitle'    => 'Độ Trong Suốt > 85% Dán Trực Tiếp Vách Kính Tòa Nhà',
-        'desc'        => 'Công nghệ LED Film mỏng nhẹ dán trực tiếp lên vách kính showroom và tòa nhà, biến mặt kính trong suốt thành màn hình video phát sáng rực rỡ.',
+        'desc'        => 'Màn hình LED trong suốt và LED film cho mặt kính showroom, trung tâm thương mại và tòa nhà: hiển thị sống động mà vẫn giữ độ thoáng, ánh sáng và tầm nhìn của kiến trúc.',
         'highlight'   => 'Độ truyền sáng 85% giữ trọn ánh sáng tự nhiên · Siêu mỏng 2.5mm · Trọng lượng nhẹ chỉ 3kg/m²',
         'fallback_products' => [
             [
@@ -502,7 +502,7 @@ $solutions_data = [
         'id'        => 'hoi-truong',
         'title'     => 'Giải Pháp Không Gian Hội Trường',
         'tag'       => 'HỘI TRƯỜNG ĐA NĂNG · 100 - 500 CHỖ',
-        'subtitle'  => 'Tổ hợp hiển thị LED siêu nét và âm thanh hội trường phủ đều, truyền tải rõ ràng tới mọi vị trí trong khán phòng đa năng.',
+        'subtitle'  => 'Giải pháp hiển thị và âm thanh đồng bộ, giúp nội dung được truyền tải rõ ràng tới mọi vị trí trong hội trường.',
         'icon'      => 'ph-buildings',
         'full_img'  => $theme_uri . '/assets/images/solutions/solution-hoi-truong.png',
         'scene_img' => $theme_uri . '/assets/images/solutions/space-hoi-truong.webp',
@@ -511,7 +511,7 @@ $solutions_data = [
             ['number' => '02', 'name' => 'Loa Hội Trường', 'specs' => 'Phủ âm đều, chống dội âm', 'icon' => 'ph-speaker-hifi'],
             ['number' => '03', 'name' => 'Màn Hình Phụ', 'specs' => 'Đồng bộ cho hàng ghế xa', 'icon' => 'ph-television'],
             ['number' => '04', 'name' => 'Micro', 'specs' => 'Micro chủ tọa & đại biểu', 'icon' => 'ph-microphone'],
-            ['number' => '05', 'name' => 'Bộ Xử Lý Trung Tâm', 'specs' => 'Video 4K & quản lý nguồn', 'icon' => 'ph-hard-drives'],
+            ['number' => '05', 'name' => 'Bộ Xử Lý Trung Tâm', 'specs' => 'Xử lý hình ảnh & quản lý nguồn', 'icon' => 'ph-hard-drives'],
             ['number' => '06', 'name' => 'Ánh Sáng', 'specs' => 'Đèn Moving Head, Par LED', 'icon' => 'ph-lightbulb'],
         ]
     ],
@@ -519,23 +519,23 @@ $solutions_data = [
         'id'        => 'phong-hop',
         'title'     => 'Giải Pháp Không Gian Phòng Họp',
         'tag'       => 'PHÒNG HỌP DOANH NGHIỆP · 15 - 50 NGƯỜI',
-        'subtitle'  => 'Hội nghị truyền hình 4K đa điểm cầu, hiển thị biểu đồ sắc nét và âm thanh hội nghị thu phát tự nhiên, vận hành 1 chạm.',
+        'subtitle'  => 'Tối ưu trình chiếu, phát biểu và trao đổi với hệ thống hiển thị – âm thanh gọn gàng, dễ vận hành.',
         'icon'      => 'ph-users',
         'full_img'  => $theme_uri . '/assets/images/solutions/solution-phong-hop.png',
         'scene_img' => $theme_uri . '/assets/images/solutions/space-phong-hop.webp',
         'items'     => [
-            ['number' => '01', 'name' => 'Màn Hình LED', 'specs' => 'Fine Pitch P1.25 – P1.86', 'icon' => 'ph-monitor'],
-            ['number' => '02', 'name' => 'Loa Hội Trường', 'specs' => 'Khử tiếng vọng, rõ tiếng', 'icon' => 'ph-speaker-hifi'],
+            ['number' => '01', 'name' => 'Màn Hình LED', 'specs' => 'Fine Pitch P1.25 – P2.5', 'icon' => 'ph-monitor'],
+            ['number' => '02', 'name' => 'Loa Hội Trường', 'specs' => 'Giọng nói rõ, phủ âm đồng đều', 'icon' => 'ph-speaker-hifi'],
             ['number' => '03', 'name' => 'Màn Hình Phụ', 'specs' => 'Góc nhìn 2 bên phòng họp', 'icon' => 'ph-television'],
-            ['number' => '04', 'name' => 'Micro', 'specs' => 'Micro cổ ngỗng từng vị trí', 'icon' => 'ph-microphone'],
-            ['number' => '05', 'name' => 'Bộ Xử Lý Trung Tâm', 'specs' => 'DSP & giải mã Zoom/Teams', 'icon' => 'ph-cpu'],
+            ['number' => '04', 'name' => 'Micro', 'specs' => 'Micro chủ tọa & đại biểu', 'icon' => 'ph-microphone'],
+            ['number' => '05', 'name' => 'Bộ Xử Lý Trung Tâm', 'specs' => 'DSP, amply & bộ điều khiển', 'icon' => 'ph-cpu'],
         ]
     ],
     'truong-hoc' => [
         'id'        => 'truong-hoc',
         'title'     => 'Giải Pháp Giảng Đường - Trường Học',
         'tag'       => 'GIẢNG ĐƯỜNG ĐẠI HỌC · 100 - 300 CHỖ',
-        'subtitle'  => 'Nâng cao hiệu quả giảng dạy trực quan với màn hình LED cỡ lớn bảo vệ thị lực và hệ thống trợ giảng âm thanh phủ đều.',
+        'subtitle'  => 'Nâng cao hiệu quả giảng dạy và tiếp nhận nội dung bằng hệ thống hiển thị – âm thanh phù hợp môi trường giáo dục.',
         'icon'      => 'ph-graduation-cap',
         'full_img'  => $theme_uri . '/assets/images/solutions/solution-truong-hoc.jpg',
         'scene_img' => $theme_uri . '/assets/images/solutions/space-truong-hoc.webp',
@@ -551,33 +551,33 @@ $solutions_data = [
         'id'        => 'san-khau',
         'title'     => 'Giải Pháp Sân Khấu & Sự Kiện',
         'tag'       => 'SÂN KHẤU & BIỂU DIỄN NGHỆ THUẬT',
-        'subtitle'  => 'Tổ hợp biểu diễn hoành tráng kết hợp backdrop LED 3840Hz, dàn âm thanh Line Array uy lực và ánh sáng moving head chuyên nghiệp.',
+        'subtitle'  => 'Kết hợp màn hình LED, âm thanh và ánh sáng để tạo không gian trình diễn nổi bật, linh hoạt theo từng kịch bản sự kiện.',
         'icon'      => 'ph-confetti',
         'full_img'  => $theme_uri . '/assets/images/solutions/solution-san-khau.png',
         'scene_img' => $theme_uri . '/assets/images/solutions/space-san-khau.webp',
         'items'     => [
-            ['number' => '01', 'name' => 'Màn Hình LED', 'specs' => 'Quét 3840Hz chống sọc', 'icon' => 'ph-monitor'],
-            ['number' => '02', 'name' => 'Loa Sự Kiện', 'specs' => 'Dàn treo Line Array khủng', 'icon' => 'ph-speaker-hifi'],
-            ['number' => '03', 'name' => 'Micro', 'specs' => 'Bắt sóng xa, chống hú rít', 'icon' => 'ph-microphone'],
+            ['number' => '01', 'name' => 'Màn Hình LED', 'specs' => 'Backdrop & video rõ nét', 'icon' => 'ph-monitor'],
+            ['number' => '02', 'name' => 'Loa Sự Kiện', 'specs' => 'Phủ âm đều không gian sự kiện', 'icon' => 'ph-speaker-hifi'],
+            ['number' => '03', 'name' => 'Micro', 'specs' => 'Micro không dây cho MC, nghệ sĩ', 'icon' => 'ph-microphone'],
             ['number' => '04', 'name' => 'Bàn Mixer & DSP', 'specs' => 'Cân chỉnh âm thanh chi tiết', 'icon' => 'ph-sliders-horizontal'],
             ['number' => '05', 'name' => 'Bộ Xử Lý Trung Tâm', 'specs' => 'Amply & chia tín hiệu', 'icon' => 'ph-hard-drives'],
-            ['number' => '06', 'name' => 'Ánh Sáng', 'specs' => 'Moving head, Par LED, Beam', 'icon' => 'ph-lightbulb'],
+            ['number' => '06', 'name' => 'Ánh Sáng', 'specs' => 'Wash, moving head, spotlight', 'icon' => 'ph-lightbulb'],
         ]
     ],
     'ngoai-troi' => [
         'id'        => 'ngoai-troi',
         'title'     => 'Giải Pháp Quảng Cáo Ngoài Trời',
         'tag'       => 'QUẢNG CÁO NGOÀI TRỜI (DOOH)',
-        'subtitle'  => 'Màn hình LED biển hiệu & Billboard độ sáng cực cao 7500 nits, chuẩn kháng nước IP68, quản trị phát video từ xa qua Cloud IoT liên tục 24/7.',
+        'subtitle'  => 'Giải pháp LED độ sáng cao, giúp nội dung quảng cáo nổi bật và duy trì khả năng hiển thị ổn định trong môi trường ngoài trời.',
         'icon'      => 'ph-megaphone',
         'full_img'  => $theme_uri . '/assets/images/solutions/solution-ngoai-troi.png',
         'scene_img' => $theme_uri . '/assets/images/solutions/space-ngoai-troi.webp',
         'items'     => [
-            ['number' => '01', 'name' => 'Màn Hình LED', 'specs' => 'Outdoor IP68, 7500 nits', 'icon' => 'ph-monitor'],
-            ['number' => '02', 'name' => 'Bộ Xử Lý Trung Tâm', 'specs' => 'Processor & card phát đồng bộ', 'icon' => 'ph-cpu'],
-            ['number' => '03', 'name' => 'Hệ Thống Cloud CMS', 'specs' => 'Lập lịch phát video từ xa', 'icon' => 'ph-cloud-arrow-up'],
-            ['number' => '04', 'name' => 'Nguồn & Chống Sét', 'specs' => 'Tủ điện an toàn, lọc sét', 'icon' => 'ph-lightning'],
-            ['number' => '05', 'name' => 'Khung Kết Cấu', 'specs' => 'Khung thép chịu bão cấp 12', 'icon' => 'ph-frame-corners'],
+            ['number' => '01', 'name' => 'Màn Hình LED', 'specs' => 'Độ sáng cao, P4 – P10', 'icon' => 'ph-monitor'],
+            ['number' => '02', 'name' => 'Bộ Xử Lý Trung Tâm', 'specs' => 'Xử lý & đồng bộ tín hiệu', 'icon' => 'ph-cpu'],
+            ['number' => '03', 'name' => 'Hệ Thống Cloud CMS', 'specs' => 'Media Player / Cloud CMS', 'icon' => 'ph-cloud-arrow-up'],
+            ['number' => '04', 'name' => 'Nguồn & Chống Sét', 'specs' => 'Phân phối & bảo vệ nguồn điện', 'icon' => 'ph-lightning'],
+            ['number' => '05', 'name' => 'Khung Kết Cấu', 'specs' => 'Thiết kế theo tải trọng công trình', 'icon' => 'ph-frame-corners'],
         ]
     ],
 ];
@@ -599,31 +599,30 @@ $solutions_data = [
     <div class="max-w-[1440px] mx-auto w-full relative z-10 space-y-6 my-auto flex flex-col items-start">
       
       <!-- Left-Aligned Hero Content Block (Natural Reading Flow) -->
-      <div class="max-w-xl lg:max-w-2xl space-y-6 w-full text-left">
+      <div class="max-w-xl lg:max-w-[46rem] space-y-6 w-full text-left">
         <!-- Top Badge (Ultra Transparent Glass + Yellow Dot) -->
         <div class="flex justify-start">
           <div class="inline-flex items-center gap-2.5 bg-black/40 lg:bg-white/20 border border-white/40 px-4 py-2 rounded-full text-xs font-mono font-bold text-white shadow-xl backdrop-blur-xl">
             <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24] animate-pulse"></span>
-            <span>HACOLED PRO · Đơn vị cung cấp giải pháp uy tín cho các công trình lớn</span>
+            <span>HACOLED · Đối tác tin cậy cho các công trình lớn</span>
           </div>
         </div>
 
         <!-- Headline: From White to Premium Gold Yellow -->
-        <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.1] text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FDE047] to-[#FBBF24] drop-shadow-md">
-          Màn Hình LED Đỉnh Cao<br/>
-          Chính Hãng Tận Xưởng 2026.
+        <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.1] text-balance text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FDE047] to-[#FBBF24] drop-shadow-md">
+          Kiến Tạo Không Gian Hiển Thị Cho Những Công Trình Lớn.
         </h1>
 
         <!-- Ultra-Transparent Glass Description Box -->
         <p class="text-slate-100 text-sm sm:text-base leading-relaxed font-medium bg-black/45 p-6 rounded-2xl border border-white/20 shadow-2xl backdrop-blur-xl">
-          Tổng kho phân phối và thi công trọn gói màn hình LED trong nhà, ngoài trời, hội trường, phòng họp, sân khấu, studio từ <strong class="text-[#FBBF24] font-bold">P0.9 đến P10</strong>. Đầy đủ chứng chỉ CO/CQ chính hãng, khảo sát & mô phỏng 3D miễn phí, bảo hành vàng tận nơi theo hợp đồng.
+          Tư vấn, thiết kế và thi công trọn gói màn hình LED cho hội trường, phòng họp, giảng đường, sân khấu, quảng cáo ngoài trời và mặt dựng kính, từ Fine Pitch <strong class="text-[#FBBF24] font-bold">P0.9 đến P10</strong>. Từ 2019, HacoLED đồng hành cùng Tổng Công ty Đường sắt Việt Nam, Kiểm toán Nhà nước, Viettel Data Center, Sân bay Cam Ranh. Thiết bị có CO/CQ, bảo hành chính hãng theo hợp đồng.
         </p>
 
         <div class="flex flex-wrap items-center gap-4 pt-2">
           <!-- Primary CTA Button (Yellow Hero Accent) -->
           <button type="button" onclick="openQuoteModal('Tất cả màn hình LED')" data-track-cta="btn-quote-hero" data-track-label="Hero: Khảo Sát & Báo Giá Ngay" class="inline-flex items-center gap-2.5 bg-[#FBBF24] hover:bg-amber-400 text-slate-950 font-black text-xs uppercase px-7 py-4 rounded-xl transition-all duration-300 shadow-2xl shadow-amber-500/30 border border-amber-300 cursor-pointer">
             <i class="ph-bold ph-chats-circle text-base"></i>
-            <span>Khảo Sát & Báo Giá Ngay</span>
+            <span>Nhận Tư Vấn Phương Án</span>
           </button>
           <!-- Secondary Ultra-Glass Button -->
           <a href="#solutions-studio-section" data-track-cta="btn-scroll-solutions" data-track-label="Hero: Cuộn Xem 5 Giải Pháp Không Gian" class="inline-flex items-center gap-2.5 bg-black/40 lg:bg-white/20 backdrop-blur-xl border border-white/40 text-white hover:bg-white/30 font-bold text-xs uppercase px-6 py-4 rounded-xl transition-all duration-300 shadow-lg">
@@ -971,16 +970,16 @@ $solutions_data = [
         <div class="space-y-3 max-w-xl">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/60 text-[#B31217] text-xs font-mono font-bold tracking-wider uppercase shadow-sm">
             <span class="w-2 h-2 rounded-full bg-[#B31217] animate-pulse"></span>
-            <span>HỒ SƠ DỰ ÁN THỰC TẾ · HACOLED</span>
+            <span>HỒ SƠ NĂNG LỰC 2026 · DỰ ÁN THỰC TẾ</span>
           </div>
           <h2 class="text-3xl sm:text-5xl font-black tracking-tight uppercase text-slate-900 leading-tight">
-            Công Trình Thực Tế <span class="text-[#B31217]">Đã Thi Công.</span>
+            Dấu Ấn Trên <span class="text-[#B31217]">Những Công Trình Lớn.</span>
           </h2>
         </div>
         
         <div class="flex flex-col sm:flex-row sm:items-center gap-5">
           <p class="text-slate-500 text-xs sm:text-sm max-w-md font-normal leading-relaxed">
-            Dưới đây là một số dự án màn hình LED tiêu biểu trong danh mục dự án được HacoLED thiết kế và lắp đặt trọn gói. Rê chuột để dừng hoặc nhấp để phóng to ảnh.
+            Tuyển chọn từ hồ sơ năng lực 2026: các công trình HacoLED tư vấn, thiết kế và thi công trọn gói cho cơ quan nhà nước, doanh nghiệp và trường học. Rê chuột để dừng, nhấp để xem ảnh lớn.
           </p>
           <!-- Navigation Arrow Buttons -->
           <div class="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
@@ -1106,11 +1105,11 @@ $solutions_data = [
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="space-y-3 max-w-xl">
           <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight text-slate-900 leading-tight">
-            Khách Hàng Nói Gì <span class="text-[#B31217]">Về HacoLED.</span>
+            Được Tin Chọn Bởi <span class="text-[#B31217]">Những Đơn Vị Hàng Đầu.</span>
           </h2>
         </div>
         <p class="text-slate-500 text-xs sm:text-sm max-w-md font-normal leading-relaxed">
-          Ý kiến đánh giá và sự hài lòng thực tế từ các đơn vị đã lắp đặt màn hình LED HacoLED trên toàn quốc.
+          Trích từ danh mục dự án trong hồ sơ năng lực HacoLED 2026: cơ quan nhà nước, hạ tầng số và doanh nghiệp trên toàn quốc.
         </p>
       </div>
 
@@ -1119,18 +1118,16 @@ $solutions_data = [
         <!-- Review 1 -->
         <div class="bg-[#FAFAFA] p-7 rounded-3xl border border-slate-200/90 shadow-lg space-y-5 flex flex-col justify-between">
           <div class="space-y-3">
-            <div class="flex text-amber-400 text-sm gap-1">
-              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
-            </div>
+            <div class="text-[10px] font-mono font-bold tracking-wider text-[#B31217] uppercase">CƠ QUAN NHÀ NƯỚC · HẠ TẦNG GIAO THÔNG</div>
             <p class="text-xs text-slate-600 font-normal leading-relaxed">
-              "Màn hình LED P2.0 hội trường lắp đặt rất sắc nét, màu sắc tươi sáng. Kỹ thuật viên thi công trong đêm để sáng hôm sau chúng tôi kịp tổ chức đại hội cổ đông."
+              Màn hình LED P3 trong nhà và màn hình LED ngoài trời, phục vụ hội họp, điều hành và truyền thông của Tổng công ty.
             </p>
           </div>
           <div class="pt-4 border-t border-slate-200/60 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-[#B31217] text-white font-bold flex items-center justify-center text-xs shadow-md">V</div>
+            <div class="w-9 h-9 rounded-full bg-[#B31217] text-white font-bold flex items-center justify-center text-xs shadow-md">Đ</div>
             <div>
-              <h5 class="text-xs font-bold text-slate-900">Ban Quản Lý Dự Án</h5>
-              <span class="text-[10px] text-slate-500 font-mono">Vietcombank Tower</span>
+              <h5 class="text-xs font-bold text-slate-900">Tổng Công ty Đường sắt Việt Nam</h5>
+              <span class="text-[10px] text-slate-500 font-mono">LED trong nhà & ngoài trời</span>
             </div>
           </div>
         </div>
@@ -1138,18 +1135,16 @@ $solutions_data = [
         <!-- Review 2 -->
         <div class="bg-[#FAFAFA] p-7 rounded-3xl border border-slate-200/90 shadow-lg space-y-5 flex flex-col justify-between">
           <div class="space-y-3">
-            <div class="flex text-amber-400 text-sm gap-1">
-              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
-            </div>
+            <div class="text-[10px] font-mono font-bold tracking-wider text-[#B31217] uppercase">HẠ TẦNG SỐ · TRUNG TÂM DỮ LIỆU</div>
             <p class="text-xs text-slate-600 font-normal leading-relaxed">
-              "Hệ thống màn hình LED ngoài trời P4.0 hoạt động rất ổn định dưới mưa nắng miền Trung. Rất hài lòng với dịch vụ bảo hành vàng định kỳ của HacoLED."
+              Hệ thống màn hình ghép 6x2 cho trung tâm dữ liệu, phục vụ trình chiếu, giám sát và điều hành với yêu cầu đồng bộ, rõ nét và ổn định.
             </p>
           </div>
           <div class="pt-4 border-t border-slate-200/60 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-[#B31217] text-white font-bold flex items-center justify-center text-xs shadow-md">G</div>
+            <div class="w-9 h-9 rounded-full bg-[#B31217] text-white font-bold flex items-center justify-center text-xs shadow-md">V</div>
             <div>
-              <h5 class="text-xs font-bold text-slate-900">Giám đốc Vận Hành</h5>
-              <span class="text-[10px] text-slate-500 font-mono">Geleximco Building</span>
+              <h5 class="text-xs font-bold text-slate-900">Viettel Data Center</h5>
+              <span class="text-[10px] text-slate-500 font-mono">Màn hình ghép trung tâm dữ liệu</span>
             </div>
           </div>
         </div>
@@ -1157,18 +1152,16 @@ $solutions_data = [
         <!-- Review 3 -->
         <div class="bg-[#FAFAFA] p-7 rounded-3xl border border-slate-200/90 shadow-lg space-y-5 flex flex-col justify-between">
           <div class="space-y-3">
-            <div class="flex text-amber-400 text-sm gap-1">
-              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
-            </div>
+            <div class="text-[10px] font-mono font-bold tracking-wider text-[#B31217] uppercase">DOANH NGHIỆP · PHÒNG HỌP</div>
             <p class="text-xs text-slate-600 font-normal leading-relaxed">
-              "Màn hình cong góc 90 độ hiệu ứng 3D Naked-Eye tại tòa nhà của chúng tôi thu hút lượng tương tác cực lớn trên mạng xã hội. Một khoản đầu tư truyền thông tuyệt vời!"
+              Màn hình LED Fine Pitch P0.9 cho không gian phòng họp, hiển thị sắc nét tài liệu, dữ liệu và hội nghị trực tuyến ở cự ly gần.
             </p>
           </div>
           <div class="pt-4 border-t border-slate-200/60 flex items-center gap-3">
             <div class="w-9 h-9 rounded-full bg-[#B31217] text-white font-bold flex items-center justify-center text-xs shadow-md">S</div>
             <div>
-              <h5 class="text-xs font-bold text-slate-900">Phòng Marketing Dự Án</h5>
-              <span class="text-[10px] text-slate-500 font-mono">Sun Group Landmark</span>
+              <h5 class="text-xs font-bold text-slate-900">Công ty Cổ phần Shome</h5>
+              <span class="text-[10px] text-slate-500 font-mono">LED P0.9 phòng họp</span>
             </div>
           </div>
         </div>
@@ -1197,13 +1190,13 @@ $solutions_data = [
         
         <!-- Left Callout Box -->
         <div class="lg:col-span-5 bg-white p-8 lg:p-9 rounded-3xl border border-slate-200/90 shadow-lg space-y-6">
-          <h3 class="text-2xl lg:text-3xl font-extrabold text-slate-900">Bạn Cần Kỹ Sư Đến Khảo Sát Tận Nơi?</h3>
+          <h3 class="text-2xl lg:text-3xl font-extrabold text-slate-900">Cần Phương Án Cho Công Trình Của Bạn?</h3>
           <p class="text-xs text-slate-600 font-normal leading-relaxed">
-            Đăng ký thông tin công trình của bạn ngay hôm nay. Đội ngũ kỹ sư HacoLED sẽ cử cán bộ kỹ thuật tới khảo sát đo đạc thực địa trong vòng 2 giờ tại Hà Nội & TP.HCM.
+            Kỹ sư HacoLED khảo sát hiện trạng, đo đạc và đề xuất cấu hình thiết bị, phương án lắp đặt tối ưu hiệu quả đầu tư trước khi lập báo giá. Văn phòng tại Hà Nội, TP.HCM và Tây Nguyên, triển khai trên toàn quốc.
           </p>
           <button type="button" onclick="openQuoteModal('Yêu cầu kỹ sư khảo sát thực địa')" data-track-cta="btn-faq-survey" data-track-label="FAQ: Bấm Yêu Cầu Khảo Sát Tận Nơi 2H" class="w-full inline-flex items-center justify-center gap-2 bg-[#FBBF24] hover:bg-amber-400 text-slate-950 font-black text-xs uppercase py-4 rounded-xl transition-colors shadow-md cursor-pointer">
             <i class="ph-bold ph-phone-call text-base"></i>
-            <span>Yêu cầu khảo sát ngay</span>
+            <span>Đặt lịch khảo sát</span>
           </button>
         </div>
 
@@ -1213,10 +1206,10 @@ $solutions_data = [
 
           <?php
           $landing_faqs = [
-              ['HacoLED có hỗ trợ dựng bản vẽ và mô phỏng 3D miễn phí không?', 'Có. 100% khách hàng khi liên hệ HacoLED đều được kỹ sư đến khảo sát thực địa và dựng bản vẽ phối cảnh 3D góc nhìn mô phỏng miễn phí để duyệt trước khi ký hợp đồng.'],
-              ['Nên chọn màn hình LED P1.5, P2.0 hay P2.5 cho phòng họp?', 'Phụ thuộc vào khoảng cách người ngồi gần nhất đến màn hình. Nếu cự ly từ 1.5m - 2m nên chọn P1.5 hoặc P1.8. Cự ly từ 2.5m trở lên thì P2.0 hoặc P2.5 là lựa chọn tối ưu chi phí và cực kỳ sắc nét.'],
-              ['Thời gian giao hàng và lắp đặt hoàn thiện mất bao lâu?', 'Kho HacoLED luôn có sẵn vật tư module từ P0.9 đến P10. Các dự án quy mô dưới 30m² được thi công hoàn thiện bàn giao trong vòng 24 - 48 giờ làm việc.'],
-              ['Chính sách bảo hành và sửa chữa sự cố như thế nào?', 'HacoLED áp dụng gói Bảo Hành Vàng, thời hạn ghi rõ trong hợp đồng theo từng hạng mục thiết bị. Khi phát sinh sự cố, kỹ sư thường trực tại Hà Nội và TP.HCM có mặt tại công trình trong vòng 2 giờ để xử lý và đổi mới vật tư linh kiện.'],
+              ['HacoLED có khảo sát và lập phương án trước khi báo giá không?', 'Có. Quy trình 6 bước của HacoLED bắt đầu bằng khảo sát hiện trạng, tư vấn giải pháp và thiết kế phương án kỹ thuật, sau đó mới lập báo giá minh bạch và ký kết hợp đồng. Chủ đầu tư nắm rõ cấu hình, kích thước và chi phí trước khi quyết định.'],
+              ['Nên chọn màn hình LED P1.5, P2.0 hay P2.5 cho phòng họp?', 'Phụ thuộc vào khoảng cách người ngồi gần nhất đến màn hình. Nếu cự ly từ 1.5m - 2m nên chọn P1.5 hoặc P1.8. Cự ly từ 2.5m trở lên, P2.0 hoặc P2.5 cân bằng tốt giữa độ nét và chi phí đầu tư.'],
+              ['Thời gian giao hàng và lắp đặt hoàn thiện mất bao lâu?', 'Tiến độ phụ thuộc quy mô, kết cấu và hiện trạng công trình, được thống nhất cụ thể trong hợp đồng. HacoLED chủ động nhân sự, thiết bị và vật tư để thi công đúng kế hoạch, sau đó kiểm tra, nghiệm thu và bàn giao đúng tiêu chuẩn.'],
+              ['Chính sách bảo hành và sửa chữa sự cố như thế nào?', 'Thiết bị được bảo hành chính hãng, thời hạn ghi rõ trong hợp đồng theo từng hạng mục. HacoLED có bộ phận bảo hành và chăm sóc khách hàng riêng, hỗ trợ kỹ thuật 24/7; văn phòng tại Hà Nội, TP.HCM và Tây Nguyên giúp tiếp cận công trình nhanh trên toàn quốc.'],
           ];
           foreach ($landing_faqs as [$faq_q, $faq_a]): ?>
           <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
@@ -1301,11 +1294,11 @@ $solutions_data = [
 
     <div class="space-y-4">
       <h3 class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">
-        Nhận Báo Giá Màn Hình LED Tận Xưởng
+        Nhận Phương Án & Báo Giá Màn Hình LED
       </h3>
       
       <p class="text-xs text-slate-600 leading-relaxed">
-        Kỹ sư HacoLED sẽ liên hệ tư vấn kích thước tối ưu, gửi báo giá chi tiết và lên lịch khảo sát thực địa miễn phí trong 2 giờ.
+        Kỹ sư HacoLED sẽ liên hệ tìm hiểu công trình, tư vấn cấu hình phù hợp và lên lịch khảo sát hiện trạng miễn phí.
       </p>
 
       <form id="landing-lead-form" onsubmit="handleLeadSubmit(event)" class="space-y-3.5 pt-2">
@@ -1342,14 +1335,14 @@ $solutions_data = [
         </button>
 
         <p class="text-[10px] text-center text-slate-400 font-mono">
-          🔒 Thông tin của bạn được cam kết bảo mật 100% · Phản hồi trong 5 phút
+          🔒 Thông tin của bạn được bảo mật · Phản hồi trong giờ làm việc
         </p>
       </form>
 
       <div id="lead-success-msg" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-2">
         <i class="ph-fill ph-check-circle text-emerald-600 text-3xl"></i>
         <h4 class="text-sm font-bold text-emerald-900">Gửi Yêu Cầu Thành Công!</h4>
-        <p class="text-xs text-emerald-700" id="lead-success-text">Kỹ sư HacoLED sẽ gọi điện tư vấn và gửi file báo giá chi tiết qua Zalo cho bạn ngay lập tức.</p>
+        <p class="text-xs text-emerald-700" id="lead-success-text">Kỹ sư HacoLED sẽ gọi điện tư vấn và gửi báo giá chi tiết qua Zalo trong thời gian sớm nhất.</p>
       </div>
 
     </div>

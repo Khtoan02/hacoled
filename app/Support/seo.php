@@ -284,3 +284,85 @@ function hacoled_serve_llms_txt() {
     exit;
 }
 add_action('template_redirect', 'hacoled_serve_llms_txt', -100);
+
+/**
+ * Hidden products (draft / pending / private) keep their old URLs in Google's
+ * index and in backlinks. Instead of a bare 404, send a 301 to the product's
+ * most specific category that still lists published products.
+ */
+function hacoled_hidden_product_redirect_target($product_id)
+{
+    $terms = get_the_terms($product_id, 'product_cat');
+    if (empty($terms) || is_wp_error($terms)) {
+        return home_url('/man-hinh-led/');
+    }
+
+    $best = null;
+    $best_depth = -1;
+    foreach ($terms as $term) {
+        // Walk up from each assigned category to the first one with products.
+        $candidate = $term;
+        while ($candidate && (int) $candidate->count === 0 && $candidate->parent) {
+            $candidate = get_term($candidate->parent, 'product_cat');
+            if (is_wp_error($candidate)) {
+                $candidate = null;
+            }
+        }
+        if (!$candidate || (int) $candidate->count === 0) {
+            continue;
+        }
+        $depth = count(get_ancestors($candidate->term_id, 'product_cat', 'taxonomy'));
+        if ($depth > $best_depth) {
+            $best = $candidate;
+            $best_depth = $depth;
+        }
+    }
+
+    if ($best) {
+        $link = get_term_link($best);
+        if (!is_wp_error($link)) {
+            return $link;
+        }
+    }
+
+    // LCD categories are empty: the closest live range is video wall.
+    foreach ($terms as $term) {
+        if (strpos($term->slug, 'man-hinh-lcd') === 0) {
+            return home_url('/man-hinh-ghep/');
+        }
+    }
+
+    return home_url('/man-hinh-led/');
+}
+
+function hacoled_redirect_hidden_products()
+{
+    if (!is_404() || is_admin()) {
+        return;
+    }
+
+    $path = trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    if ($path === '') {
+        return;
+    }
+    $slug = sanitize_title(rawurldecode(basename($path)));
+    if ($slug === '') {
+        return;
+    }
+
+    global $wpdb;
+    $product_id = (int) $wpdb->get_var($wpdb->prepare(
+        "SELECT ID FROM {$wpdb->posts}
+         WHERE post_name = %s AND post_type = 'product'
+           AND post_status IN ('draft', 'pending', 'private')
+         LIMIT 1",
+        $slug
+    ));
+    if (!$product_id) {
+        return;
+    }
+
+    wp_safe_redirect(hacoled_hidden_product_redirect_target($product_id), 301, 'HacoLED');
+    exit;
+}
+add_action('template_redirect', 'hacoled_redirect_hidden_products', -50);
