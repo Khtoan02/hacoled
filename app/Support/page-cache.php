@@ -217,3 +217,55 @@ add_action('deleted_post', 'hacoled_page_cache_flush');
 add_action('edited_terms', 'hacoled_page_cache_flush');
 add_action('customize_save_after', 'hacoled_page_cache_flush');
 add_action('switch_theme', 'hacoled_page_cache_flush');
+
+/**
+ * Deploys (WP Pusher) replace theme files but never trigger save_post, so the
+ * file cache, the LiteSpeed server cache and the QUIC.cloud edge would keep
+ * serving the previous HTML for days. WP Pusher re-extracts every file, so the
+ * mtime of functions.php changes on each deploy: use it as a fingerprint and
+ * purge everything once on the first PHP request after a deploy.
+ * No LiteSpeed Cache plugin or QUIC.cloud account is needed: both LiteSpeed
+ * and QUIC.cloud act on the X-LiteSpeed-Purge response header.
+ */
+function hacoled_page_cache_purge_on_deploy() {
+    $fingerprint = (string) @filemtime(get_template_directory() . '/functions.php');
+    if ($fingerprint === '' || get_option('hacoled_deploy_fingerprint') === $fingerprint) {
+        return;
+    }
+    update_option('hacoled_deploy_fingerprint', $fingerprint, true);
+    hacoled_page_cache_flush();
+    if (function_exists('hacoled_render_cache_flush')) {
+        hacoled_render_cache_flush();
+    }
+}
+add_action('init', 'hacoled_page_cache_purge_on_deploy', 1);
+
+/**
+ * Manual purge for administrators: "Xoá cache trang" in the admin bar.
+ */
+function hacoled_page_cache_admin_bar($bar) {
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+    $bar->add_node([
+        'id'    => 'hacoled-purge-cache',
+        'title' => 'Xoá cache trang',
+        'href'  => wp_nonce_url(add_query_arg('hacoled_purge_cache', '1', admin_url('index.php')), 'hacoled_purge_cache'),
+    ]);
+}
+add_action('admin_bar_menu', 'hacoled_page_cache_admin_bar', 100);
+
+function hacoled_page_cache_handle_manual_purge() {
+    if (empty($_GET['hacoled_purge_cache']) || !current_user_can('manage_options')) {
+        return;
+    }
+    check_admin_referer('hacoled_purge_cache');
+    hacoled_page_cache_flush();
+    if (function_exists('hacoled_render_cache_flush')) {
+        hacoled_render_cache_flush();
+    }
+    add_action('admin_notices', static function () {
+        echo '<div class="notice notice-success is-dismissible"><p>Đã xoá cache trang (theme, LiteSpeed, QUIC.cloud).</p></div>';
+    });
+}
+add_action('admin_init', 'hacoled_page_cache_handle_manual_purge');
