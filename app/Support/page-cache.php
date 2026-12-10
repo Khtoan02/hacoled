@@ -268,18 +268,33 @@ add_action('switch_theme', 'hacoled_page_cache_flush');
  */
 function hacoled_page_cache_purge_on_deploy() {
     $fingerprint = (string) @filemtime(get_template_directory() . '/functions.php');
-    if ($fingerprint === '' || get_option('hacoled_deploy_fingerprint') === $fingerprint) {
+    if ($fingerprint === '') {
         return;
     }
-    update_option('hacoled_deploy_fingerprint', $fingerprint, true);
+    if (get_option('hacoled_deploy_fingerprint') !== $fingerprint) {
+        update_option('hacoled_deploy_fingerprint', $fingerprint, true);
+        update_option('hacoled_deploy_purge_until', time() + 120, true);
+        hacoled_page_cache_flush();
+        if (function_exists('hacoled_render_cache_flush')) {
+            hacoled_render_cache_flush();
+        }
+    }
+    // The first request after a deploy may reach the origin directly (WP-Cron
+    // loopback, monitoring), so its purge header never passes QUIC.cloud. For
+    // two minutes, every external request re-sends the purge on an uncacheable
+    // response so at least one of them reaches the CDN edge.
+    if (time() > (int) get_option('hacoled_deploy_purge_until', 0)) {
+        return;
+    }
+    $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+    if ($remote === '' || in_array($remote, ['127.0.0.1', '::1', (string) ($_SERVER['SERVER_ADDR'] ?? '')], true)) {
+        return;
+    }
     $GLOBALS['hacoled_page_cache_purging'] = true;
     if (!headers_sent()) {
         header('X-LiteSpeed-Cache-Control: no-cache');
         header('Cache-Control: no-store, max-age=0');
-    }
-    hacoled_page_cache_flush();
-    if (function_exists('hacoled_render_cache_flush')) {
-        hacoled_render_cache_flush();
+        header('X-LiteSpeed-Purge: *');
     }
 }
 add_action('init', 'hacoled_page_cache_purge_on_deploy', 1);
