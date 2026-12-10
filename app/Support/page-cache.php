@@ -29,6 +29,12 @@ function hacoled_page_cache_can_run() {
         return false;
     }
 
+    // The response carrying a deploy purge must itself be uncacheable,
+    // otherwise LiteSpeed/QUIC.cloud ignore the purge header.
+    if (!empty($GLOBALS['hacoled_page_cache_purging'])) {
+        return false;
+    }
+
     // Do not cache search queries or WooCommerce dynamic customer sessions
     if (!empty($_GET['s']) || isset($_GET['add-to-cart'])) {
         return false;
@@ -233,6 +239,11 @@ function hacoled_page_cache_purge_on_deploy() {
         return;
     }
     update_option('hacoled_deploy_fingerprint', $fingerprint, true);
+    $GLOBALS['hacoled_page_cache_purging'] = true;
+    if (!headers_sent()) {
+        header('X-LiteSpeed-Cache-Control: no-cache');
+        header('Cache-Control: no-store, max-age=0');
+    }
     hacoled_page_cache_flush();
     if (function_exists('hacoled_render_cache_flush')) {
         hacoled_render_cache_flush();
