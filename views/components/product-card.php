@@ -79,7 +79,7 @@ $in_stock     = true; // placeholder
               <i class="ph-bold ph-shield-check"></i> Chính Hãng
             </span>
             <span class="pc-tag">
-              <i class="ph-bold ph-check-circle text-amber-500"></i> BH 24t
+              <i class="ph-bold ph-check-circle text-amber-500"></i> BH theo HĐ
             </span>
             <span class="pc-tag">
               <i class="ph-bold ph-check-circle text-amber-500"></i> CO/CQ
