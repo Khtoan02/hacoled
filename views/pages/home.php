@@ -90,7 +90,7 @@ $default_press = array(
         'source' => "VIỆT STOCK",
         'logo' => get_template_directory_uri() . "/assets/images/logo-haco.png",
         'logoDark' => false,
-        'title' => "HACOLED - Đơn vị thi công màn hình LED uy tín, hỗ trợ bảo hành 24 tháng.",
+        'title' => "HACOLED - Đơn vị thi công màn hình LED uy tín, bảo hành chính hãng theo hợp đồng.",
         'img' => get_template_directory_uri() . "/assets/images/services-indoor.webp",
         'url' => "http://vietstock.vn/2024/02/hacoled-don-vi-thi-cong-man-hinh-led-uy-tin-ho-tro-bao-hanh-24-thang-4511-1158530.htm"
     ),
@@ -1221,7 +1221,7 @@ function haco_render_product_slides($categories) {
                                         <p class="text-[9px] sm:text-[10px] font-bold text-white/70 uppercase tracking-wider mt-1">Dự Án LED</p>
                                     </div>
                                     <div class="py-2 px-1 rounded-xl bg-black/15 border border-white/10">
-                                        <p class="text-base sm:text-xl font-extrabold text-amber-300 leading-none">24 T.</p>
+                                        <p class="text-base sm:text-xl font-extrabold text-amber-300 leading-none">Theo HĐ</p>
                                         <p class="text-[9px] sm:text-[10px] font-bold text-white/70 uppercase tracking-wider mt-1">Bảo Hành Vàng</p>
                                     </div>
                                 </div>
@@ -2048,7 +2048,7 @@ function haco_render_product_slides($categories) {
                                     </span>
                                 </summary>
                                 <div class="px-5 pb-4 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4 mt-1 animate-fade-in-up">
-                                    Chúng tôi tự hào mang đến gói bảo hành Vàng từ 24 - 36 tháng tận nơi. Khi có sự cố, đội ngũ kỹ thuật tiếp nhận và hỗ trợ xử lý online 24/7, đồng thời có mặt tại hiện trường trong vòng 12-24h để đảm bảo hệ thống vận hành xuyên suốt.
+                                    Chúng tôi tự hào mang đến gói bảo hành Vàng tận nơi, thời hạn ghi rõ trong hợp đồng theo từng hạng mục thiết bị. Khi có sự cố, đội ngũ kỹ thuật tiếp nhận và hỗ trợ xử lý online 24/7, đồng thời có mặt tại hiện trường trong vòng 12-24h để đảm bảo hệ thống vận hành xuyên suốt.
                                 </div>
                             </details>
 

@@ -105,7 +105,7 @@ if (function_exists('wc_get_products')) {
                 'highlights'  => [
                     'Nhập khẩu chính ngạch, có đầy đủ chứng chỉ CO/CQ.',
                     'Hỗ trợ khảo sát & dựng bản vẽ mô phỏng 3D miễn phí.',
-                    'Bảo hành vàng 36 tháng tận nơi tại Hà Nội & TP.HCM.'
+                    'Bảo hành vàng tận nơi tại Hà Nội & TP.HCM, thời hạn theo hợp đồng.'
                 ]
             ];
         }
@@ -149,7 +149,7 @@ if (empty($staggered_products)) {
                 'highlights'  => [
                     'Nhập khẩu chính ngạch, có đầy đủ chứng chỉ CO/CQ.',
                     'Hỗ trợ khảo sát & dựng bản vẽ mô phỏng 3D miễn phí.',
-                    'Bảo hành vàng 36 tháng tận nơi tại Hà Nội & TP.HCM.'
+                    'Bảo hành vàng tận nơi tại Hà Nội & TP.HCM, thời hạn theo hợp đồng.'
                 ]
             ];
         }
@@ -217,7 +217,7 @@ if (empty($staggered_products)) {
             'highlights'  => [
                 'Thấu kính quang học PMMA đối ứng không gây chói mắt.',
                 'Van thở cân bằng áp suất chống ngưng tụ hơi nước bên trong.',
-                'Bảo hành đổi mới vật tư 36 tháng tận nơi.'
+                'Bảo hành đổi mới vật tư tận nơi theo hợp đồng.'
             ]
         ]
     ];
@@ -400,7 +400,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
               <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold shadow-sm border border-amber-200/60">
                 <i class="ph-bold ph-wrench text-2xl"></i>
               </div>
-              <h4 class="text-xl font-extrabold text-slate-900">Bảo Hành Vàng 36 Tháng</h4>
+              <h4 class="text-xl font-extrabold text-slate-900">Bảo Hành Vàng Theo Hợp Đồng</h4>
               <p class="text-xs text-slate-600 font-normal leading-relaxed">
                 Cam kết khắc phục sự cố tại công trình trong vòng 2 giờ tại Hà Nội và TP.HCM. Bảo trì định kỳ trọn đời.
               </p>
@@ -938,7 +938,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
               <i class="ph-bold ph-caret-down text-[#B31217] faq-icon transition-transform"></i>
             </button>
             <div class="faq-content hidden px-5 pb-5 text-xs text-slate-600 font-normal leading-relaxed border-t border-slate-200/60 pt-3">
-              HacoLED bảo hành vàng 36 tháng cho toàn bộ vật tư. Khi xảy ra sự cố, kỹ sư trực tại Hà Nội và TP.HCM có mặt tại công trình trong vòng 2 giờ để xử lý.
+              HacoLED bảo hành vàng cho toàn bộ vật tư, thời hạn ghi rõ trong hợp đồng theo từng hạng mục. Khi xảy ra sự cố, kỹ sư trực tại Hà Nội và TP.HCM có mặt tại công trình trong vòng 2 giờ để xử lý.
             </div>
           </div>
 

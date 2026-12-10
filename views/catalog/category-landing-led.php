@@ -616,7 +616,7 @@ $solutions_data = [
 
         <!-- Ultra-Transparent Glass Description Box -->
         <p class="text-slate-100 text-sm sm:text-base leading-relaxed font-medium bg-black/45 p-6 rounded-2xl border border-white/20 shadow-2xl backdrop-blur-xl">
-          Tổng kho phân phối và thi công trọn gói màn hình LED trong nhà, ngoài trời, hội trường, phòng họp, sân khấu, studio từ <strong class="text-[#FBBF24] font-bold">P0.9 đến P10</strong>. Đầy đủ chứng chỉ CO/CQ chính hãng, khảo sát & mô phỏng 3D miễn phí, bảo hành vàng 36 tháng tận nơi.
+          Tổng kho phân phối và thi công trọn gói màn hình LED trong nhà, ngoài trời, hội trường, phòng họp, sân khấu, studio từ <strong class="text-[#FBBF24] font-bold">P0.9 đến P10</strong>. Đầy đủ chứng chỉ CO/CQ chính hãng, khảo sát & mô phỏng 3D miễn phí, bảo hành vàng tận nơi theo hợp đồng.
         </p>
 
         <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -1216,7 +1216,7 @@ $solutions_data = [
               ['HacoLED có hỗ trợ dựng bản vẽ và mô phỏng 3D miễn phí không?', 'Có. 100% khách hàng khi liên hệ HacoLED đều được kỹ sư đến khảo sát thực địa và dựng bản vẽ phối cảnh 3D góc nhìn mô phỏng miễn phí để duyệt trước khi ký hợp đồng.'],
               ['Nên chọn màn hình LED P1.5, P2.0 hay P2.5 cho phòng họp?', 'Phụ thuộc vào khoảng cách người ngồi gần nhất đến màn hình. Nếu cự ly từ 1.5m - 2m nên chọn P1.5 hoặc P1.8. Cự ly từ 2.5m trở lên thì P2.0 hoặc P2.5 là lựa chọn tối ưu chi phí và cực kỳ sắc nét.'],
               ['Thời gian giao hàng và lắp đặt hoàn thiện mất bao lâu?', 'Kho HacoLED luôn có sẵn vật tư module từ P0.9 đến P10. Các dự án quy mô dưới 30m² được thi công hoàn thiện bàn giao trong vòng 24 - 48 giờ làm việc.'],
-              ['Chính sách bảo hành và sửa chữa sự cố như thế nào?', 'HacoLED áp dụng gói Bảo Hành Vàng 36 tháng. Khi phát sinh sự cố, kỹ sư thường trực tại Hà Nội và TP.HCM có mặt tại công trình trong vòng 2 giờ để xử lý và đổi mới vật tư linh kiện.'],
+              ['Chính sách bảo hành và sửa chữa sự cố như thế nào?', 'HacoLED áp dụng gói Bảo Hành Vàng, thời hạn ghi rõ trong hợp đồng theo từng hạng mục thiết bị. Khi phát sinh sự cố, kỹ sư thường trực tại Hà Nội và TP.HCM có mặt tại công trình trong vòng 2 giờ để xử lý và đổi mới vật tư linh kiện.'],
           ];
           foreach ($landing_faqs as [$faq_q, $faq_a]): ?>
           <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">

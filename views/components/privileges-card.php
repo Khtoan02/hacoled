@@ -7,7 +7,7 @@
  *     'title'         => 'Đặc Quyền Dịch Vụ',
  *     'subtitle'      => 'Dẫn đầu thị trường',
  *     'commitments'   => ['Hàng chính hãng 100% (CO/CQ)', 'Nguồn gốc xuất xứ rõ ràng', 'Giá cạnh tranh nhất thị trường'],
- *     'perks'         => ['Bảo hành chính hãng 24 – 36 tháng', 'Tư vấn kỹ thuật MIỄN PHÍ 24/7', 'Khảo sát hiện trạng & vẽ 3D miễn phí'],
+ *     'perks'         => ['Bảo hành chính hãng theo hợp đồng', 'Tư vấn kỹ thuật MIỄN PHÍ 24/7', 'Khảo sát hiện trạng & vẽ 3D miễn phí'],
  *     'package_title' => 'Trọn bộ thiết bị',
  *     'package_desc'  => 'Module LED nhập khẩu cao cấp, Video Processor chuyên dụng, Khung nhôm định hình, Nguồn & cáp tín hiệu đồng bộ.'
  * ]);
@@ -23,7 +23,7 @@ $commitments   = $args['commitments'] ?? [
     __('Giá cạnh tranh nhất thị trường', 'hacoled'),
 ];
 $perks         = $args['perks'] ?? [
-    __('Bảo hành chính hãng 24 – 36 tháng', 'hacoled'),
+    __('Bảo hành chính hãng theo hợp đồng', 'hacoled'),
     __('Tư vấn kỹ thuật MIỄN PHÍ 24/7', 'hacoled'),
     __('Khảo sát hiện trạng & vẽ 3D miễn phí', 'hacoled'),
 ];

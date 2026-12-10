@@ -179,10 +179,9 @@ $this->renderHeader($header_type ?? 'default');
         <!-- Stat 4 -->
         <div class="space-y-2 pt-6 md:pt-0">
           <div class="text-3xl sm:text-4xl font-black text-brand-gold flex items-center justify-center gap-0.5">
-            <span class="counter" data-target="36">0</span>
-            <span class="text-lg">T</span>
+            <span>Theo HĐ</span>
           </div>
-          <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest font-mono"><?php _e('Bảo hành vàng tối đa', 'hacoled'); ?></p>
+          <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest font-mono"><?php _e('Bảo hành vàng', 'hacoled'); ?></p>
         </div>
       </div>
     </div>

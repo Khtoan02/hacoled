@@ -461,7 +461,7 @@ $this->renderHeader($header_type ?? 'default');
             <i class="ph-fill ph-handshake text-2xl"></i>
           </div>
           <h3 class="text-base font-extrabold text-slate-900 tracking-wide"><?php echo esc_html($values[2]['title'] ?? __('Dịch vụ tận tâm', 'hacoled')); ?></h3>
-          <p class="text-xs text-slate-500 leading-relaxed"><?php echo esc_html($values[2]['desc'] ?? __('Hỗ trợ kỹ thuật 24/7, xử lý sự cố nhanh chóng, bảo hành vàng lên tới 3 năm.', 'hacoled')); ?></p>
+          <p class="text-xs text-slate-500 leading-relaxed"><?php echo esc_html($values[2]['desc'] ?? __('Hỗ trợ kỹ thuật 24/7, xử lý sự cố nhanh chóng, bảo hành vàng theo hợp đồng.', 'hacoled')); ?></p>
         </div>
       </div>
     </div>

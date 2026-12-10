@@ -63,7 +63,7 @@ class TemplateController extends Controller {
             ],
             [
                 'title' => __('Dịch vụ tận tâm', 'hacoled'),
-                'desc'  => __('Hỗ trợ kỹ thuật 24/7, xử lý sự cố nhanh chóng, bảo hành vàng lên tới 3 năm.', 'hacoled')
+                'desc'  => __('Hỗ trợ kỹ thuật 24/7, xử lý sự cố nhanh chóng, bảo hành vàng theo hợp đồng.', 'hacoled')
             ]
         ];
 

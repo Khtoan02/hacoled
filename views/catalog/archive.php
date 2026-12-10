@@ -245,7 +245,7 @@ $featured_projects = $featured_projects ?? [];
                 <i class="ph-bold ph-wrench text-sm"></i>
               </div>
               <div>
-                <span class="font-bold text-gray-900 block mb-0.5">Bảo hành 24-36 tháng</span>
+                <span class="font-bold text-gray-900 block mb-0.5">Bảo hành theo hợp đồng</span>
                 <span class="text-[11px] leading-relaxed text-gray-500">Bảo trì trọn đời, hỗ trợ kỹ thuật tận nơi
                   24/7.</span>
               </div>
