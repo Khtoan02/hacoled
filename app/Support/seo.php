@@ -192,7 +192,7 @@ function hacoled_output_home_structured_data() {
                 'name' => 'Tuổi thọ trung bình của hệ thống màn hình LED là bao lâu?',
                 'acceptedAnswer' => [
                     '@type' => 'Answer',
-                    'text' => 'Với linh kiện phù hợp và hệ thống tản nhiệt được thi công đúng kỹ thuật, màn hình LED có tuổi thọ thiết kế lên tới 100.000 giờ hoạt động.',
+                    'text' => 'Tuổi thọ phụ thuộc chip LED, mức độ sáng vận hành và điều kiện tản nhiệt. HacoLED cung cấp datasheet theo từng model, thiết kế nguồn điện và tản nhiệt đúng tải để hệ thống vận hành bền bỉ, suy hao ánh sáng thấp theo thời gian.',
                 ],
             ],
             [

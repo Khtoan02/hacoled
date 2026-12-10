@@ -301,7 +301,7 @@
                 brightness: '600 - 1000 nits',
                 refreshRate: '3840Hz Ultra-smooth',
                 viewingAngle: '160° / 160°',
-                lifespan: '100,000 giờ',
+                lifespan: 'Theo datasheet',
                 bestFor: 'Hội nghị cấp cao, hội trường lớn, trung tâm sự kiện'
             },
             highlights: [
@@ -323,7 +323,7 @@
                 brightness: '500 - 800 nits',
                 refreshRate: '3840Hz',
                 viewingAngle: '170° / 170°',
-                lifespan: '100,000 giờ',
+                lifespan: 'Theo datasheet',
                 bestFor: 'Phòng họp doanh nghiệp, phòng điều hành, hội nghị trực tuyến'
             },
             highlights: [
@@ -345,7 +345,7 @@
                 brightness: '1200 - 4500 nits',
                 refreshRate: '3840Hz - 7680Hz',
                 viewingAngle: '140° / 140°',
-                lifespan: '100,000 giờ',
+                lifespan: 'Theo datasheet',
                 bestFor: 'Sân khấu ca nhạc, liveshow, sự kiện ngoài trời & trong nhà'
             },
             highlights: [
@@ -367,7 +367,7 @@
                 brightness: '600 - 800 nits',
                 refreshRate: '1920Hz - 3840Hz',
                 viewingAngle: '160° / 160°',
-                lifespan: '100,000 giờ',
+                lifespan: 'Theo datasheet',
                 bestFor: 'Giảng đường, phòng học thông minh, nhà thể thao'
             },
             highlights: [
@@ -389,7 +389,7 @@
                 brightness: '800 - 1200 nits',
                 refreshRate: '3840Hz',
                 viewingAngle: '160° / 160°',
-                lifespan: '100,000 giờ',
+                lifespan: 'Theo datasheet',
                 bestFor: 'Trung tâm tiệc cưới, nhà hàng tiệc cao cấp, gala dinner'
             },
             highlights: [
@@ -412,7 +412,7 @@
                 brightness: '600 - 800 nits',
                 refreshRate: '3840Hz',
                 viewingAngle: '170° / 170°',
-                lifespan: '100,000 giờ',
+                lifespan: 'Theo datasheet',
                 bestFor: 'Phòng học trải nghiệm, trung tâm chỉ huy, triển lãm tương tác'
             },
             highlights: ['Cảm ứng đa điểm nhạy bén', 'Kính gia cường chống va đập', 'Hệ điều hành Android/Windows']
@@ -429,7 +429,7 @@
                 brightness: '2000 - 5000 nits',
                 refreshRate: '3840Hz',
                 viewingAngle: '140° / 140°',
-                lifespan: '80,000 giờ',
+                lifespan: 'Theo datasheet',
                 bestFor: 'Vách kính showroom, tòa nhà, cửa hàng cao cấp'
             },
             highlights: ['Độ trong suốt lên đến 85%', 'Dán trực tiếp không che sáng', 'Siêu nhẹ 3-5kg/m²']
@@ -446,7 +446,7 @@
                 brightness: '5000 - 8000 nits',
                 refreshRate: '3840Hz',
                 viewingAngle: '120° / 120°',
-                lifespan: '100,000 giờ',
+                lifespan: 'Theo datasheet',
                 bestFor: 'Mặt tiền tòa nhà, biển quảng cáo ngoài trời'
             },
             highlights: ['Chịu gió giật mạnh', 'Tản nhiệt tự nhiên', 'Chống nước IP67']
@@ -463,7 +463,7 @@
                 brightness: '800 - 1200 nits',
                 refreshRate: '7680Hz Anti-flicker',
                 viewingAngle: '170° / 170°',
-                lifespan: '100,000 giờ',
+                lifespan: 'Theo datasheet',
                 bestFor: 'Studio ảo, đài truyền hình, livestream chuyên nghiệp'
             },
             highlights: ['Dải màu DCI-P3 99%', 'Không hiệu ứng Moiré khi quay', 'Phản hồi nanosecond']
@@ -480,7 +480,7 @@
                 brightness: '4500 - 6000 nits',
                 refreshRate: '3840Hz',
                 viewingAngle: '160° / 160°',
-                lifespan: '100,000 giờ',
+                lifespan: 'Theo datasheet',
                 bestFor: 'Showroom cao cấp, sân khấu hiện đại, kiến trúc kính'
             },
             highlights: ['Độ trong suốt 70 - 80%', 'Giữ nguyên thiết kế kính', 'Khung nhôm mỏng nhẹ']

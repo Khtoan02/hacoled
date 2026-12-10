@@ -5,9 +5,9 @@
  * Usage:
  * get_template_part('views/components/privileges-card', null, [
  *     'title'         => 'Đặc Quyền Dịch Vụ',
- *     'subtitle'      => 'Dẫn đầu thị trường',
- *     'commitments'   => ['Hàng chính hãng 100% (CO/CQ)', 'Nguồn gốc xuất xứ rõ ràng', 'Giá cạnh tranh nhất thị trường'],
- *     'perks'         => ['Bảo hành chính hãng theo hợp đồng', 'Tư vấn kỹ thuật MIỄN PHÍ 24/7', 'Khảo sát hiện trạng & vẽ 3D miễn phí'],
+ *     'subtitle'      => 'Đối tác các công trình lớn',
+ *     'commitments'   => ['Hàng chính hãng 100% (CO/CQ)', 'Nguồn gốc xuất xứ rõ ràng', 'Báo giá minh bạch theo hạng mục'],
+ *     'perks'         => ['Bảo hành chính hãng theo hợp đồng', 'Tư vấn kỹ thuật MIỄN PHÍ 24/7', 'Khảo sát hiện trạng miễn phí'],
  *     'package_title' => 'Trọn bộ thiết bị',
  *     'package_desc'  => 'Module LED nhập khẩu cao cấp, Video Processor chuyên dụng, Khung nhôm định hình, Nguồn & cáp tín hiệu đồng bộ.'
  * ]);
@@ -16,16 +16,16 @@
  */
 
 $title         = $args['title'] ?? __('Đặc Quyền Dịch Vụ', 'hacoled');
-$subtitle      = $args['subtitle'] ?? __('Dẫn đầu thị trường', 'hacoled');
+$subtitle      = $args['subtitle'] ?? __('Đối tác các công trình lớn', 'hacoled');
 $commitments   = $args['commitments'] ?? [
     __('Hàng chính hãng 100% (CO/CQ)', 'hacoled'),
     __('Nguồn gốc xuất xứ rõ ràng', 'hacoled'),
-    __('Giá cạnh tranh nhất thị trường', 'hacoled'),
+    __('Báo giá minh bạch theo hạng mục', 'hacoled'),
 ];
 $perks         = $args['perks'] ?? [
     __('Bảo hành chính hãng theo hợp đồng', 'hacoled'),
     __('Tư vấn kỹ thuật MIỄN PHÍ 24/7', 'hacoled'),
-    __('Khảo sát hiện trạng & vẽ 3D miễn phí', 'hacoled'),
+    __('Khảo sát hiện trạng miễn phí', 'hacoled'),
 ];
 $package_title = $args['package_title'] ?? __('Trọn bộ thiết bị', 'hacoled');
 $package_desc  = $args['package_desc'] ?? __('Module LED nhập khẩu cao cấp, Video Processor chuyên dụng, Khung nhôm định hình, Nguồn & cáp tín hiệu đồng bộ.', 'hacoled');

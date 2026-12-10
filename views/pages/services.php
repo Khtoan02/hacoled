@@ -218,7 +218,7 @@ $this->renderHeader($header_type ?? 'default');
                     <?php _e('Bàn giao & Hướng dẫn vận hành', 'hacoled'); ?>
                   </h4>
                   <p class="text-[11px] text-slate-500 font-light">
-                    <?php _e('Test chạy liên tục 72 giờ, bàn giao công nghệ, hướng dẫn khách hàng kết nối laptop/camera và điều khiển nội dung.', 'hacoled'); ?>
+                    <?php _e('Chạy thử liên tục trước nghiệm thu, bàn giao công nghệ, hướng dẫn khách hàng kết nối laptop/camera và điều khiển nội dung.', 'hacoled'); ?>
                   </p>
                 </div>
               </div>
@@ -427,7 +427,7 @@ $this->renderHeader($header_type ?? 'default');
               <div class="relative">
                 <div class="absolute -left-[23px] top-1 w-2.5 h-2.5 rounded-full bg-white border-4 border-green-500 z-10"></div>
                 <h4 class="text-[11px] font-bold text-slate-900 uppercase"><?php _e('4. Sửa chữa & Bàn giao', 'hacoled'); ?></h4>
-                <p class="text-[9px] text-slate-500 leading-relaxed font-light"><?php _e('Tiến hành sửa chữa, hàn chân chip bóng LED hoặc thay thế linh kiện, chạy thử 24 giờ trước khi bàn giao hoàn tất.', 'hacoled'); ?></p>
+                <p class="text-[9px] text-slate-500 leading-relaxed font-light"><?php _e('Tiến hành sửa chữa, hàn chân chip bóng LED hoặc thay thế linh kiện, chạy thử ổn định trước khi bàn giao hoàn tất.', 'hacoled'); ?></p>
               </div>
             </div>
 
@@ -437,7 +437,7 @@ $this->renderHeader($header_type ?? 'default');
                 <i class="ph-bold ph-shield-check text-base"></i>
               </div>
               <p class="text-[9px] text-slate-650 leading-relaxed font-light">
-                <strong><?php _e('Cam kết 48 giờ:', 'hacoled'); ?></strong> <?php _e('Mọi sự cố thông thường được khắc phục triệt để không quá 48 giờ, bảo hành vàng sau sửa chữa.', 'hacoled'); ?>
+                <strong><?php _e('Hỗ trợ 24/7:', 'hacoled'); ?></strong> <?php _e('Tiếp nhận sự cố 24/7, thời gian khắc phục và bảo hành sau sửa chữa ghi rõ trong hợp đồng.', 'hacoled'); ?>
               </p>
             </div>
 
@@ -471,7 +471,7 @@ $this->renderHeader($header_type ?? 'default');
           </button>
           <div x-show="activeFaq === 1" x-collapse x-cloak class="px-6 pb-5 border-t border-slate-100/50 pt-4 text-xs text-slate-500 leading-relaxed font-light space-y-2">
             <p>
-              <?php _e('Tuổi thọ trung bình của bóng LED chính hãng HacoLED cung cấp lên đến 100.000 giờ sử dụng liên tục (tương đương 10 - 12 năm vận hành trong điều kiện chuẩn).', 'hacoled'); ?>
+              <?php _e('Tuổi thọ bóng LED phụ thuộc chip, mức độ sáng vận hành và điều kiện tản nhiệt; thông số cụ thể được ghi trong datasheet của từng model mà HacoLED cung cấp khi báo giá.', 'hacoled'); ?>
             </p>
             <p>
               <?php _e('Để kéo dài tuổi thọ màn hình, khách hàng nên: Vận hành màn hình ở độ sáng hợp lý (khoảng 70-80%), tránh bật tắt đột ngột, lau chùi bề mặt tấm module bằng cọ khô mềm, và tiến hành kiểm tra bảo trì định kỳ các đầu cáp tín hiệu.', 'hacoled'); ?>
@@ -511,7 +511,7 @@ $this->renderHeader($header_type ?? 'default');
             <i class="ph-bold text-slate-500 transition-transform duration-300" :class="activeFaq === 4 ? 'ph-minus rotate-180' : 'ph-plus'"></i>
           </button>
           <div x-show="activeFaq === 4" x-collapse x-cloak class="px-6 pb-5 border-t border-slate-100/50 pt-4 text-xs text-slate-500 leading-relaxed font-light">
-            <?php _e('Mức giá sửa chữa phụ thuộc vào nguyên nhân lỗi (chết bóng LED, hỏng nguồn, hỏng IC điều khiển hay card nhận) và số lượng linh kiện cần thay thế. HacoLED cam kết chẩn đoán đúng bệnh, báo giá minh bạch. Thời gian sửa chữa thông thường được cam kết hoàn thành không quá 48 giờ sau khi tiếp nhận để hạn chế tối đa gián đoạn công việc của khách hàng.', 'hacoled'); ?>
+            <?php _e('Mức giá sửa chữa phụ thuộc vào nguyên nhân lỗi (chết bóng LED, hỏng nguồn, hỏng IC điều khiển hay card nhận) và số lượng linh kiện cần thay thế. HacoLED cam kết chẩn đoán đúng bệnh, báo giá minh bạch. Thời gian sửa chữa được thống nhất trước khi triển khai và ghi rõ trong hợp đồng để hạn chế tối đa gián đoạn công việc của khách hàng.', 'hacoled'); ?>
           </div>
         </div>
 

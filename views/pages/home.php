@@ -1213,12 +1213,12 @@ function haco_render_product_slides($categories) {
                             <div class="relative z-10 mt-4 pt-3 border-t border-white/15">
                                 <div class="grid grid-cols-3 gap-2 text-center">
                                     <div class="py-2 px-1 rounded-xl bg-black/15 border border-white/10">
-                                        <p class="text-base sm:text-xl font-extrabold text-amber-300 leading-none">10+</p>
-                                        <p class="text-[9px] sm:text-[10px] font-bold text-white/70 uppercase tracking-wider mt-1">Năm Uy Tín</p>
+                                        <p class="text-base sm:text-xl font-extrabold text-amber-300 leading-none">7+</p>
+                                        <p class="text-[9px] sm:text-[10px] font-bold text-white/70 uppercase tracking-wider mt-1">Năm Triển Khai</p>
                                     </div>
                                     <div class="py-2 px-1 rounded-xl bg-black/15 border border-white/10">
-                                        <p class="text-base sm:text-xl font-extrabold text-amber-300 leading-none">1,500+</p>
-                                        <p class="text-[9px] sm:text-[10px] font-bold text-white/70 uppercase tracking-wider mt-1">Dự Án LED</p>
+                                        <p class="text-base sm:text-xl font-extrabold text-amber-300 leading-none">389+</p>
+                                        <p class="text-[9px] sm:text-[10px] font-bold text-white/70 uppercase tracking-wider mt-1">Công Trình</p>
                                     </div>
                                     <div class="py-2 px-1 rounded-xl bg-black/15 border border-white/10">
                                         <p class="text-base sm:text-xl font-extrabold text-amber-300 leading-none">Theo HĐ</p>
@@ -1991,7 +1991,7 @@ function haco_render_product_slides($categories) {
                             <div class="relative z-10 grid grid-cols-1 gap-3 pt-6 border-t border-white/10 text-slate-200 text-xs font-medium">
                                 <div class="flex items-center gap-2">
                                     <i class="ph-bold ph-clock-countdown text-brand-gold text-base"></i>
-                                    <span>Khảo sát nhanh trong vòng 2 giờ</span>
+                                    <span>Khảo sát hiện trạng miễn phí tại công trình</span>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <i class="ph-bold ph-chats-teardrop text-brand-gold text-base"></i>
@@ -2060,7 +2060,7 @@ function haco_render_product_slides($categories) {
                                     </span>
                                 </summary>
                                 <div class="px-5 pb-4 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4 mt-1 animate-fade-in-up">
-                                    Với linh kiện cao cấp và quy trình thi công tản nhiệt chuẩn xác từ HacoLED, hệ thống màn hình có tuổi thọ lên tới 100.000 giờ chiếu sáng liên tục (tương đương hơn 10 năm sử dụng), suy hao ánh sáng cực thấp theo thời gian.
+                                    Tuổi thọ phụ thuộc chip LED, mức độ sáng vận hành và điều kiện tản nhiệt. HacoLED cung cấp datasheet theo từng model, thiết kế nguồn điện và tản nhiệt đúng tải để hệ thống vận hành bền bỉ, suy hao ánh sáng thấp theo thời gian.
                                 </div>
                             </details>
 
@@ -2072,7 +2072,7 @@ function haco_render_product_slides($categories) {
                                     </span>
                                 </summary>
                                 <div class="px-5 pb-4 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4 mt-1 animate-fade-in-up">
-                                    Chắc chắn rồi. Đội ngũ kỹ sư thiết kế của chúng tôi sẽ cung cấp bản vẽ kỹ thuật và phối cảnh 3D trực quan sát với thực tế 99%, giúp quý khách dễ dàng hình dung quy mô và thẩm mỹ dự án trước khi chốt phương án.
+                                    Chắc chắn rồi. Đội ngũ kỹ sư thiết kế của chúng tôi sẽ cung cấp bản vẽ kỹ thuật và phối cảnh 3D trực quan, giúp quý khách dễ dàng hình dung quy mô và thẩm mỹ dự án trước khi chốt phương án.
                                 </div>
                             </details>
                         </div>

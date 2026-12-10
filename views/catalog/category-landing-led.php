@@ -71,7 +71,7 @@ $subcat_definitions = [
             ],
             [
                 'name'        => 'Màn Hình LED P2.5 Trong Nhà Phòng Họp Trực Tuyến',
-                'desc'        => 'Giải pháp thay thế máy chiếu truyền thống, độ sáng cao gấp 3 lần, không bóng mờ, tuổi thọ 100.000 giờ, cabin nhôm đúc định hình mỏng nhẹ.',
+                'desc'        => 'Giải pháp thay thế máy chiếu truyền thống, độ sáng cao gấp 3 lần, không bóng mờ, cabin nhôm đúc định hình mỏng nhẹ.',
                 'image'       => $theme_uri . '/assets/images/product-led-module-640.webp',
                 'price_html'  => 'Từ 10.800.000đ/m²',
                 'permalink'   => hacoled_managed_page_url('contact'),

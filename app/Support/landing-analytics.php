@@ -495,13 +495,13 @@ function hacoled_get_analytics_sections($range, $exclude_admin, $total_visits = 
         'sec-reviews' => [
             'id'    => 'sec-reviews',
             'name'  => 'Đánh Giá Khách Hàng (Reviews)',
-            'desc'  => 'Phản hồi từ Ban quản lý tòa nhà, Geleximco, Sun Group',
+            'desc'  => 'Phản hồi từ chủ đầu tư, ban quản lý công trình',
             'icon'  => 'dashicons-testimonial',
         ],
         'sec-faq' => [
             'id'    => 'sec-faq',
             'name'  => 'Câu Hỏi FAQ & Form Khảo Sát Kỹ Sư',
-            'desc'  => 'Box đặt lịch khảo sát 2 giờ & 4 câu hỏi thường gặp nhất',
+            'desc'  => 'Box đặt lịch khảo sát & 4 câu hỏi thường gặp nhất',
             'icon'  => 'dashicons-editor-help',
         ],
     ];

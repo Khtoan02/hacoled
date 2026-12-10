@@ -41,26 +41,11 @@ $aspect_ratios = [
     'aspect-[4/5]',   // Soft portrait
 ];
 
-$districts = ['Quận 1, TP.HCM', 'Quận Ba Đình, Hà Nội', 'Quận Cầu Giấy, Hà Nội', 'Quận Hải Châu, Đà Nẵng', 'Quận Ngũ Hành Sơn, Đà Nẵng', 'Quận Hoàn Kiếm, Hà Nội'];
-$clients = ['Tập đoàn Vingroup', 'Tập đoàn Geleximco', 'Ngân hàng Vietcombank', 'Ngân hàng VPBank', 'Kinh Đô TCI Group', 'Tập đoàn Bitexco', 'Tập đoàn Novaland', 'Tập đoàn Sun Group'];
-$lighting_types = ['LED Mesh P16-32 ngoài trời', 'LED Linear RGB chạy viền', 'LED Pixel Dot 50mm lập trình', 'LED Wall Washer 48W chiếu rọi'];
 
-for ($i = 0; $i < 50; $i++) {
-    $img_id = $unsplash_ids[$i % count($unsplash_ids)];
-    $client = $clients[$i % count($clients)];
-    $district = $districts[$i % count($districts)];
-    $type = $lighting_types[$i % count($lighting_types)];
-    $year = 2023 + ($i % 4);
-    $aspect = $aspect_ratios[$i % count($aspect_ratios)];
-    
-    $display_projects[] = [
-        'title'        => sprintf(__('Chiếu sáng mỹ thuật Tòa nhà Landmark %02d', 'hacoled'), $i + 1),
-        'client'       => $client . ' - ' . $district,
-        'tech_specs'   => $type . ' | DMX512',
-        'year'         => (string)$year,
-        'aspect_ratio' => $aspect,
-        'image'        => 'https://images.unsplash.com/' . $img_id . '?q=80&w=1000&auto=format&fit=crop',
-    ];
+foreach ((array) ($projects ?? []) as $project) {
+    if (is_array($project)) {
+        $display_projects[] = $project;
+    }
 }
 
 // FETCH REAL PRODUCTS FROM WOOCOMMERCE CATEGORY: 'led-trang-tri-toa-nha'
@@ -87,7 +72,7 @@ if (function_exists('wc_get_products')) {
                 $excerpt = wp_strip_all_tags(get_the_excerpt($p_id));
             }
             if (empty($excerpt)) {
-                $excerpt = __('Sản phẩm LED trang trí mặt dựng tòa nhà chất lượng cao nhập khẩu chính ngạch, đạt chuẩn IP68, hỗ trợ điều khiển lập trình DMX512.', 'hacoled');
+                $excerpt = __('Sản phẩm LED trang trí mặt dựng tòa nhà chất lượng cao nhập khẩu chính ngạch, hỗ trợ điều khiển lập trình DMX512.', 'hacoled');
             }
 
             $sku = $wc_prod->get_sku();
@@ -100,11 +85,11 @@ if (function_exists('wc_get_products')) {
                 'desc'        => $excerpt,
                 'image'       => $p_image,
                 'price_html'  => $wc_prod->get_price_html(),
-                'specs'       => ['Chuẩn IP68', 'DMX512', 'CO/CQ Chính Hãng'],
+                'specs'       => ['Lắp đặt ngoài trời', 'DMX512', 'CO/CQ Chính Hãng'],
                 'badge'       => 'Sản phẩm HacoLED',
                 'highlights'  => [
                     'Nhập khẩu chính ngạch, có đầy đủ chứng chỉ CO/CQ.',
-                    'Hỗ trợ khảo sát & dựng bản vẽ mô phỏng 3D miễn phí.',
+                    'Hỗ trợ khảo sát & dựng bản vẽ mô phỏng 3D trước thi công.',
                     'Bảo hành vàng tận nơi tại Hà Nội & TP.HCM, thời hạn theo hợp đồng.'
                 ]
             ];
@@ -141,14 +126,14 @@ if (empty($staggered_products)) {
                 'name'        => get_the_title(),
                 'permalink'   => get_permalink(),
                 'subtitle'    => 'THIẾT BỊ LED FACADE CHÍNH HÃNG',
-                'desc'        => get_the_excerpt() ?: __('Sản phẩm LED trang trí mặt dựng tòa nhà chất lượng cao nhập khẩu chính ngạch, đạt chuẩn IP68, hỗ trợ điều khiển lập trình DMX512.', 'hacoled'),
+                'desc'        => get_the_excerpt() ?: __('Sản phẩm LED trang trí mặt dựng tòa nhà chất lượng cao nhập khẩu chính ngạch, hỗ trợ điều khiển lập trình DMX512.', 'hacoled'),
                 'image'       => $p_image,
                 'price_html'  => '',
-                'specs'       => ['Chuẩn IP68', 'DMX512', 'CO/CQ Chính Hãng'],
+                'specs'       => ['Lắp đặt ngoài trời', 'DMX512', 'CO/CQ Chính Hãng'],
                 'badge'       => 'Sản phẩm HacoLED',
                 'highlights'  => [
                     'Nhập khẩu chính ngạch, có đầy đủ chứng chỉ CO/CQ.',
-                    'Hỗ trợ khảo sát & dựng bản vẽ mô phỏng 3D miễn phí.',
+                    'Hỗ trợ khảo sát & dựng bản vẽ mô phỏng 3D trước thi công.',
                     'Bảo hành vàng tận nơi tại Hà Nội & TP.HCM, thời hạn theo hợp đồng.'
                 ]
             ];
@@ -167,7 +152,7 @@ if (empty($staggered_products)) {
             'desc'        => 'Module LED thanh định hình chuyên dụng chiếu sáng viền và gờ kiến trúc. Điều khiển từng pixel độc lập qua chuẩn DMX512, tạo dải hiệu ứng chuyển màu rực rỡ và mượt mà tuyệt đối.',
             'image'       => 'https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?q=80&w=800&auto=format&fit=crop',
             'price_html'  => '',
-            'specs'       => ['Chuẩn IP68 kháng nước', 'Chip LED OSRAM / CREE', 'Tuổi thọ 50.000 giờ'],
+            'specs'       => ['Kháng nước ngoài trời', 'Điều khiển DMX512', 'Datasheet theo model'],
             'badge'       => 'Sản phẩm bán chạy #1',
             'highlights'  => [
                 'Thân nhôm Anode đúc nguyên khối chống ăn mòn muối biển.',
@@ -383,9 +368,9 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
               <div class="w-12 h-12 rounded-2xl bg-red-50 text-[#B31217] flex items-center justify-center font-bold shadow-sm border border-red-200/60">
                 <i class="ph-bold ph-shield-check text-2xl"></i>
               </div>
-              <h4 class="text-xl font-extrabold text-slate-900">Vật Tư Chuẩn IP68 & CO/CQ</h4>
+              <h4 class="text-xl font-extrabold text-slate-900">Vật Tư Chính Hãng & CO/CQ</h4>
               <p class="text-xs text-slate-600 font-normal leading-relaxed">
-                100% module LED nhập khẩu chính ngạch, đạt chuẩn kháng nước chống bụi IP68 và vỏ hợp kim chống ăn mòn.
+                Vật tư nhập khẩu chính ngạch, chỉ số kháng nước – chống bụi chọn theo vị trí lắp đặt, có đầy đủ CO/CQ.
               </p>
             </div>
             <div class="flex gap-2 text-[11px] font-mono font-bold">
@@ -402,7 +387,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
               </div>
               <h4 class="text-xl font-extrabold text-slate-900">Bảo Hành Vàng Theo Hợp Đồng</h4>
               <p class="text-xs text-slate-600 font-normal leading-relaxed">
-                Cam kết khắc phục sự cố tại công trình trong vòng 2 giờ tại Hà Nội và TP.HCM. Bảo trì định kỳ trọn đời.
+                Tiếp nhận sự cố 24/7 từ văn phòng Hà Nội, TP.HCM và Tây Nguyên. Thời gian xử lý và bảo trì định kỳ theo hợp đồng.
               </p>
             </div>
             <div class="text-xs font-mono text-[#B31217] font-bold flex items-center gap-1">
@@ -537,6 +522,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
     </div>
   </section>
 
+  <?php if (!empty($display_projects)): ?>
   <!-- SECTION 4: TRUE STAGGERED MASONRY PROJECTS GALLERY WITH HOVER OVERLAY ONLY -->
   <section id="projects-section" class="py-32 px-4 lg:px-8 bg-[#FAFAFA] relative overflow-hidden border-b border-slate-200/80">
     
@@ -620,6 +606,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
 
     </div>
   </section>
+  <?php endif; ?>
 
   <!-- SECTION 5: HIGH-IMPACT B2B SOLUTION PACKAGES -->
   <section class="py-32 px-4 lg:px-8 bg-white border-b border-slate-200/80 relative overflow-hidden">
@@ -772,98 +759,6 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
     </div>
   </section>
 
-  <!-- SECTION 7: CLIENT TESTIMONIAL REVIEWS -->
-  <section class="py-28 px-4 lg:px-8 bg-white border-b border-slate-200/80 relative overflow-hidden">
-    
-    <!-- Giant Watermark Typography -->
-    <div class="absolute top-4 left-1/2 -translate-x-1/2 pointer-events-none select-none">
-      <span class="text-[18vw] font-black text-slate-100/90 leading-none tracking-tighter uppercase font-mono">
-        REVIEWS
-      </span>
-    </div>
-
-    <div class="max-w-[1240px] mx-auto relative z-10 space-y-16">
-      
-      <!-- Section Header (Unified Giant Watermark Style) -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div class="space-y-3 max-w-xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 text-[#B31217] font-mono text-xs font-bold uppercase tracking-widest border border-red-200/80">
-            <i class="ph-bold ph-star text-sm"></i>
-            <span>ĐÁNH GIÁ TỪ CHỦ ĐẦU TƯ</span>
-          </div>
-          <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight text-slate-900 leading-tight">
-            Khách Hàng Nói Gì <span class="text-[#B31217]">Về HacoLED.</span>
-          </h2>
-        </div>
-        <p class="text-slate-500 text-xs sm:text-sm max-w-md font-normal leading-relaxed">
-          Ý kiến đánh giá và sự hài lòng thực tế từ các chủ đầu tư tòa nhà cao tầng hàng đầu tại Việt Nam.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
-        <!-- Review 1 -->
-        <div class="bg-[#FAFAFA] p-7 rounded-3xl border border-slate-200/90 shadow-lg space-y-5 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex text-amber-400 text-sm gap-1">
-              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
-            </div>
-            <p class="text-xs text-slate-600 font-normal leading-relaxed">
-              "HacoLED đã tư vấn và dựng bản vẽ 3D rất trực quan cho tòa nhà trụ sở của chúng tôi. Quá trình thi công chuyên nghiệp và cực kỳ an toàn."
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-200/60 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-[#B31217] text-white font-bold flex items-center justify-center text-xs shadow-md">V</div>
-            <div>
-              <h5 class="text-xs font-bold text-slate-900">Đại diện Ban Dự án</h5>
-              <span class="text-[10px] text-slate-500 font-mono">Vietcombank Tower</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Review 2 -->
-        <div class="bg-[#FAFAFA] p-7 rounded-3xl border border-slate-200/90 shadow-lg space-y-5 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex text-amber-400 text-sm gap-1">
-              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
-            </div>
-            <p class="text-xs text-slate-600 font-normal leading-relaxed">
-              "Hệ thống LED lưới mặt kính trong suốt hoạt động vô cùng ổn định, hiệu ứng chuyển màu mượt mà. Rất hài lòng với dịch vụ bảo hành của HacoLED."
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-200/60 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-[#B31217] text-white font-bold flex items-center justify-center text-xs shadow-md">G</div>
-            <div>
-              <h5 class="text-xs font-bold text-slate-900">Giám đốc Quản lý Tòa nhà</h5>
-              <span class="text-[10px] text-slate-500 font-mono">Geleximco Building</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Review 3 -->
-        <div class="bg-[#FAFAFA] p-7 rounded-3xl border border-slate-200/90 shadow-lg space-y-5 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex text-amber-400 text-sm gap-1">
-              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
-            </div>
-            <p class="text-xs text-slate-600 font-normal leading-relaxed">
-              "Tốc độ ứng cứu sự cố kỹ thuật của HacoLED rất ấn tượng. Chỉ sau hơn 1 giờ nhận báo tin là kỹ sư đã tới tận công trình xử lý xong."
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-200/60 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-[#B31217] text-white font-bold flex items-center justify-center text-xs shadow-md">V</div>
-            <div>
-              <h5 class="text-xs font-bold text-slate-900">Đội ngũ Vận hành Cơ điện</h5>
-              <span class="text-[10px] text-slate-500 font-mono">VPBank Tower</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
   <!-- SECTION 8: FREQUENTLY ASKED QUESTIONS ACCORDION -->
   <section class="py-28 px-4 lg:px-8 bg-[#FAFAFA] relative overflow-hidden">
     
@@ -938,7 +833,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
               <i class="ph-bold ph-caret-down text-[#B31217] faq-icon transition-transform"></i>
             </button>
             <div class="faq-content hidden px-5 pb-5 text-xs text-slate-600 font-normal leading-relaxed border-t border-slate-200/60 pt-3">
-              HacoLED bảo hành vàng cho toàn bộ vật tư, thời hạn ghi rõ trong hợp đồng theo từng hạng mục. Khi xảy ra sự cố, kỹ sư trực tại Hà Nội và TP.HCM có mặt tại công trình trong vòng 2 giờ để xử lý.
+              HacoLED bảo hành vàng cho toàn bộ vật tư, thời hạn ghi rõ trong hợp đồng theo từng hạng mục. Khi xảy ra sự cố, đội kỹ thuật tại Hà Nội, TP.HCM và Tây Nguyên tiếp nhận 24/7 và xử lý theo thời hạn cam kết trong hợp đồng.
             </div>
           </div>
 

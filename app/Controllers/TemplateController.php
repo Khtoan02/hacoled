@@ -411,47 +411,6 @@ class TemplateController extends Controller {
             }
         }
 
-        // If no custom projects are configured, fallback to default mock projects (diverse ratios for Masonry)
-        if (empty($projects) || !is_array($projects)) {
-            $projects = [
-                [
-                    'title'      => __('Chiếu sáng mỹ thuật tòa nhà Geleximco Building Láng Hạ', 'hacoled'),
-                    'client'     => __('Tập đoàn Geleximco', 'hacoled'),
-                    'tech_specs' => 'LED Linear RGB | DMX512',
-                    'year'       => '2026',
-                    'image'      => 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop',
-                ],
-                [
-                    'title'      => __('Thi công màn hình LED lưới ngoài trời tại Vietcombank Tower TP.HCM', 'hacoled'),
-                    'client'     => __('Vietcombank', 'hacoled'),
-                    'tech_specs' => 'LED Mesh P16-32 | 8000 nits',
-                    'year'       => '2026',
-                    'image'      => 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=800&auto=format&fit=crop',
-                ],
-                [
-                    'title'      => __('Hệ thống LED viền chạy hiệu ứng tòa nhà VPBank Tower Hà Nội', 'hacoled'),
-                    'client'     => __('VPBank', 'hacoled'),
-                    'tech_specs' => 'LED Linear DMX | IP68',
-                    'year'       => '2026',
-                    'image'      => 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=800&auto=format&fit=crop',
-                ],
-                [
-                    'title'      => __('LED trang trí kiến trúc mặt dựng tòa nhà Discovery Complex', 'hacoled'),
-                    'client'     => __('Kinh Đô TCI Group', 'hacoled'),
-                    'tech_specs' => 'LED Pixel Dot 50mm | RGB',
-                    'year'       => '2025',
-                    'image'      => 'https://images.unsplash.com/photo-1507608869274-d3177c8bb4c7?q=80&w=800&auto=format&fit=crop',
-                ],
-                [
-                    'title'      => __('Lắp đặt LED chiếu rọi mặt dựng Landmark 81', 'hacoled'),
-                    'client'     => __('Vingroup', 'hacoled'),
-                    'tech_specs' => 'LED Wall Washer 48W | RGBW',
-                    'year'       => '2026',
-                    'image'      => 'https://images.unsplash.com/photo-1565814636199-ae8133055c1c?q=80&w=800&auto=format&fit=crop',
-                ]
-            ];
-        }
-
         $this->render($this->resolveLayoutView($page_data['id'], 'pages/building-led'), [
             'page'        => $page_data,
             'products'    => $products,

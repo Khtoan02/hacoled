@@ -328,7 +328,7 @@ if ($popular_posts_query->have_posts()) {
           <div class="space-y-2.5 relative z-10">
             <span class="inline-block text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-accent-gold text-slate-950 w-max mb-1">Hỗ trợ kỹ thuật</span>
             <h4 class="text-sm font-bold text-white leading-snug"><?php _e('Tư vấn giải pháp hiển thị và âm thanh chuyên nghiệp', 'hacoled'); ?></h4>
-            <p class="text-white/70 text-[10px] leading-relaxed font-light"><?php _e('Nhận khảo sát dự án và thiết kế bản vẽ kỹ thuật 2D/3D miễn phí từ đội ngũ chuyên gia HacoLED.', 'hacoled'); ?></p>
+            <p class="text-white/70 text-[10px] leading-relaxed font-light"><?php _e('Nhận khảo sát dự án và bản vẽ kỹ thuật 2D/3D từ đội ngũ kỹ sư HacoLED.', 'hacoled'); ?></p>
           </div>
           
           <div class="pt-4 relative z-10">

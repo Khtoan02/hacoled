@@ -80,7 +80,7 @@
     </h3>
     
     <p class="text-[10.5px] text-red-100/90 leading-relaxed font-light">
-      Nhận ngay báo giá tối ưu nhất & khảo sát thiết kế bản vẽ phối cảnh 3D hoàn toàn miễn phí.
+      Nhận báo giá theo hạng mục, khảo sát hiện trạng và phương án phối cảnh 3D trước khi thi công.
     </p>
     
     <!-- Gold Hairline Divider -->

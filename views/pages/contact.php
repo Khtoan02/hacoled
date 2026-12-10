@@ -119,7 +119,7 @@ $this->renderHeader($header_type ?? 'default');
               <?php _e('Yêu cầu báo giá nhanh', 'hacoled'); ?>
             </h3>
             <p class="text-slate-500 text-xs leading-relaxed">
-              <?php _e('Hãy điền yêu cầu của bạn, đội ngũ tư vấn viên HacoLED sẽ liên hệ phản hồi trong 15 phút.', 'hacoled'); ?>
+              <?php _e('Hãy điền yêu cầu của bạn, đội ngũ tư vấn viên HacoLED sẽ liên hệ phản hồi sớm nhất trong giờ làm việc.', 'hacoled'); ?>
             </p>
             
             <form id="contact-lead-form" class="space-y-4 pt-2" novalidate>
