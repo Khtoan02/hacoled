@@ -90,7 +90,7 @@ $default_press = array(
         'source' => "VIỆT STOCK",
         'logo' => get_template_directory_uri() . "/assets/images/logo-haco.png",
         'logoDark' => false,
-        'title' => "HACOLED - Đơn vị thi công màn hình LED uy tín, bảo hành chính hãng theo hợp đồng.",
+        'title' => "HACOLED - Đơn vị thi công màn hình LED uy tín, hỗ trợ bảo hành 24 tháng.",
         'img' => get_template_directory_uri() . "/assets/images/services-indoor.webp",
         'url' => "http://vietstock.vn/2024/02/hacoled-don-vi-thi-cong-man-hinh-led-uy-tin-ho-tro-bao-hanh-24-thang-4511-1158530.htm"
     ),
