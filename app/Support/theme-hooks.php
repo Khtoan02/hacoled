@@ -1237,10 +1237,12 @@ function hacoled_sanitize_raw_html($value) {
 /**
  * Trì hoãn script bên thứ ba không cần cho lần hiển thị đầu (chat Subiz, Microsoft Clarity):
  * chỉ chạy khi khách tương tác (cuộn, chạm, bấm, rê chuột, gõ phím). Tránh để ảnh popup chat
- * thành LCP và giảm thời gian xử lý JS trên mobile. GTM/GA giữ nguyên để không mất số liệu.
+ * thành LCP và giảm thời gian xử lý JS trên mobile.
+ * Container GTM cũ (GTM-M5J8SVG: GA4 cũ, UA đã ngừng, Ads AW-744393677, ipify) cũng hoãn để giảm TBT.
+ * GA4 chính chạy qua Site Kit, không bị ảnh hưởng.
  */
 function hacoled_delay_third_party_scripts($html) {
-    $patterns = apply_filters('hacoled_delayed_script_patterns', ['clarity.ms', 'subiz', 'sbzaccid']);
+    $patterns = apply_filters('hacoled_delayed_script_patterns', ['clarity.ms', 'subiz', 'sbzaccid', 'googletagmanager.com/gtm.js']);
     $count = 0;
     $html = preg_replace_callback('#<script\b([^>]*)>(.*?)</script>#is', static function ($m) use ($patterns, &$count) {
         $attrs = $m[1];
