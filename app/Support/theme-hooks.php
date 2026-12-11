@@ -101,12 +101,6 @@ function hacoled_scripts() {
         // appears blank while the visitor is scrolling. Desktop can retain
         // the off-screen paint optimization.
         $homepage_css .= '@media (min-width:768px){.home main>section:not(#hero-section),.home footer{content-visibility:auto;contain-intrinsic-size:auto 900px}}';
-        // Only the Phosphor icons the theme uses (~18 KB, built by
-        // tools/build_phosphor_home.py) instead of the 212 KB render-blocking sheet.
-        $phosphor_home_path = get_template_directory() . '/assets/css/phosphor-home.min.css';
-        if (file_exists($phosphor_home_path)) {
-            $homepage_css .= file_get_contents($phosphor_home_path);
-        }
         $homepage_css = str_replace(
             ['../fonts/', '../images/', 'assets/fonts/', 'assets/images/'],
             [
@@ -117,6 +111,13 @@ function hacoled_scripts() {
             ],
             $homepage_css
         );
+        // Only the Phosphor icons the theme uses (~18 KB, built by
+        // tools/build_phosphor_home.py) instead of the 212 KB render-blocking sheet.
+        // Appended after the URL rewrite above, which would double-prefix its font URLs.
+        $phosphor_home_path = get_template_directory() . '/assets/css/phosphor-home.min.css';
+        if (file_exists($phosphor_home_path)) {
+            $homepage_css .= str_replace('../fonts/', get_template_directory_uri() . '/assets/fonts/', file_get_contents($phosphor_home_path));
+        }
 
         wp_register_style('hacoled-home-critical', false, [], filemtime($critical_stylesheet_path));
         wp_enqueue_style('hacoled-home-critical');
