@@ -517,9 +517,11 @@ function haco_render_product_slides($categories) {
 
   <!-- Lớp 1: Ảnh nền mờ -->
   <div class="absolute inset-0 z-0 opacity-[0.08] sm:opacity-[0.12] lg:opacity-[0.15] mix-blend-luminosity">
-      <img src="<?php echo esc_url(get_theme_mod('hacoled_hero_bg') ?: get_template_directory_uri() . '/assets/images/services-hero.webp'); ?>"
+      <?php $hero_bg = hacoled_home_hero_bg_image(); ?>
+      <img src="<?php echo esc_url($hero_bg['src']); ?>"
+           <?php if ($hero_bg['srcset']) : ?>srcset="<?php echo esc_attr($hero_bg['srcset']); ?>" sizes="<?php echo esc_attr($hero_bg['sizes']); ?>" width="1280" height="714"<?php endif; ?>
            alt="Đội ngũ HacoLED" class="w-full h-full object-cover" style="object-position: center 30%;"
-           fetchpriority="low" decoding="async"
+           decoding="async"
            data-fallback-src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-hero.webp'); ?>">
       <div class="absolute inset-0 bg-gradient-to-r from-[#0A0000] via-[#0A0000]/80 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-[#0A0000] via-transparent to-[#0A0000]/80"></div>

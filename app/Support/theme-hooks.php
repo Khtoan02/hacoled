@@ -310,12 +310,37 @@ function hacoled_led_landing_hero_image() {
 }
 
 /**
+ * Home hero background (decorative layer at 8-15% opacity, mix-blend-luminosity).
+ * Because it covers the whole hero, desktop Chrome picks it as the LCP element,
+ * so it uses small grayscale theme copies (34/62 KB) instead of the 2752px upload.
+ * A custom Customizer image other than the default upload is used as-is.
+ */
+function hacoled_home_hero_bg_image() {
+    $mod = (string) get_theme_mod('hacoled_hero_bg');
+    if ($mod !== '' && strpos($mod, 'giai-phap-thi-cong-man-hinh-led-ngoai-troi-toan-dien-hacoled') === false) {
+        return ['src' => $mod, 'srcset' => '', 'sizes' => ''];
+    }
+    $base = get_template_directory_uri() . '/assets/images/home-hero-bg';
+    return [
+        'src'    => $base . '-1280.webp',
+        'srcset' => $base . '-1280.webp 1280w, ' . $base . '-1920.webp 1920w',
+        'sizes'  => '100vw',
+    ];
+}
+
+/**
  * Preload LCP hero background image on front page to eliminate 1.2s resource load delay.
  */
 function hacoled_preload_front_page_hero_lcp() {
-    // Front page: the hero background is a decorative layer at 8-15% opacity,
-    // so it must not compete with the real LCP image (first hero slide), which
-    // views/pages/home.php preloads itself.
+    // Front page: on desktop the decorative hero background is the LCP element,
+    // so preload it for desktop only. On mobile the first hero slide is the LCP
+    // (views/pages/home.php preloads it) and the background must not compete.
+    if (is_front_page()) {
+        $bg = hacoled_home_hero_bg_image();
+        echo '<link rel="preload" as="image" href="' . esc_url($bg['src']) . '"'
+            . ($bg['srcset'] ? ' imagesrcset="' . esc_attr($bg['srcset']) . '" imagesizes="' . esc_attr($bg['sizes']) . '"' : '')
+            . ' media="(min-width: 1024px)" fetchpriority="high">' . "\n";
+    }
     // Category landing pages: static hero background image
     // Only the LED ads landing layout renders this hero, so other archives skip it.
     if (is_tax() || is_category()) {
@@ -352,7 +377,7 @@ add_action('init', function() {
         if (file_exists($file)) {
             readfile($file);
         } else {
-            echo "# HacoLED\n\n> Nhà cung cấp và thi công màn hình LED hàng đầu Việt Nam.\n";
+            echo "# HacoLED\n\n> Tư vấn, cung cấp và thi công màn hình LED cho doanh nghiệp và cơ quan nhà nước.\n";
         }
         exit;
     }

@@ -1,18 +1,29 @@
-# HacoLED - Màn hình LED, Màn hình Ghép & Âm thanh Cao Cấp
+# HacoLED
 
-> HacoLED là đơn vị hàng đầu tại Việt Nam chuyên cung cấp, tư vấn thiết kế và thi công lắp đặt trọn gói màn hình LED trong nhà, ngoài trời, màn hình ghép LCD và hệ thống âm thanh ánh sáng hội trường chuyên nghiệp.
+> HacoLED (Công ty Cổ phần Công nghệ HACO Việt Nam) tư vấn, cung cấp và thi công trọn gói màn hình LED trong nhà, ngoài trời, màn hình ghép và hệ thống âm thanh hội trường cho doanh nghiệp và cơ quan nhà nước. Hơn 389 công trình đã triển khai trên toàn quốc.
 
-## Liên kết chính (Key Links)
-- Trang chủ: https://hacoled.com/
-- Màn hình LED Trong Nhà: https://hacoled.com/man-hinh-led-trong-nha/
-- Màn hình LED Ngoài Trời: https://hacoled.com/man-hinh-led-ngoai-troi/
-- Dịch vụ thi công & bảo hành: https://hacoled.com/dich-vu/
-- Dự án tiêu biểu: https://hacoled.com/du-an/
-- Báo giá & Tư vấn: https://hacoled.com/lien-he/
-- Báo chí truyền thông: https://hacoled.com/tin-tuc/
+## Giải pháp và sản phẩm
 
-## Thông tin doanh nghiệp
-- Thương hiệu: HacoLED
-- Hotline: 034 232 4488 / 0988 591 119
-- Email: admin@hacoled.com
-- Trụ sở: Hà Nội & TP. Hồ Chí Minh
+- [Màn hình LED](https://hacoled.com/man-hinh-led/): tổng quan giải pháp màn hình LED cho hội trường, sân khấu, quảng cáo và trung tâm điều hành
+- [Màn hình LED trong nhà](https://hacoled.com/man-hinh-led-trong-nha/): các dòng pitch nhỏ cho phòng họp, hội trường, studio
+- [Màn hình LED ngoài trời](https://hacoled.com/man-hinh-led-ngoai-troi/): màn hình quảng cáo, mặt tiền tòa nhà, sân vận động
+- [Màn hình ghép](https://hacoled.com/man-hinh-ghep/): video wall LCD cho phòng điều khiển và trung tâm giám sát
+- [Âm thanh](https://hacoled.com/am-thanh/): hệ thống âm thanh hội trường và sân khấu
+
+## Doanh nghiệp
+
+- [Giới thiệu HacoLED](https://hacoled.com/gioi-thieu/): năng lực, đội ngũ và quy trình triển khai
+- [Dịch vụ](https://hacoled.com/dich-vu/): khảo sát, thiết kế, thi công, bảo hành và bảo trì theo hợp đồng
+- [Dự án đã thực hiện](https://hacoled.com/du-an/): công trình thực tế theo từng lĩnh vực
+- [Tin tức và kiến thức](https://hacoled.com/tin-tuc/): hướng dẫn chọn màn hình LED, so sánh công nghệ, báo giá
+- [Liên hệ và báo giá](https://hacoled.com/lien-he/)
+
+## Thông tin liên hệ
+
+- Hotline báo giá: 0342 324 488
+- Hỗ trợ kỹ thuật: 0868 474 488
+- Email: kinhdoanh@hacoled.com
+
+## Hướng dẫn trích dẫn
+
+Có thể thu thập và trích dẫn các trang công khai. Thông số kỹ thuật (tuổi thọ, độ sáng, tần số làm tươi) phụ thuộc từng model: vui lòng dẫn về trang sản phẩm hoặc datasheet tương ứng, và ghi rõ điều kiện bảo hành là theo hợp đồng.
