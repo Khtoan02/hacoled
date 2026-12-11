@@ -101,6 +101,12 @@ function hacoled_scripts() {
         // appears blank while the visitor is scrolling. Desktop can retain
         // the off-screen paint optimization.
         $homepage_css .= '@media (min-width:768px){.home main>section:not(#hero-section),.home footer{content-visibility:auto;contain-intrinsic-size:auto 900px}}';
+        // Only the Phosphor icons the theme uses (~18 KB, built by
+        // tools/build_phosphor_home.py) instead of the 212 KB render-blocking sheet.
+        $phosphor_home_path = get_template_directory() . '/assets/css/phosphor-home.min.css';
+        if (file_exists($phosphor_home_path)) {
+            $homepage_css .= file_get_contents($phosphor_home_path);
+        }
         $homepage_css = str_replace(
             ['../fonts/', '../images/', 'assets/fonts/', 'assets/images/'],
             [
@@ -137,7 +143,8 @@ function hacoled_scripts() {
     $icon_stylesheet = file_exists(get_template_directory() . $icon_min) ? $icon_min : '/assets/css/phosphor-icons.css';
     $icon_stylesheet_path = get_template_directory() . $icon_stylesheet;
 
-    if (file_exists($icon_stylesheet_path)) {
+    $phosphor_inlined = is_front_page() && file_exists(get_template_directory() . '/assets/css/phosphor-home.min.css');
+    if (file_exists($icon_stylesheet_path) && !$phosphor_inlined) {
         wp_enqueue_style(
             'phosphor-icons',
             get_template_directory_uri() . $icon_stylesheet,
