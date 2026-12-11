@@ -366,3 +366,44 @@ function hacoled_redirect_hidden_products()
     exit;
 }
 add_action('template_redirect', 'hacoled_redirect_hidden_products', -50);
+
+/**
+ * FAQPage cho bài viết: lấy đúng các câu hỏi đang hiển thị trong mục
+ * "Câu hỏi thường gặp" / "FAQ" (H2), mỗi câu là một H3 + phần trả lời ngay sau.
+ * Không cần chèn <script> vào nội dung bài (tường lửa host chặn khi lưu qua REST).
+ */
+function hacoled_post_faq_items($html) {
+    if (!preg_match('#<h2[^>]*>(?:(?!</h2>).)*(?:câu hỏi thường gặp|faq)(?:(?!</h2>).)*</h2>(.*?)(?=<h2[\s>]|$)#isu', (string) $html, $section)) {
+        return [];
+    }
+    preg_match_all('#<h3[^>]*>(.*?)</h3>(.*?)(?=<h3[\s>]|$)#is', $section[1], $pairs, PREG_SET_ORDER);
+    $items = [];
+    foreach ($pairs as $pair) {
+        $question = trim(wp_strip_all_tags(html_entity_decode($pair[1], ENT_QUOTES, 'UTF-8')));
+        $answer = trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags(html_entity_decode($pair[2], ENT_QUOTES, 'UTF-8'))));
+        if ($question !== '' && $answer !== '') {
+            $items[] = [
+                '@type' => 'Question',
+                'name' => $question,
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $answer],
+            ];
+        }
+    }
+    return count($items) >= 2 ? $items : [];
+}
+
+function hacoled_output_post_faq_schema() {
+    if (!is_singular('post')) {
+        return;
+    }
+    $items = hacoled_post_faq_items(get_post_field('post_content', get_queried_object_id()));
+    if (!$items) {
+        return;
+    }
+    echo '<script type="application/ld+json">' . wp_json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $items,
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+}
+add_action('wp_head', 'hacoled_output_post_faq_schema', 32);
