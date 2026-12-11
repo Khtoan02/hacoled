@@ -297,6 +297,19 @@ function hacoled_home_hero_local_srcset($url) {
 }
 
 /**
+ * Responsive hero image for the LED ads landing layout (category-landing-led).
+ * Mobile gets the 768px file (~56 KB) instead of the full 1984px original.
+ */
+function hacoled_led_landing_hero_image() {
+    $base = get_template_directory_uri() . '/assets/images/hero-led-outdoor-building';
+    return [
+        'src'    => $base . '-1280.webp',
+        'srcset' => $base . '-768.webp 768w, ' . $base . '-1280.webp 1280w, ' . $base . '.webp 1984w',
+        'sizes'  => '100vw',
+    ];
+}
+
+/**
  * Preload LCP hero background image on front page to eliminate 1.2s resource load delay.
  */
 function hacoled_preload_front_page_hero_lcp() {
@@ -304,9 +317,14 @@ function hacoled_preload_front_page_hero_lcp() {
     // so it must not compete with the real LCP image (first hero slide), which
     // views/pages/home.php preloads itself.
     // Category landing pages: static hero background image
+    // Only the LED ads landing layout renders this hero, so other archives skip it.
     if (is_tax() || is_category()) {
-        $hero_bg = get_template_directory_uri() . '/assets/images/hero-led-outdoor-building.webp';
-        echo '<link rel="preload" as="image" href="' . esc_url($hero_bg) . '" fetchpriority="high">' . "\n";
+        $term = get_queried_object();
+        $layout = ($term instanceof WP_Term) ? (string) get_term_meta($term->term_id, '_hacoled_category_layout', true) : '';
+        if ('landing_led_ads' === $layout) {
+            $img = hacoled_led_landing_hero_image();
+            echo '<link rel="preload" as="image" href="' . esc_url($img['src']) . '" imagesrcset="' . esc_attr($img['srcset']) . '" imagesizes="' . esc_attr($img['sizes']) . '" fetchpriority="high">' . "\n";
+        }
     }
     // Single product: preload WooCommerce featured image
     if (is_singular('product')) {

@@ -593,7 +593,7 @@ $solutions_data = [
   <section id="sec-hero" data-track-section="sec-hero" data-section-name="Hero Banner Đầu Trang" class="relative min-h-screen pt-36 lg:pt-44 pb-16 lg:pb-24 px-4 lg:px-8 border-b border-slate-200/60 overflow-hidden flex flex-col justify-center">
     <!-- Raw 100% Opacity Custom Background Image (Flipped horizontally so LED screen sits on the right) -->
     <div class="absolute inset-0 z-0 overflow-hidden">
-      <img src="<?php echo esc_url($hero_bg_url); ?>" alt="HacoLED Màn Hình LED" class="w-full h-full object-cover opacity-100 -scale-x-100 [transform:scaleX(-1)]" style="transform: scaleX(-1);" fetchpriority="high" loading="eager" decoding="async">
+      <?php $hero_img = hacoled_led_landing_hero_image(); ?><img src="<?php echo esc_url($hero_img['src']); ?>" srcset="<?php echo esc_attr($hero_img['srcset']); ?>" sizes="<?php echo esc_attr($hero_img['sizes']); ?>" width="1280" height="722" alt="HacoLED Màn Hình LED" class="w-full h-full object-cover opacity-100 -scale-x-100 [transform:scaleX(-1)]" style="transform: scaleX(-1);" fetchpriority="high" loading="eager" decoding="async">
     </div>
 
     <div class="max-w-[1440px] mx-auto w-full relative z-10 space-y-6 my-auto flex flex-col items-start">

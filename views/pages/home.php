@@ -555,7 +555,7 @@ function haco_render_product_slides($categories) {
 
     <!-- Description -->
     <p class="block animate-fade-in-up delay-200 text-gray-300 text-[13px] sm:text-[14px] md:text-lg font-light mb-6 md:mb-10 leading-relaxed max-w-xl">
-        Với hàng ngàn dự án toàn quốc, HacoLED cam kết kiến tạo không gian hiển thị đỉnh cao, kết hợp chất lượng tốt nhất với chi phí tối ưu.
+        Hơn 389 công trình trên toàn quốc, từ Viettel Data Center đến Tổng Công ty Đường sắt Việt Nam. HacoLED kiến tạo không gian hiển thị chuẩn mực, đúng tiến độ và tối ưu chi phí đầu tư.
     </p>
 
     <!-- CTA Buttons -->
