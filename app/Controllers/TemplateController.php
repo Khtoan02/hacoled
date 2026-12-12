@@ -54,8 +54,8 @@ class TemplateController extends Controller {
         // Mock about stats & values
         $values = [
             [
-                'title' => __('Chất lượng hàng đầu', 'hacoled'),
-                'desc'  => __('Cam kết linh kiện chính hãng CO/CQ đầy đủ, kiểm định nghiêm ngặt.', 'hacoled')
+                'title' => __('Chất lượng kiểm soát', 'hacoled'),
+                'desc'  => __('Linh kiện chính hãng, hồ sơ CO/CQ đối chiếu khi nghiệm thu, kiểm định trước bàn giao.', 'hacoled')
             ],
             [
                 'title' => __('Giải pháp tối ưu', 'hacoled'),

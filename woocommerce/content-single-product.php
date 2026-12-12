@@ -79,10 +79,10 @@ $price_html = $product->get_price_html();
                 <!-- Row 2: Trust badges, kept available at every viewport -->
                 <div class="flex items-center gap-1 lg:gap-2 overflow-x-auto no-scrollbar max-w-full">
                     <span class="inline-flex items-center gap-1 px-1.5 lg:px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[8px] sm:text-[9px] lg:text-[11px] font-semibold whitespace-nowrap">
-                        <i class="ph-bold ph-shield-check text-emerald-600"></i> CO/CQ đầy đủ
+                        <i class="ph-bold ph-shield-check text-emerald-600"></i> Đối chiếu CO/CQ khi nghiệm thu
                     </span>
                     <span class="inline-flex items-center gap-1 px-1.5 lg:px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200/70 text-[8px] sm:text-[9px] lg:text-[11px] font-semibold whitespace-nowrap">
-                        <i class="ph-bold ph-star text-amber-600"></i> Bảo hành 24–36T
+                        <i class="ph-bold ph-star text-amber-600"></i> Bảo hành theo hợp đồng
                     </span>
                     <span class="inline-flex items-center gap-1 px-1.5 lg:px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200/70 text-[8px] sm:text-[9px] lg:text-[11px] font-semibold whitespace-nowrap">
                         <i class="ph-bold ph-package text-sky-600"></i> Thiết kế 3D Free

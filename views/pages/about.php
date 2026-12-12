@@ -442,8 +442,8 @@ $this->renderHeader($header_type ?? 'default');
           <div class="w-12 h-12 rounded-xl bg-accent-red/10 flex items-center justify-center border border-accent-red/20 text-accent-red">
             <i class="ph-fill ph-shield-check text-2xl"></i>
           </div>
-          <h3 class="text-base font-extrabold text-slate-900 tracking-wide"><?php echo esc_html($values[0]['title'] ?? __('Chất lượng hàng đầu', 'hacoled')); ?></h3>
-          <p class="text-xs text-slate-500 leading-relaxed"><?php echo esc_html($values[0]['desc'] ?? __('Cam kết linh kiện chính hãng CO/CQ đầy đủ, kiểm định nghiêm ngặt trước khi xuất xưởng.', 'hacoled')); ?></p>
+          <h3 class="text-base font-extrabold text-slate-900 tracking-wide"><?php echo esc_html($values[0]['title'] ?? __('Chất lượng kiểm soát', 'hacoled')); ?></h3>
+          <p class="text-xs text-slate-500 leading-relaxed"><?php echo esc_html($values[0]['desc'] ?? __('Linh kiện chính hãng, hồ sơ CO/CQ đối chiếu khi nghiệm thu, kiểm định trước bàn giao.trước khi xuất xưởng.', 'hacoled')); ?></p>
         </div>
 
         <!-- Value 2 -->
