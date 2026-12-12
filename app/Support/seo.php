@@ -411,3 +411,13 @@ function hacoled_output_post_faq_schema() {
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
 }
 add_action('wp_head', 'hacoled_output_post_faq_schema', 32);
+
+/**
+ * Mô tả danh mục được lọc bằng bộ thẻ HTML hẹp (không có H2/H3), nên mục
+ * "Câu hỏi thường gặp" trong mô tả danh mục bị mất cấu trúc khi lưu.
+ * Cho phép mô tả danh mục dùng cùng bộ thẻ như nội dung bài viết.
+ */
+function hacoled_term_description_allowed_html($tags, $context) {
+    return $context === 'pre_term_description' ? wp_kses_allowed_html('post') : $tags;
+}
+add_filter('wp_kses_allowed_html', 'hacoled_term_description_allowed_html', 10, 2);
