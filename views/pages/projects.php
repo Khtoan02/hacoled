@@ -40,7 +40,7 @@ $this->renderHeader($header_type ?? 'default');
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-accent-gold"><?php echo esc_html($page['title']); ?></span>
         </h1>
         <p class="text-gray-300 text-sm leading-relaxed font-light max-w-3xl">
-          <?php _e('Khám phá hơn 1000+ công trình màn hình LED, màn hình ghép LCD và hệ thống âm thanh ánh sáng hội trường do HacoLED trực tiếp thiết kế, thi công trọn gói trên toàn quốc. Đỉnh cao chất lượng kỹ thuật và mỹ thuật.', 'hacoled'); ?>
+          <?php _e('Khám phá 389+ công trình màn hình LED, màn hình ghép LCD và hệ thống âm thanh ánh sáng hội trường do HacoLED trực tiếp thiết kế, thi công trọn gói trên toàn quốc. Đỉnh cao chất lượng kỹ thuật và mỹ thuật.', 'hacoled'); ?>
         </p>
       </div>
       

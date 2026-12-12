@@ -199,7 +199,7 @@ $latest_articles = $latest_articles ?? [];
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="shrink-0">
           <h4 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest mb-1">Đối tác tin cậy</h4>
-          <p class="text-sm font-bold text-slate-800">1000+ Tập đoàn & Doanh nghiệp đã hợp tác</p>
+          <p class="text-sm font-bold text-slate-800">389+ công trình đã bàn giao cho cơ quan, doanh nghiệp</p>
         </div>
         <div class="w-full md:w-auto flex flex-wrap items-center justify-center md:justify-end gap-6 md:gap-8">
           <img src="<?php echo get_template_directory_uri(); ?>/assets/images/viettel-logo.svg" alt="Viettel"

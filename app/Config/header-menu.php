@@ -132,11 +132,11 @@ return [
                 'item_columns' => 1,
                 'items' => [
                     ['label' => 'Loa DBAcoustic', 'url' => home_url('/dbacoustic-loa/')],
-                    ['label' => 'Amply DBAcoustic', 'url' => home_url('/dbacoustic-amply/')],
+                    ['label' => 'Amply DBAcoustic', 'url' => home_url('/dbcoustic-amply/')],
                     ['label' => 'Micro DBAcoustic', 'url' => home_url('/dbacoustic-micro/')],
                     ['label' => 'Loa siêu trầm - Sub', 'url' => home_url('/loa-sieu-tram-sub/')],
                     ['label' => 'Đẩy công suất', 'url' => home_url('/day-cong-suat-dbacoustic/')],
-                    ['label' => 'Vang số, Mixer, Crossover', 'url' => home_url('/vangso-mixer-crossover-dbacoustic/')],
+                    ['label' => 'Vang số, Mixer, Crossover', 'url' => home_url('/vangso-mixer-crossover-dbcoustic/')],
                     ['label' => 'Quản lý nguồn', 'url' => home_url('/quan-ly-nguon-dbacoustic/')],
                 ]
             ],
@@ -198,7 +198,7 @@ return [
         'label' => 'Tin Tức & Blog',
         'enabled' => true,
         'kind' => 'dropdown',
-        'url' => home_url('/tin-tuc-su-kien/'),
+        'url' => hacoled_managed_page_url('blog'),
         'items' => [
             ['label' => 'Blog về màn hình LED', 'url' => $category_url('blog-man-hinh-led'), 'icon' => 'monitor', 'tone' => 'red'],
             ['label' => 'Blog về âm thanh', 'url' => $category_url('blog-am-thanh'), 'icon' => 'speaker', 'tone' => 'gold'],

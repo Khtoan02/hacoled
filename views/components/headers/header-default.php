@@ -66,7 +66,7 @@
 
     $audio_url = hacoled_category_url('blog-am-thanh', home_url('/blog-am-thanh/'));
 
-    $tech_url = hacoled_category_url('huong-dan-ky-thuat', home_url('/kien-thuc-ky-thuat/'));
+    $tech_url = hacoled_category_url('huong-dan-ky-thuat', home_url('/huong-dan-ky-thuat/'));
 
     $news_url = hacoled_category_url('tin-tuc', home_url('/tin-tuc/'));
 
@@ -880,7 +880,7 @@
               <a href="<?php echo esc_url(home_url('/dbacoustic-loa/')); ?>"
                 class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">Loa
                 DBacoustic</a>
-              <a href="<?php echo esc_url(home_url('/dbacoustic-amply/')); ?>"
+              <a href="<?php echo esc_url(home_url('/dbcoustic-amply/')); ?>"
                 class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">Amply
                 DBacoustic</a>
               <a href="<?php echo esc_url(home_url('/dbacoustic-micro/')); ?>"
@@ -953,7 +953,7 @@
             <i class="ph-bold ph-caret-right text-white/30 group-hover:text-white transition-colors"></i>
           </a>
 
-          <a href="<?php echo esc_url(home_url('/kien-thuc-ky-thuat/')); ?>"
+          <a href="<?php echo esc_url($tech_url); ?>"
             class="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 hover:border-[#fbbf24] transition-all group">
             <div class="w-10 h-10 rounded-xl bg-green-500/10 text-green-400 flex items-center justify-center shrink-0">
               <i class="ph-bold ph-book-open text-xl"></i>
