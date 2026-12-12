@@ -439,7 +439,7 @@ $latest_articles = $latest_articles ?? [];
                 x-transition:leave="transition ease-in duration-200 transform"
                 x-transition:leave-start="scale-100"
                 x-transition:leave-end="scale-95">
-                <img :src="lightboxImage" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain border border-white/10" @click.stop />
+                <img :src="lightboxImage" alt="Ảnh phóng to" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain border border-white/10" @click.stop />
               </div>
             </div>
           </div>

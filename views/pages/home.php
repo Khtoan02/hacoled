@@ -1381,7 +1381,7 @@ function haco_render_product_slides($categories) {
                 <div class="relative overflow-hidden rounded-xl sm:rounded-2xl border border-white/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] bg-black/80 flex items-center justify-center max-h-[78vh] w-full">
                     <img id="prestigeLightboxImg"
                          src=""
-                         alt=""
+                         alt="Ảnh phóng to"
                          class="max-h-[78vh] w-auto max-w-full object-contain transition-all duration-300 scale-95 opacity-0">
                 </div>
 

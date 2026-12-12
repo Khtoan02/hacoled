@@ -857,7 +857,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
       <i class="ph-bold ph-caret-left text-xl"></i>
     </button>
     
-    <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl transition-all duration-300 transform scale-95 opacity-0">
+    <img id="lightbox-img" src="" alt="Ảnh phóng to" class="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl transition-all duration-300 transform scale-95 opacity-0">
     
     <button id="lightbox-next" class="absolute right-4 z-20 w-12 h-12 rounded-full bg-black/40 hover:bg-[#B31217] text-white flex items-center justify-center transition-all cursor-pointer border border-white/10 hover:scale-105">
       <i class="ph-bold ph-caret-right text-xl"></i>

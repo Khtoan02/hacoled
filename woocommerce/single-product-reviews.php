@@ -248,7 +248,7 @@ foreach($comments as $comment) {
                             <li class="py-3.5 flex items-start gap-3.5">
                                 <div class="flex-shrink-0">
                                     <template x-if="review.avatar">
-                                        <img :src="review.avatar" class="w-10 h-10 rounded-full border border-slate-100 shadow-xs object-cover" />
+                                        <img :src="review.avatar" alt="Ảnh đại diện khách hàng" class="w-10 h-10 rounded-full border border-slate-100 shadow-xs object-cover" />
                                     </template>
                                     <template x-if="!review.avatar">
                                         <div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 font-bold text-base uppercase" x-text="review.author.charAt(0)"></div>

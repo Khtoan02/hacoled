@@ -234,7 +234,7 @@ $price_html = $product->get_price_html();
                                         :class="active === <?php echo $thumb_index; ?> ? 'sp-thumb-active' : ''"
                                         @click="goTo(<?php echo $thumb_index; ?>)" 
                                         aria-label="Xem ảnh <?php echo $thumb_index + 1; ?>">
-                                    <?php echo wp_get_attachment_image( $thumb_id, 'thumbnail', false, array( 'class' => 'sp-thumb-img' ) ); ?>
+                                    <?php echo wp_get_attachment_image( $thumb_id, 'thumbnail', false, array( 'class' => 'sp-thumb-img', 'alt' => ( get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) ?: get_the_title() . ' - ảnh ' . ( $thumb_index + 1 ) ) ) ); ?>
                                 </button>
                             <?php endforeach; ?>
                         </div>
@@ -420,7 +420,7 @@ $price_html = $product->get_price_html();
                             x-transition:leave="transition ease-in duration-200 transform"
                             x-transition:leave-start="scale-100"
                             x-transition:leave-end="scale-95">
-                            <img :src="lightboxImage" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain border border-white/10" @click.stop />
+                            <img :src="lightboxImage" alt="Ảnh phóng to" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain border border-white/10" @click.stop />
                           </div>
                         </div>
 
