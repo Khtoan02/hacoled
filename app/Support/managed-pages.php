@@ -40,3 +40,17 @@ function hacoled_managed_page_url($page_key) {
 
     return apply_filters('hacoled_managed_page_url', $url, $page_key, null);
 }
+
+/**
+ * Hub Công trình là chuyên mục /hang-muc-da-thi-cong/ (quyết định 12/12/2026); trang /du-an/ đã bỏ.
+ * Mọi chỗ gọi hacoled_managed_page_url('projects') (header, footer, trang chủ, llms.txt) trỏ về chuyên mục này.
+ */
+function hacoled_projects_hub_url($url, $page_key) {
+    if ($page_key !== 'projects') {
+        return $url;
+    }
+    $term = get_category_by_slug('hang-muc-da-thi-cong');
+    $link = $term ? get_category_link($term->term_id) : '';
+    return ($link && !is_wp_error($link)) ? $link : home_url('/hang-muc-da-thi-cong/');
+}
+add_filter('hacoled_managed_page_url', 'hacoled_projects_hub_url', 10, 2);
