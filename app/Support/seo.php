@@ -393,10 +393,14 @@ function hacoled_post_faq_items($html) {
 }
 
 function hacoled_output_post_faq_schema() {
-    if (!is_singular('post')) {
+    if (is_singular(['post', 'product'])) {
+        $html = get_post_field('post_content', get_queried_object_id());
+    } elseif (function_exists('is_product_category') && is_product_category()) {
+        $html = term_description();
+    } else {
         return;
     }
-    $items = hacoled_post_faq_items(get_post_field('post_content', get_queried_object_id()));
+    $items = hacoled_post_faq_items($html);
     if (!$items) {
         return;
     }

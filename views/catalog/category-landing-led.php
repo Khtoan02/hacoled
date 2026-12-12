@@ -610,12 +610,12 @@ $solutions_data = [
 
         <!-- Headline: From White to Premium Gold Yellow -->
         <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.1] text-balance text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FDE047] to-[#FBBF24] drop-shadow-md">
-          Kiến Tạo Không Gian Hiển Thị Cho Những Công Trình Lớn.
+          Màn Hình LED Trọn Gói Cho Những Công Trình Lớn: Trong Nhà, Ngoài Trời, P0.9 – P10.
         </h1>
 
         <!-- Ultra-Transparent Glass Description Box -->
         <p class="text-slate-100 text-sm sm:text-base leading-relaxed font-medium bg-black/45 p-6 rounded-2xl border border-white/20 shadow-2xl backdrop-blur-xl">
-          Tư vấn, thiết kế và thi công trọn gói màn hình LED cho hội trường, phòng họp, giảng đường, sân khấu, quảng cáo ngoài trời và mặt dựng kính, từ Fine Pitch <strong class="text-[#FBBF24] font-bold">P0.9 đến P10</strong>. Từ 2019, HacoLED đồng hành cùng Tổng Công ty Đường sắt Việt Nam, Kiểm toán Nhà nước, Viettel Data Center, Sân bay Cam Ranh. Thiết bị có CO/CQ, bảo hành chính hãng theo hợp đồng.
+          Tư vấn, thiết kế và thi công trọn gói màn hình LED cho hội trường, phòng họp, giảng đường, sân khấu, quảng cáo ngoài trời và mặt dựng kính, từ Fine Pitch <strong class="text-[#FBBF24] font-bold">P0.9 đến P10</strong>. Từ 2019, HacoLED đồng hành cùng Tổng Công ty Đường sắt Việt Nam, Kiểm toán Nhà nước, Viettel Data Center, Sân bay Cam Ranh. Báo giá theo phương án khảo sát thực tế, hồ sơ CO/CQ đối chiếu khi nghiệm thu, bảo hành theo hợp đồng.
         </p>
 
         <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -1206,6 +1206,8 @@ $solutions_data = [
 
           <?php
           $landing_faqs = [
+              ['Giá màn hình LED bao nhiêu tiền 1m²?', 'Đơn giá mỗi m² phụ thuộc chủ yếu vào khoảng cách điểm ảnh (P0.9 – P10), loại module trong nhà hay ngoài trời, công nghệ đóng gói SMD/COB, IC điều khiển, cabinet và bộ xử lý hình ảnh đi kèm. Vì vậy HacoLED không áp một đơn giá chung: sau khảo sát, chủ đầu tư nhận báo giá chi tiết theo từng hạng mục thiết bị, kết cấu và thi công để so sánh minh bạch.'],
+              ['Màn hình LED trong nhà và ngoài trời khác nhau thế nào?', 'Màn hình trong nhà dùng điểm ảnh nhỏ (thường P0.9 – P3) để xem rõ ở cự ly gần, độ sáng vừa phải cho không gian kín. Màn hình ngoài trời dùng điểm ảnh lớn hơn (thường P2.5 – P10), độ sáng cao để nhìn rõ dưới nắng và cabinet có cấp bảo vệ chống nước, chống bụi. Thông số cụ thể của từng dòng được đối chiếu theo datasheet của nhà sản xuất.'],
               ['HacoLED có khảo sát và lập phương án trước khi báo giá không?', 'Có. Quy trình 6 bước của HacoLED bắt đầu bằng khảo sát hiện trạng, tư vấn giải pháp và thiết kế phương án kỹ thuật, sau đó mới lập báo giá minh bạch và ký kết hợp đồng. Chủ đầu tư nắm rõ cấu hình, kích thước và chi phí trước khi quyết định.'],
               ['Nên chọn màn hình LED P1.5, P2.0 hay P2.5 cho phòng họp?', 'Phụ thuộc vào khoảng cách người ngồi gần nhất đến màn hình. Nếu cự ly từ 1.5m - 2m nên chọn P1.5 hoặc P1.8. Cự ly từ 2.5m trở lên, P2.0 hoặc P2.5 cân bằng tốt giữa độ nét và chi phí đầu tư.'],
               ['Thời gian giao hàng và lắp đặt hoàn thiện mất bao lâu?', 'Tiến độ phụ thuộc quy mô, kết cấu và hiện trạng công trình, được thống nhất cụ thể trong hợp đồng. HacoLED chủ động nhân sự, thiết bị và vật tư để thi công đúng kế hoạch, sau đó kiểm tra, nghiệm thu và bàn giao đúng tiêu chuẩn.'],
