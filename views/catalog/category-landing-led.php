@@ -846,6 +846,15 @@ $solutions_data = [
             <p class="text-slate-500 text-xs sm:text-sm font-normal leading-relaxed">
               <?php echo esc_html($def['desc']); ?>
             </p>
+            <?php
+            // Liên kết xuống trang danh mục con (silo hub → danh mục), anchor đúng từ khóa của danh mục
+            $subcat_term = get_term_by('slug', $slug, 'product_cat');
+            $subcat_link = $subcat_term ? get_term_link($subcat_term) : '';
+            if ($subcat_link && !is_wp_error($subcat_link)): ?>
+            <a href="<?php echo esc_url($subcat_link); ?>" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#B31217] hover:underline" data-track-cta="link-subcat-<?php echo esc_attr($slug); ?>">
+              Xem tất cả <?php echo esc_html(mb_strtolower($def['name'])); ?> <i class="ph-bold ph-arrow-right text-xs"></i>
+            </a>
+            <?php endif; ?>
           </div>
 
           <!-- Product Slider Carousel: TOÀN BỘ SẢN PHẨM NẰM TRÊN 1 HÀNG NGANG DUY NHẤT -->
