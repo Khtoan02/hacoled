@@ -6,7 +6,7 @@
  * get_template_part('views/components/privileges-card', null, [
  *     'title'         => 'Đặc Quyền Dịch Vụ',
  *     'subtitle'      => 'Đối tác các công trình lớn',
- *     'commitments'   => ['Hàng chính hãng 100% (CO/CQ)', 'Nguồn gốc xuất xứ rõ ràng', 'Báo giá minh bạch theo hạng mục'],
+ *     'commitments'   => ['Hồ sơ CO/CQ đối chiếu khi nghiệm thu', 'Nguồn gốc xuất xứ rõ ràng', 'Báo giá minh bạch theo hạng mục'],
  *     'perks'         => ['Bảo hành chính hãng theo hợp đồng', 'Tư vấn kỹ thuật MIỄN PHÍ 24/7', 'Khảo sát hiện trạng miễn phí'],
  *     'package_title' => 'Trọn bộ thiết bị',
  *     'package_desc'  => 'Module LED nhập khẩu cao cấp, Video Processor chuyên dụng, Khung nhôm định hình, Nguồn & cáp tín hiệu đồng bộ.'
@@ -18,7 +18,7 @@
 $title         = $args['title'] ?? __('Đặc Quyền Dịch Vụ', 'hacoled');
 $subtitle      = $args['subtitle'] ?? __('Đối tác các công trình lớn', 'hacoled');
 $commitments   = $args['commitments'] ?? [
-    __('Hàng chính hãng 100% (CO/CQ)', 'hacoled'),
+    __('Hồ sơ CO/CQ đối chiếu khi nghiệm thu', 'hacoled'),
     __('Nguồn gốc xuất xứ rõ ràng', 'hacoled'),
     __('Báo giá minh bạch theo hạng mục', 'hacoled'),
 ];
@@ -72,14 +72,14 @@ $class         = $args['class'] ?? '';
 
     <!-- 2 Columns -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 relative z-10">
-        <!-- Cam kết vàng -->
+        <!-- Cam kết -->
         <?php if (!empty($commitments)): ?>
         <div>
             <h4 class="text-xs lg:text-sm font-bold text-[#FFE8A3] uppercase tracking-wider mb-3 flex items-center gap-2.5">
                 <span class="w-7 h-7 rounded-lg flex items-center justify-center border border-[#FFD700]/40 bg-[#000000]/20 shadow-sm">
                     <i class="ph-bold ph-shield-check text-[#FFD700] text-sm"></i>
                 </span>
-                Cam kết vàng
+                Cam kết
             </h4>
             <ul class="space-y-2.5">
                 <?php foreach ($commitments as $item): ?>
@@ -92,14 +92,14 @@ $class         = $args['class'] ?? '';
         </div>
         <?php endif; ?>
 
-        <!-- Ưu đãi lớn -->
+        <!-- Dịch vụ -->
         <?php if (!empty($perks)): ?>
         <div class="md:pl-6 md:border-l md:border-[#FFD700]/25">
             <h4 class="text-xs lg:text-sm font-bold text-[#FFE8A3] uppercase tracking-wider mb-3 flex items-center gap-2.5">
                 <span class="w-7 h-7 rounded-lg flex items-center justify-center border border-[#FFD700]/40 bg-[#000000]/20 shadow-sm">
                     <i class="ph-bold ph-gift text-[#FFD700] text-sm"></i>
                 </span>
-                Ưu đãi lớn
+                Dịch vụ
             </h4>
             <ul class="space-y-2.5">
                 <?php foreach ($perks as $item): ?>
