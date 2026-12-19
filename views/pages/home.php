@@ -940,6 +940,13 @@ function haco_render_product_slides($categories) {
                 'slugs'  => array('man-hinh-led'),
                 'label'  => 'Màn hình LED',
                 'desc'   => 'Giải pháp hiển thị đỉnh cao với công nghệ LED tiên tiến, mang lại hình ảnh sắc nét và rực rỡ cho mọi không gian, từ hội trường đến sân khấu ngoài trời.',
+                // Đoạn có link ngữ cảnh về hub: trang chủ là trang nhận nhiều link nhất, cần chỉ rõ trang đích của từ khóa "màn hình LED"
+                'desc_html' => sprintf(
+                    'HacoLED tư vấn, thiết kế và thi công <a href="%1$s" class="font-semibold text-brand-red underline underline-offset-2">màn hình LED</a> trọn gói P0.9 – P10: <a href="%2$s" class="font-semibold text-brand-red underline underline-offset-2">màn hình LED trong nhà</a> cho hội trường, phòng họp, sân khấu và <a href="%3$s" class="font-semibold text-brand-red underline underline-offset-2">màn hình LED ngoài trời</a> cho mặt tiền, sân trường, biển quảng cáo.',
+                    esc_url(home_url('/man-hinh-led/')),
+                    esc_url(home_url('/man-hinh-led-trong-nha/')),
+                    esc_url(home_url('/man-hinh-led-ngoai-troi/'))
+                ),
                 'icon'   => 'ph-fill ph-monitor-play',
                 'link'   => home_url('/man-hinh-led/'),
                 'limit'  => 8,
@@ -980,7 +987,7 @@ function haco_render_product_slides($categories) {
                             </div>
                             <h2 id="<?php echo esc_attr('san-pham-' . sanitize_title($section['label'])); ?>" class="text-xl md:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-brand-text mb-0"><?php echo esc_html($section['label']); ?></h2>
                         </div>
-                        <p class="text-slate-600 text-xs md:text-sm leading-relaxed mt-2 md:mt-0 mb-0"><?php echo esc_html($section['desc']); ?></p>
+                        <p class="text-slate-600 text-xs md:text-sm leading-relaxed mt-2 md:mt-0 mb-0"><?php echo !empty($section['desc_html']) ? wp_kses_post($section['desc_html']) : esc_html($section['desc']); ?></p>
                     </div>
                     <div>
                         <!-- View All: Icon only on mobile, text + icon on desktop -->
