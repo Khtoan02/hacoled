@@ -656,7 +656,7 @@ $solutions_data = [
       <!-- Section Header (Heading & Description Stretched Horizontally - Clean, Wide & Space-Optimized) -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-8 pb-1">
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-slate-900 shrink-0 leading-tight">
-          Hệ Thống Giải Pháp <span class="text-[#B31217]">Không Gian Đồng Bộ.</span>
+          Giải Pháp Màn Hình LED <span class="text-[#B31217]">Theo Không Gian.</span>
         </h2>
       </div>
 
@@ -1004,7 +1004,7 @@ $solutions_data = [
             <span>HỒ SƠ NĂNG LỰC 2026 · DỰ ÁN THỰC TẾ</span>
           </div>
           <h2 class="text-3xl sm:text-5xl font-black tracking-tight uppercase text-slate-900 leading-tight">
-            Dấu Ấn Trên <span class="text-[#B31217]">Những Công Trình Lớn.</span>
+            Công Trình Màn Hình LED <span class="text-[#B31217]">Tiêu Biểu.</span>
           </h2>
         </div>
         
@@ -1099,7 +1099,7 @@ $solutions_data = [
                     <!-- Bottom Text Info on Hover -->
                     <div class="space-y-1 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                       <span class="block text-[10px] font-mono text-amber-300 font-bold uppercase tracking-widest drop-shadow"><?php echo esc_html($card['client']); ?></span>
-                      <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-[#FBBF24] transition-colors leading-snug drop-shadow-md line-clamp-2"><?php echo esc_html($card['title']); ?></h3>
+                      <p class="text-sm sm:text-base font-extrabold text-white group-hover:text-[#FBBF24] transition-colors leading-snug drop-shadow-md line-clamp-2"><?php echo esc_html($card['title']); ?></p>
                       <p class="text-[11px] font-mono text-slate-300 drop-shadow line-clamp-1"><?php echo esc_html($card['tech_specs']); ?></p>
                     </div>
 
@@ -1233,7 +1233,7 @@ $solutions_data = [
 
         <!-- Right FAQ Accordion List -->
         <div class="lg:col-span-7 space-y-4">
-          <h3 class="text-2xl font-black text-slate-900 mb-6">Câu Hỏi Thường Gặp (FAQ)</h3>
+          <h2 class="text-2xl font-black text-slate-900 mb-6">Câu Hỏi Thường Gặp Về Màn Hình LED</h2>
 
           <?php
           $landing_faqs = [
