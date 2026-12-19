@@ -20,11 +20,11 @@ class CatalogRepository {
         }
 
         $children = get_terms([
-            'taxonomy' => 'product_cat', 'parent' => $term->term_id, 'hide_empty' => false,
+            'taxonomy' => 'product_cat', 'parent' => $term->term_id, 'hide_empty' => true,
         ]);
         $terms = !empty($children) && !is_wp_error($children) ? $children : get_terms([
             'taxonomy' => 'product_cat', 'parent' => $term->parent,
-            'hide_empty' => false, 'exclude' => [$term->term_id],
+            'hide_empty' => true, 'exclude' => [$term->term_id],
         ]);
 
         return $this->normalizeTerms($terms);
