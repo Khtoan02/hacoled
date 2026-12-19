@@ -50,6 +50,12 @@ function hacoled_output_quick_quote_modal() {
         return;
     }
     ?>
+<style id="hacoled-mobile-chat-fix">
+@media (max-width:1023px){
+  /* Subiz: ẩn bong bóng chào + nút gợi ý tự bật (che nửa màn hình điện thoại); vẫn giữ nút chat */
+  .widget-layout .widget-preview-new-wrapper:not(#hq-none){display:none!important}
+}
+</style>
 <div id="hq-modal" style="z-index:2147483000" class="fixed inset-0 hidden items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="hq-modal-title">
   <div class="w-full sm:max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-5 pb-8 shadow-2xl relative">
     <button type="button" data-quote-close class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center" aria-label="Đóng"><i class="ph-bold ph-x"></i></button>

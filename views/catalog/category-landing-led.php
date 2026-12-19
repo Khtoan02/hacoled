@@ -475,12 +475,12 @@ if (count($display_projects) < 6) {
 // Group into 2-row Masonry Columns for Horizontal Loop
 $project_columns = [];
 $staggered_height_configs = [
-    ['top' => 'h-[230px]', 'bottom' => 'h-[290px]'],
-    ['top' => 'h-[310px]', 'bottom' => 'h-[210px]'],
-    ['top' => 'h-[210px]', 'bottom' => 'h-[310px]'],
-    ['top' => 'h-[290px]', 'bottom' => 'h-[230px]'],
-    ['top' => 'h-[240px]', 'bottom' => 'h-[280px]'],
-    ['top' => 'h-[280px]', 'bottom' => 'h-[240px]'],
+    ['top' => 'h-[min(47.25vw,191px)] sm:h-[230px]', 'bottom' => 'h-[min(47.25vw,191px)] sm:h-[290px]'],
+    ['top' => 'h-[min(47.25vw,191px)] sm:h-[310px]', 'bottom' => 'h-[min(47.25vw,191px)] sm:h-[210px]'],
+    ['top' => 'h-[min(47.25vw,191px)] sm:h-[210px]', 'bottom' => 'h-[min(47.25vw,191px)] sm:h-[310px]'],
+    ['top' => 'h-[min(47.25vw,191px)] sm:h-[290px]', 'bottom' => 'h-[min(47.25vw,191px)] sm:h-[230px]'],
+    ['top' => 'h-[min(47.25vw,191px)] sm:h-[240px]', 'bottom' => 'h-[min(47.25vw,191px)] sm:h-[280px]'],
+    ['top' => 'h-[min(47.25vw,191px)] sm:h-[280px]', 'bottom' => 'h-[min(47.25vw,191px)] sm:h-[240px]'],
 ];
 
 $total_proj = count($display_projects);
@@ -988,7 +988,7 @@ $solutions_data = [
         
         <div class="flex flex-col sm:flex-row sm:items-center gap-5">
           <p class="text-slate-500 text-xs sm:text-sm max-w-md font-normal leading-relaxed">
-            Tuyển chọn từ hồ sơ năng lực 2026: các công trình HacoLED tư vấn, thiết kế và thi công trọn gói cho cơ quan nhà nước, doanh nghiệp và trường học. Rê chuột để dừng, nhấp để xem ảnh lớn.
+            Tuyển chọn từ hồ sơ năng lực 2026: các công trình HacoLED tư vấn, thiết kế và thi công trọn gói cho cơ quan nhà nước, doanh nghiệp và trường học. Chạm vào ảnh để xem lớn.
           </p>
           <!-- Navigation Arrow Buttons -->
           <div class="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
@@ -1019,7 +1019,7 @@ $solutions_data = [
           
           <!-- SET 1 (Masonry Columns) -->
           <?php foreach ($project_columns as $col): ?>
-            <div class="w-[300px] sm:w-[360px] lg:w-[410px] flex-shrink-0 flex flex-col gap-5">
+            <div class="w-[84vw] max-w-[340px] sm:max-w-none sm:w-[360px] lg:w-[410px] flex-shrink-0 flex flex-col gap-4 sm:gap-5">
               <?php foreach (['top', 'bottom'] as $pos): 
                 $card = $col[$pos];
               ?>
@@ -1054,7 +1054,7 @@ $solutions_data = [
 
           <!-- SET 2 (Duplicated for seamless infinite horizontal looping) -->
           <?php foreach ($project_columns as $col): ?>
-            <div class="w-[300px] sm:w-[360px] lg:w-[410px] flex-shrink-0 flex flex-col gap-5" aria-hidden="true">
+            <div class="w-[84vw] max-w-[340px] sm:max-w-none sm:w-[360px] lg:w-[410px] flex-shrink-0 flex flex-col gap-4 sm:gap-5" aria-hidden="true">
               <?php foreach (['top', 'bottom'] as $pos): 
                 $card = $col[$pos];
               ?>
@@ -1360,25 +1360,7 @@ $solutions_data = [
   </div>
 </div>
 
-<!-- ==========================================
-     MOBILE STICKY ACTION BAR (High Conversion for Mobile Ads)
-=========================================== -->
-<div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl border-t border-slate-200 p-2.5 shadow-[0_-5px_20px_rgba(0,0,0,0.1)]">
-  <div class="grid grid-cols-3 gap-2">
-    <a href="tel:<?php echo esc_attr($hotline_clean); ?>" data-track-cta="btn-mobile-call" data-track-label="Thanh Mobile: Gọi Hotline" class="flex flex-col items-center justify-center py-2 px-1 bg-red-50 text-[#B31217] rounded-xl border border-red-200/80 font-bold text-[10px] text-center transition-colors">
-      <i class="ph-bold ph-phone-call text-base mb-0.5"></i>
-      <span>Gọi Hotline</span>
-    </a>
-    <a href="<?php echo esc_url($zalo_url); ?>" target="_blank" rel="noopener" data-track-cta="btn-mobile-zalo" data-track-label="Thanh Mobile: Chat Zalo" class="flex flex-col items-center justify-center py-2 px-1 bg-blue-50 text-blue-600 rounded-xl border border-blue-200/80 font-bold text-[10px] text-center transition-colors">
-      <i class="ph-bold ph-chat-circle-dots text-base mb-0.5"></i>
-      <span>Chat Zalo</span>
-    </a>
-    <button type="button" onclick="openQuoteModal('Tư vấn Mobile')" data-track-cta="btn-mobile-quote" data-track-label="Thanh Mobile: Báo Giá Nhanh" class="flex flex-col items-center justify-center py-2 px-1 bg-[#FBBF24] text-slate-950 rounded-xl font-black text-[10px] text-center shadow-md cursor-pointer">
-      <i class="ph-bold ph-receipt text-base mb-0.5"></i>
-      <span>Báo Giá Nhanh</span>
-    </button>
-  </div>
-</div>
+<!-- Mobile sticky bar: dùng thanh chung của header (Gọi · Zalo · Báo giá). -->
 
 <!-- ==========================================
      SCRIPTS: FAQ ACCORDION, SLIDER, LIGHTBOX, MODAL

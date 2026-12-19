@@ -109,7 +109,10 @@ $in_stock     = true; // placeholder
               <!-- Animation mở rộng mô tả (Chỉ hiển thị trên màn hình lớn) -->
               <div class="pc-desc-wrap">
                 <p class="pc-desc">
-                  <?php echo wp_kses_post($description ?: 'Giải pháp hiển thị tích hợp hoàn chỉnh.'); ?>
+                  <?php
+                  $pc_desc = trim(preg_replace('/\s+/u', ' ', html_entity_decode(wp_strip_all_tags((string) $description), ENT_QUOTES, 'UTF-8')));
+                  echo esc_html($pc_desc !== '' ? wp_trim_words($pc_desc, 28, '…') : 'Giải pháp hiển thị tích hợp hoàn chỉnh.');
+                  ?>
                 </p>
               </div>
             </div>
