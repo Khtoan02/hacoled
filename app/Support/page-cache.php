@@ -145,7 +145,7 @@ function hacoled_page_cache_try_serve() {
     // 1. Check if cached file exists on disk and is still fresh
     if (file_exists($file) && (time() - filemtime($file)) < HACOLED_PAGE_CACHE_TTL) {
         // Send LiteSpeed Server Cache Headers
-        header('X-LiteSpeed-Cache-Control: public, max-age=604800');
+        header('X-LiteSpeed-Cache-Control: no-cache'); // LSCache replays HTML without our Cache-Control, so .htaccess ExpiresDefault (1 month) leaks to browsers
         header('X-LiteSpeed-Tag: hacoled_page,hacoled_html');
         header('Cache-Control: public, max-age=3600, stale-while-revalidate=86400');
         header('X-HacoLED-Page-Cache: HIT (File)');
@@ -156,7 +156,7 @@ function hacoled_page_cache_try_serve() {
     }
 
     // 2. Cache MISS: Hook buffer to capture and store HTML
-    header('X-LiteSpeed-Cache-Control: public, max-age=604800');
+    header('X-LiteSpeed-Cache-Control: no-cache'); // LSCache replays HTML without our Cache-Control, so .htaccess ExpiresDefault (1 month) leaks to browsers
     header('X-LiteSpeed-Tag: hacoled_page,hacoled_html');
     header('Cache-Control: public, max-age=3600, stale-while-revalidate=86400');
 
@@ -225,7 +225,7 @@ function hacoled_page_cache_store($html) {
 
     // Ensure LiteSpeed & Browser headers are emitted on fresh HTML output
     if (!headers_sent()) {
-        header('X-LiteSpeed-Cache-Control: public, max-age=604800');
+        header('X-LiteSpeed-Cache-Control: no-cache'); // LSCache replays HTML without our Cache-Control, so .htaccess ExpiresDefault (1 month) leaks to browsers
         header('X-LiteSpeed-Tag: hacoled_page,hacoled_html');
         header('Cache-Control: public, max-age=3600, stale-while-revalidate=86400');
     }
