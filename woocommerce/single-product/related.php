@@ -17,7 +17,7 @@ if ( $related_products ) : ?>
 
 	<section class="related products mt-16 pt-10 border-t border-gray-200/80 relative">
 		<!-- Background ambient glow -->
-		<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-[500px] h-48 bg-red-500/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
+		<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-full max-w-[500px] h-48 bg-red-500/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
 		<!-- Section Header -->
 		<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 lg:mb-10">

@@ -718,19 +718,19 @@
       <nav aria-label="Mobile Navigation"
         class="haco-mobile-bottom-bar fixed bottom-0 left-0 right-0 z-[210] bg-gradient-to-t from-[#7a080c] to-[#990d12] border-t border-white/10 shadow-[0_-5px_25px_rgba(0,0,0,0.3)]"
         style="padding-bottom: env(safe-area-inset-bottom);">
-        <div class="flex justify-around items-center h-16 px-2">
+        <div class="flex items-center h-16 px-1">
 
           <?php $hq_tel = function_exists('hacoled_quick_quote_hotline') ? hacoled_quick_quote_hotline() : '0342324488'; ?>
           <!-- Tab 1: Gọi hotline báo giá -->
           <a href="tel:<?php echo esc_attr($hq_tel); ?>" aria-label="Gọi hotline báo giá 034.232.4488"
-            class="flex flex-col items-center justify-center w-16 h-full gap-0.5 text-white/90 hover:text-white">
+            class="flex flex-col items-center justify-center flex-1 min-w-0 h-full gap-0.5 text-white/90 hover:text-white">
             <i class="ph-fill ph-phone-call text-[22px]"></i>
             <span class="text-[10px] font-bold leading-none">Gọi</span>
           </a>
 
           <!-- Tab 2: Zalo -->
           <a href="https://zalo.me/<?php echo esc_attr($hq_tel); ?>" target="_blank" rel="noopener" aria-label="Chat Zalo với HacoLED"
-            class="flex flex-col items-center justify-center w-16 h-full gap-0.5 text-white/90 hover:text-white">
+            class="flex flex-col items-center justify-center flex-1 min-w-0 h-full gap-0.5 text-white/90 hover:text-white">
             <i class="ph-fill ph-chat-circle-dots text-[22px]"></i>
             <span class="text-[10px] font-bold leading-none">Zalo</span>
           </a>
@@ -738,14 +738,14 @@
           <!-- Tab 3: Báo giá (mở form nhanh) -->
           <a href="<?php echo esc_url(function_exists('hacoled_managed_page_url') ? hacoled_managed_page_url('contact') : home_url('/lien-he/')); ?>" data-quote-open aria-label="Nhận báo giá"
             @click="activeDrawer = null"
-            class="flex flex-col items-center justify-center h-11 px-3 rounded-xl bg-[#fbbf24] text-[#5C0612] gap-0.5 shadow-md">
+            class="flex flex-col items-center justify-center h-11 px-3 mx-1 shrink-0 rounded-xl bg-[#fbbf24] text-[#5C0612] gap-0.5 shadow-md">
             <i class="ph-bold ph-file-text text-[20px]"></i>
             <span class="text-[10px] font-extrabold leading-none uppercase">Báo giá</span>
           </a>
 
           <!-- Tab 4: Sản phẩm -->
           <button aria-label="Sản phẩm" @click="activeDrawer = activeDrawer === 'products' ? null : 'products'"
-            class="flex flex-col items-center justify-center w-16 h-full gap-0.5 transition-all duration-200 outline-none"
+            class="flex flex-col items-center justify-center flex-1 min-w-0 h-full gap-0.5 transition-all duration-200 outline-none"
             :class="activeDrawer === 'products' ? 'text-[#fbbf24]' : 'text-white/90 hover:text-white'">
             <i class="text-[22px]"
               :class="activeDrawer === 'products' ? 'ph-fill ph-package' : 'ph-bold ph-package'"></i>
@@ -754,7 +754,7 @@
 
           <!-- Tab 5: Menu -->
           <button aria-label="Menu" @click="activeDrawer = activeDrawer === 'menu' ? null : 'menu'"
-            class="flex flex-col items-center justify-center w-16 h-full gap-0.5 transition-all duration-200 outline-none"
+            class="flex flex-col items-center justify-center flex-1 min-w-0 h-full gap-0.5 transition-all duration-200 outline-none"
             :class="activeDrawer === 'menu' ? 'text-[#fbbf24]' : 'text-white/90 hover:text-white'">
             <i class="text-[22px]" :class="activeDrawer === 'menu' ? 'ph-fill ph-list' : 'ph-bold ph-list'"></i>
             <span class="text-[10px] font-bold leading-none">Menu</span>
