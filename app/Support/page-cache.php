@@ -186,7 +186,11 @@ function hacoled_page_cache_minify_html($html) {
             continue;
         }
         $chunk = preg_replace('/<!--(?!\s*\[|\s*<!|\s*noindex|\s*\/noindex).*?-->/s', '', $parts[$i]);
-        $chunk = is_string($chunk) ? preg_replace('/\s{2,}/', ' ', $chunk) : null;
+        // Keep one newline where a run had one: inline Alpine attributes (x-data,
+        // x-init) may hold `//` comments that would swallow code on a single line.
+        $chunk = is_string($chunk) ? preg_replace_callback('/\s{2,}/', static function ($m) {
+            return strpbrk($m[0], "\r\n") !== false ? "\n" : ' ';
+        }, $chunk) : null;
         if (!is_string($chunk)) {
             return $html;
         }

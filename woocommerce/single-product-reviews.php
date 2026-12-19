@@ -61,11 +61,11 @@ foreach($comments as $comment) {
         },
         selectStarFilter(star) {
             if (this.selectedStar === star) {
-                this.selectedStar = null; // Toggle off if clicked again
+                this.selectedStar = null;
             } else {
                 this.selectedStar = star;
             }
-            this.limit = 3; // Reset limit on filter change
+            this.limit = 3;
         }
      }">
      

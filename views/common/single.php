@@ -266,8 +266,7 @@ $this->renderHeader($header_type ?? 'default');
                   if (!el.id) el.id = 'heading-' + i;
                   return { text: el.innerText, id: el.id, level: el.tagName.toLowerCase() };
                 });
-                
-                // Track active heading during scroll
+
                 const observer = new IntersectionObserver((entries) => {
                   entries.forEach(entry => {
                     if (entry.isIntersecting) {

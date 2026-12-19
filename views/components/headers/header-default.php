@@ -720,42 +720,44 @@
         style="padding-bottom: env(safe-area-inset-bottom);">
         <div class="flex justify-around items-center h-16 px-2">
 
-          <!-- Tab 1: Trang chủ -->
-          <a href="<?php echo esc_url(home_url('/')); ?>" aria-label="Trang chủ HacoLED"
-            class="flex items-center justify-center w-16 h-full transition-all duration-200"
-            :class="activeDrawer === null && (window.location.pathname === '/' || window.location.pathname === '/index.php') ? 'text-[#fbbf24] scale-105' : 'text-white/70 hover:text-white'">
-            <i class="text-[26px]"
-              :class="activeDrawer === null && (window.location.pathname === '/' || window.location.pathname === '/index.php') ? 'ph-fill ph-house' : 'ph-bold ph-house'"></i>
+          <?php $hq_tel = function_exists('hacoled_quick_quote_hotline') ? hacoled_quick_quote_hotline() : '0342324488'; ?>
+          <!-- Tab 1: Gọi hotline báo giá -->
+          <a href="tel:<?php echo esc_attr($hq_tel); ?>" aria-label="Gọi hotline báo giá 034.232.4488"
+            class="flex flex-col items-center justify-center w-16 h-full gap-0.5 text-white/90 hover:text-white">
+            <i class="ph-fill ph-phone-call text-[22px]"></i>
+            <span class="text-[10px] font-bold leading-none">Gọi</span>
           </a>
 
-          <!-- Tab 2: Sản phẩm -->
+          <!-- Tab 2: Zalo -->
+          <a href="https://zalo.me/<?php echo esc_attr($hq_tel); ?>" target="_blank" rel="noopener" aria-label="Chat Zalo với HacoLED"
+            class="flex flex-col items-center justify-center w-16 h-full gap-0.5 text-white/90 hover:text-white">
+            <i class="ph-fill ph-chat-circle-dots text-[22px]"></i>
+            <span class="text-[10px] font-bold leading-none">Zalo</span>
+          </a>
+
+          <!-- Tab 3: Báo giá (mở form nhanh) -->
+          <a href="<?php echo esc_url(function_exists('hacoled_managed_page_url') ? hacoled_managed_page_url('contact') : home_url('/lien-he/')); ?>" data-quote-open aria-label="Nhận báo giá"
+            @click="activeDrawer = null"
+            class="flex flex-col items-center justify-center h-11 px-3 rounded-xl bg-[#fbbf24] text-[#5C0612] gap-0.5 shadow-md">
+            <i class="ph-bold ph-file-text text-[20px]"></i>
+            <span class="text-[10px] font-extrabold leading-none uppercase">Báo giá</span>
+          </a>
+
+          <!-- Tab 4: Sản phẩm -->
           <button aria-label="Sản phẩm" @click="activeDrawer = activeDrawer === 'products' ? null : 'products'"
-            class="flex items-center justify-center w-16 h-full transition-all duration-200 outline-none"
-            :class="activeDrawer === 'products' ? 'text-[#fbbf24] scale-105' : 'text-white/70 hover:text-white'">
-            <i class="text-[26px]"
+            class="flex flex-col items-center justify-center w-16 h-full gap-0.5 transition-all duration-200 outline-none"
+            :class="activeDrawer === 'products' ? 'text-[#fbbf24]' : 'text-white/90 hover:text-white'">
+            <i class="text-[22px]"
               :class="activeDrawer === 'products' ? 'ph-fill ph-package' : 'ph-bold ph-package'"></i>
-          </button>
-
-          <!-- Tab 3: Blog -->
-          <button aria-label="Blog" @click="activeDrawer = activeDrawer === 'blog' ? null : 'blog'"
-            class="flex items-center justify-center w-16 h-full transition-all duration-200 outline-none"
-            :class="activeDrawer === 'blog' ? 'text-[#fbbf24] scale-105' : 'text-white/70 hover:text-white'">
-            <i class="text-[26px]"
-              :class="activeDrawer === 'blog' ? 'ph-fill ph-newspaper' : 'ph-bold ph-newspaper'"></i>
-          </button>
-
-          <!-- Tab 4: Info -->
-          <button aria-label="Thông tin" @click="activeDrawer = activeDrawer === 'info' ? null : 'info'"
-            class="flex items-center justify-center w-16 h-full transition-all duration-200 outline-none"
-            :class="activeDrawer === 'info' ? 'text-[#fbbf24] scale-105' : 'text-white/70 hover:text-white'">
-            <i class="text-[26px]" :class="activeDrawer === 'info' ? 'ph-fill ph-info' : 'ph-bold ph-info'"></i>
+            <span class="text-[10px] font-bold leading-none">Sản phẩm</span>
           </button>
 
           <!-- Tab 5: Menu -->
           <button aria-label="Menu" @click="activeDrawer = activeDrawer === 'menu' ? null : 'menu'"
-            class="flex items-center justify-center w-16 h-full transition-all duration-200 outline-none"
-            :class="activeDrawer === 'menu' ? 'text-[#fbbf24] scale-105' : 'text-white/70 hover:text-white'">
-            <i class="text-[26px]" :class="activeDrawer === 'menu' ? 'ph-fill ph-list' : 'ph-bold ph-list'"></i>
+            class="flex flex-col items-center justify-center w-16 h-full gap-0.5 transition-all duration-200 outline-none"
+            :class="activeDrawer === 'menu' ? 'text-[#fbbf24]' : 'text-white/90 hover:text-white'">
+            <i class="text-[22px]" :class="activeDrawer === 'menu' ? 'ph-fill ph-list' : 'ph-bold ph-list'"></i>
+            <span class="text-[10px] font-bold leading-none">Menu</span>
           </button>
 
         </div>
@@ -890,221 +892,6 @@
           </div>
 
         </div>
-      </div>
-
-      <!-- Drawer 2: Blog -->
-      <div x-show="activeDrawer === 'blog'" x-cloak x-transition:enter="transition ease-out duration-300 transform"
-        x-transition:enter-start="translate-y-full" x-transition:enter-end="translate-y-0"
-        x-transition:leave="transition ease-in duration-200 transform" x-transition:leave-start="translate-y-0"
-        x-transition:leave-end="translate-y-full"
-        class="fixed bottom-0 left-0 right-0 z-[200] max-h-[80vh] rounded-t-[2.5rem] haco-brand-panel border-t border-white/20 text-white flex flex-col shadow-2xl pb-20 overflow-hidden">
-
-        <!-- Dong Son Bronze Drum watermark background -->
-        <div
-          class="absolute -bottom-16 -right-16 w-64 h-64 bg-no-repeat bg-contain bg-center pointer-events-none mix-blend-screen z-0"
-          style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg/960px-Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg.png'); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%); opacity: 0.05;">
-        </div>
-
-        <div class="w-12 h-1.5 bg-white/20 rounded-full mx-auto my-3 shrink-0 cursor-pointer relative z-10"
-          @click="activeDrawer = null"></div>
-        <div class="px-6 pb-4 flex items-center justify-between border-b border-white/10 shrink-0 relative z-10">
-          <h3 class="text-base font-extrabold uppercase tracking-wider text-[#fbbf24] flex items-center gap-2">
-            <i class="ph-fill ph-article text-lg"></i> Tin Tức & Blog
-          </h3>
-          <button @click="activeDrawer = null"
-            class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
-            <i class="ph-bold ph-x"></i>
-          </button>
-        </div>
-        <div class="overflow-y-auto px-6 py-5 space-y-3 mobile-scroll flex-1 text-left relative z-10">
-          <a href="<?php echo esc_url($footer_news_url); ?>"
-            class="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 hover:border-[#fbbf24] transition-all group">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-[#fbbf24] flex items-center justify-center shrink-0">
-              <i class="ph-bold ph-newspaper text-xl"></i>
-            </div>
-            <div class="flex-1 text-left">
-              <p class="font-bold text-sm">Xem tất cả Tin Tức & Blog</p>
-              <p class="text-xs text-white/50">Cập nhật xu hướng & dự án nổi bật</p>
-            </div>
-            <i class="ph-bold ph-caret-right text-white/30 group-hover:text-white transition-colors"></i>
-          </a>
-
-          <a href="<?php echo esc_url(home_url('/blog-man-hinh-led/')); ?>"
-            class="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 hover:border-[#fbbf24] transition-all group">
-            <div class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center shrink-0">
-              <i class="ph-bold ph-monitor text-xl"></i>
-            </div>
-            <div class="flex-1 text-left">
-              <p class="font-bold text-sm">Blog về màn hình LED</p>
-              <p class="text-xs text-white/50">Kiến thức chuyên sâu về màn hình LED</p>
-            </div>
-            <i class="ph-bold ph-caret-right text-white/30 group-hover:text-white transition-colors"></i>
-          </a>
-
-          <a href="<?php echo esc_url(home_url('/blog-am-thanh/')); ?>"
-            class="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 hover:border-[#fbbf24] transition-all group">
-            <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0">
-              <i class="ph-bold ph-speaker-high text-xl"></i>
-            </div>
-            <div class="flex-1 text-left">
-              <p class="font-bold text-sm">Blog về âm thanh</p>
-              <p class="text-xs text-white/50">Tư vấn, đánh giá thiết bị âm thanh</p>
-            </div>
-            <i class="ph-bold ph-caret-right text-white/30 group-hover:text-white transition-colors"></i>
-          </a>
-
-          <a href="<?php echo esc_url($tech_url); ?>"
-            class="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 hover:border-[#fbbf24] transition-all group">
-            <div class="w-10 h-10 rounded-xl bg-green-500/10 text-green-400 flex items-center justify-center shrink-0">
-              <i class="ph-bold ph-book-open text-xl"></i>
-            </div>
-            <div class="flex-1 text-left">
-              <p class="font-bold text-sm">Hướng dẫn kỹ thuật</p>
-              <p class="text-xs text-white/50">Tài liệu, hướng dẫn vận hành kỹ thuật</p>
-            </div>
-            <i class="ph-bold ph-caret-right text-white/30 group-hover:text-white transition-colors"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Drawer 3: Info -->
-      <div x-show="activeDrawer === 'info'" x-cloak x-transition:enter="transition ease-out duration-300 transform"
-        x-transition:enter-start="translate-y-full" x-transition:enter-end="translate-y-0"
-        x-transition:leave="transition ease-in duration-200 transform" x-transition:leave-start="translate-y-0"
-        x-transition:leave-end="translate-y-full"
-        class="fixed bottom-0 left-0 right-0 z-[200] max-h-[85vh] rounded-t-[2.5rem] haco-brand-panel border-t border-white/20 text-white flex flex-col shadow-2xl pb-20 overflow-hidden">
-
-        <!-- Dong Son Bronze Drum watermark background -->
-        <div
-          class="absolute -bottom-16 -right-16 w-64 h-64 bg-no-repeat bg-contain bg-center pointer-events-none mix-blend-screen z-0"
-          style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg/960px-Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg.png'); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%); opacity: 0.05;">
-        </div>
-
-        <div class="w-12 h-1.5 bg-white/20 rounded-full mx-auto my-3 shrink-0 cursor-pointer relative z-10"
-          @click="activeDrawer = null"></div>
-        <div class="px-6 pb-4 flex items-center justify-between border-b border-white/10 shrink-0 relative z-10">
-          <h3 class="text-base font-extrabold uppercase tracking-wider text-[#fbbf24] flex items-center gap-2">
-            <i class="ph-fill ph-info text-lg"></i> Thông Tin Liên Hệ
-          </h3>
-          <button @click="activeDrawer = null"
-            class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
-            <i class="ph-bold ph-x"></i>
-          </button>
-        </div>
-        <address class="overflow-y-auto px-6 py-5 space-y-6 mobile-scroll flex-1 text-left not-italic relative z-10">
-
-          <!-- Company Branding & Socials -->
-          <div class="flex flex-col items-center text-center space-y-4 pb-5 border-b border-white/10">
-            <a href="<?php echo esc_url(home_url('/')); ?>" class="inline-block">
-              <img class="w-[180px] h-auto object-contain rounded shadow-sm"
-                src="<?php echo esc_url($logo); ?>" width="180" height="42"
-                alt="HacoLED Logo" />
-            </a>
-            <p class="text-xs text-white/70 leading-relaxed max-w-xs">
-              <?php _e('Công ty CP Công Nghệ HACO Việt Nam - Đơn vị tiên phong cung cấp giải pháp màn hình LED và thiết bị công nghệ hiển thị cao cấp.', 'hacoled'); ?>
-            </p>
-            <div class="flex gap-2">
-              <!-- Facebook SVG -->
-              <a class="w-9 h-9 rounded bg-haco-red/80 border border-white/15 flex items-center justify-center text-slate-300 hover:bg-[#fbbf24] hover:text-haco-ink transition-all"
-                href="https://www.facebook.com/hacoled" target="_blank" rel="noopener" aria-label="Facebook">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M9 8H7v3h2v9h3v-9h3l.5-3H12V6c0-.883.398-1.5 1.5-1.5H15V1h-2.5C9.945 1 9 2.557 9 4.833V8z" />
-                </svg>
-              </a>
-              <!-- Twitter / X SVG -->
-              <a class="w-9 h-9 rounded bg-haco-red/80 border border-white/15 flex items-center justify-center text-slate-300 hover:bg-[#fbbf24] hover:text-haco-ink transition-all"
-                href="https://x.com/HacoLed" target="_blank" rel="noopener" aria-label="X (Twitter)">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path
-                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
-              <!-- Youtube SVG -->
-              <a class="w-9 h-9 rounded bg-haco-red/80 border border-white/15 flex items-center justify-center text-slate-300 hover:bg-[#fbbf24] hover:text-haco-ink transition-all"
-                href="https://www.youtube.com/@hacoled" target="_blank" rel="noopener" aria-label="YouTube">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path
-                    d="M23.498 6.163a3.003 3.003 0 00-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 00-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 002.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 002.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                </svg>
-              </a>
-              <!-- Linkedin SVG -->
-              <a class="w-9 h-9 rounded bg-haco-red/80 border border-white/15 flex items-center justify-center text-slate-300 hover:bg-[#fbbf24] hover:text-haco-ink transition-all"
-                href="https://www.linkedin.com/in/hacoled/" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path
-                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Contacts Quick Grid -->
-          <div class="grid grid-cols-2 gap-3">
-            <a href="tel:0342324488"
-              class="p-3 bg-white/5 border border-white/10 rounded-2xl flex flex-col items-center text-center">
-              <i class="ph-fill ph-phone text-xl text-[#fbbf24] mb-1"></i>
-              <span class="text-[10px] text-white/50 font-bold uppercase">Hotline</span>
-              <span class="text-xs font-extrabold text-white">034.232.4488</span>
-            </a>
-            <a href="tel:0868474488"
-              class="p-3 bg-white/5 border border-white/10 rounded-2xl flex flex-col items-center text-center">
-              <i class="ph-fill ph-headset text-xl text-[#fbbf24] mb-1"></i>
-              <span class="text-[10px] text-white/50 font-bold uppercase">CSKH & Mua Hàng</span>
-              <span class="text-xs font-extrabold text-white">086.847.4488</span>
-            </a>
-            <a href="mailto:kinhdoanh@hacoled.com"
-              class="p-3 bg-white/5 border border-white/10 rounded-2xl flex flex-col items-center text-center col-span-2">
-              <i class="ph-fill ph-envelope text-xl text-[#fbbf24] mb-1"></i>
-              <span class="text-[10px] text-white/50 font-bold uppercase">Email</span>
-              <span class="text-xs font-semibold text-white">kinhdoanh@hacoled.com</span>
-            </a>
-          </div>
-
-          <!-- Trụ sở & Chi nhánh -->
-          <div class="space-y-4">
-
-            <div>
-              <h4 class="text-xs font-black uppercase text-[#fbbf24] tracking-wide mb-1 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#fbbf24]"></span> TRỤ SỞ & VP MIỀN BẮC
-              </h4>
-              <p class="text-xs text-white/80 pl-3 leading-relaxed mb-1.5"><strong>Trụ sở chính:</strong> Ngách 57/92
-                Đường Quang Minh, Thôn Gia Thượng 2, Xã Quang Minh, TP. Hà Nội</p>
-              <p class="text-xs text-white/80 pl-3 leading-relaxed"><strong>Văn phòng HN:</strong> Số 11 ngõ 10 Nghĩa
-                Đô, phường Nghĩa Đô, TP. Hà Nội</p>
-            </div>
-
-            <div>
-              <h4 class="text-xs font-black uppercase text-[#fbbf24] tracking-wide mb-1 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#fbbf24]"></span> CN HỒ CHÍ MINH
-              </h4>
-              <p class="text-xs text-white/80 pl-3 leading-relaxed">400 Đ.Nguyễn Thị Thập, P. Tân Hưng, TP. HCM</p>
-            </div>
-
-            <div>
-              <h4 class="text-xs font-black uppercase text-[#fbbf24] tracking-wide mb-1 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#fbbf24]"></span> CN ĐÀ NẴNG
-              </h4>
-              <p class="text-xs text-white/80 pl-3 leading-relaxed">Số 88 Tây Sơn, P. Ngũ Hành Sơn, TP. Đà Nẵng</p>
-            </div>
-
-            <div>
-              <h4 class="text-xs font-black uppercase text-[#fbbf24] tracking-wide mb-1 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#fbbf24]"></span> CN TÂY NGUYÊN
-              </h4>
-              <p class="text-xs text-white/80 pl-3 leading-relaxed">TDP4, P. Đông Gia Nghĩa, Lâm Đồng</p>
-            </div>
-
-          </div>
-
-          <div class="pt-4 border-t border-white/10 text-center flex flex-col gap-2.5">
-            <a href="<?php echo esc_url($footer_contact_url); ?>"
-               class="w-full py-2.5 bg-[#D90429] hover:bg-[#b90323] text-white font-bold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md">
-              <i class="ph-bold ph-envelope-simple text-sm"></i> Trang Liên Hệ Chi Tiết
-            </a>
-            <span class="text-[11px] text-white/50"><strong>MST:</strong> 0108701064</span>
-          </div>
-
-        </address>
       </div>
 
       <!-- Drawer 4: Menu -->

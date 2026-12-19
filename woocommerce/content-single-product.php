@@ -107,7 +107,7 @@ $price_html = $product->get_price_html();
                 </div>
                 
                 <!-- CTA Button -->
-                <a href="<?php echo esc_url( hacoled_managed_page_url( 'contact' ) ); ?>"
+                <a href="<?php echo esc_url( hacoled_managed_page_url( 'contact' ) ); ?>" data-quote-open
                    class="bg-[#D90429] hover:bg-[#b90323] text-white font-bold px-3.5 sm:px-7 py-1.5 sm:py-2 lg:py-2.5 rounded-lg lg:rounded-xl flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300 text-[11px] sm:text-xs lg:text-sm uppercase tracking-wider shadow-md hover:-translate-y-0.5 whitespace-nowrap">
                     <i class="ph-bold ph-headset text-sm lg:text-base"></i>
                     <span class="hidden sm:inline">Nhận Báo Giá Ngay</span>
@@ -170,7 +170,7 @@ $price_html = $product->get_price_html();
                             </div>
                         </div>
 
-                        <a href="<?php echo esc_url( hacoled_managed_page_url( 'contact' ) ); ?>"
+                        <a href="<?php echo esc_url( hacoled_managed_page_url( 'contact' ) ); ?>" data-quote-open
                            class="w-full sm:w-auto bg-[#D90429] hover:bg-[#b90323] text-white font-bold px-10 py-4 rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 shadow-[0_10px_20px_rgba(217,4,41,0.20)] hover:-translate-y-1 text-sm lg:text-base uppercase tracking-wider whitespace-nowrap">
                             <i class="ph-bold ph-headset text-lg opacity-90"></i> Nhận Báo Giá Ngay
                         </a>
@@ -423,6 +423,15 @@ $price_html = $product->get_price_html();
                             <img :src="lightboxImage" alt="Ảnh phóng to" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain border border-white/10" @click.stop />
                           </div>
                         </div>
+
+                        <!-- Quick quote form (in-page, no redirect) -->
+                        <?php if ( function_exists( 'hacoled_render_quick_quote_form' ) ) : ?>
+                        <section id="nhan-bao-gia" class="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6" aria-labelledby="nhan-bao-gia-title">
+                            <h2 id="nhan-bao-gia-title" class="text-base sm:text-lg font-extrabold text-slate-900 uppercase tracking-wide">Nhận dự toán cho công trình của bạn</h2>
+                            <p class="text-sm text-slate-600 mt-1 mb-4">Gửi không gian và kích thước dự kiến, kỹ sư HacoLED lập phương án cấu hình và dự toán trọn gói (màn hình, bộ xử lý, khung, thi công).</p>
+                            <?php hacoled_render_quick_quote_form( 'form_trang_san_pham', 'inline' ); ?>
+                        </section>
+                        <?php endif; ?>
 
                         <!-- Product Category FAQ Section -->
                         <?php
