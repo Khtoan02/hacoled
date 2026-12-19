@@ -1921,7 +1921,7 @@ function haco_render_product_slides($categories) {
                             <?php endfor; ?>
                         </div>
 
-                        <a href="/category/su-kien/" class="inline-flex items-center justify-center gap-2 border-2 border-[#b31217] text-[#b31217] hover:bg-[#b31217] hover:text-white px-6 py-2.5 font-bold uppercase tracking-wider rounded-full transition-all text-sm self-start mt-2">
+                        <a href="/su-kien/" class="inline-flex items-center justify-center gap-2 border-2 border-[#b31217] text-[#b31217] hover:bg-[#b31217] hover:text-white px-6 py-2.5 font-bold uppercase tracking-wider rounded-full transition-all text-sm self-start mt-2">
                             Xem tất cả sự kiện <i class="ph-bold ph-arrow-right"></i>
                         </a>
                     </div>
