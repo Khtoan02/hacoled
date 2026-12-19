@@ -781,179 +781,201 @@ $solutions_data = [
   </section>
 
   <!-- ==========================================
-       SECTION 3: 7 DEDICATED SUB-CATEGORY PRODUCT SECTIONS
-       Trình bày TOÀN BỘ sản phẩm thành 1 HÀNG NGANG DUY NHẤT (Single Horizontal Row)
-       Sử dụng component product-card chuẩn của toàn Website HacoLED
+       SECTION 3: DANH MỤC SẢN PHẨM
+       - Danh mục có từ 3 sản phẩm chưa hiện ở khối trước: 1 hàng ngang trượt (product-card chuẩn)
+       - Danh mục ít sản phẩm hoặc trùng sản phẩm: gom vào lưới "Dòng chuyên biệt"
+         (thẻ gọn: ảnh, mô tả, link danh mục và link từng sản phẩm) để không để trống nửa màn hình
   =========================================== -->
   <div id="subcategories-section">
-
-    <!-- Render Each of the 7 Subcategory Sections -->
-    <?php 
+    <?php
     $sec_count = 0;
     $schema_products = [];
     $schema_product_seen = [];
-    foreach ($subcat_definitions as $slug => $def): 
-        $sec_count++;
-        $is_even = ($sec_count % 2 === 0);
-        $section_bg = $is_even ? 'bg-[#FAFAFA]' : 'bg-white';
+    $compact_groups = [];
+    // Danh mục chưa có term riêng: trỏ về trang ứng dụng và các trang giải pháp đang có
+    $subcat_fallback_links = [
+        'ung-dung-man-hinh-led' => [
+            'url'   => home_url('/man-hinh-led-ung-dung/'),
+            'items' => [
+                ['name' => 'Màn hình LED hội trường', 'url' => home_url('/man-hinh-led-hoi-truong/')],
+                ['name' => 'Màn hình LED phòng họp', 'url' => home_url('/man-hinh-led-phong-hop-hoi-truong/')],
+                ['name' => 'Màn hình LED trường học', 'url' => home_url('/man-hinh-led-truong-hoc/')],
+                ['name' => 'Màn hình LED sân khấu', 'url' => home_url('/man-hinh-led-san-khau/')],
+            ],
+        ],
+    ];
 
-        // Check if WooCommerce has real products for this category slug
+    foreach ($subcat_definitions as $slug => $def):
         $matched_products = [];
-        if (!empty($subcat_sections)) {
-            foreach ($subcat_sections as $sec) {
-                if ($sec['slug'] === $slug && !empty($sec['products'])) {
-                    foreach ($sec['products'] as $p) {
-                        $matched_products[] = [
-                            'name'        => $p['title'],
-                            'desc'        => $p['short_desc'],
-                            'image'       => $p['thumbnail'],
-                            'price_html'  => $p['price_html'],
-                            'permalink'   => $p['link'],
-                        ];
-                    }
-                    break;
+        foreach ((array) $subcat_sections as $sec) {
+            if ($sec['slug'] === $slug && !empty($sec['products'])) {
+                foreach ($sec['products'] as $p) {
+                    $matched_products[] = [
+                        'name'      => $p['title'],
+                        'desc'      => $p['short_desc'],
+                        'image'     => $p['thumbnail'],
+                        'price_html'=> $p['price_html'],
+                        'permalink' => $p['link'],
+                    ];
                 }
+                break;
             }
         }
+        $subcat_term = get_term_by('slug', $slug, 'product_cat');
+        $subcat_link = $subcat_term ? get_term_link($subcat_term) : '';
+        if (is_wp_error($subcat_link)) {
+            $subcat_link = '';
+        }
 
-        // Use curated fallback products if database has 0 products
-        $final_products = !empty($matched_products) ? $matched_products : $def['fallback_products'];
+        $fresh_products = array_values(array_filter($matched_products, static function ($p) use ($schema_product_seen) {
+            return empty($schema_product_seen[$p['permalink']]);
+        }));
 
-        // Gom sản phẩm có trang riêng để xuất Schema ItemList cuối trang
+        if (count($fresh_products) < 3) {
+            $fb = $subcat_fallback_links[$slug] ?? null;
+            $card_link = $subcat_link ?: ($fb['url'] ?? '');
+            $card_items = [];
+            foreach ($matched_products as $p) {
+                $card_items[] = ['name' => $p['name'], 'url' => $p['permalink']];
+            }
+            if (!$card_items && $fb) {
+                $card_items = $fb['items'];
+            }
+            if ($card_link || $card_items) {
+                $first_img = '';
+                foreach ($matched_products as $p) {
+                    if (!empty($p['image'])) { $first_img = $p['image']; break; }
+                }
+                $compact_groups[] = [
+                    'slug'     => $slug,
+                    'def'      => $def,
+                    'link'     => $card_link,
+                    'items'    => $card_items,
+                    'image'    => $first_img ?: ($def['fallback_products'][0]['image'] ?? ''),
+                    'is_photo' => $first_img === '',
+                ];
+            }
+            foreach ($fresh_products as $p) {
+                $schema_product_seen[$p['permalink']] = true;
+                $schema_products[] = ['url' => $p['permalink'], 'name' => $p['name'], 'image' => $p['image']];
+            }
+            continue;
+        }
+
+        $sec_count++;
+        $section_bg = ($sec_count % 2 === 0) ? 'bg-[#FAFAFA]' : 'bg-white';
+        $final_products = $matched_products;
         foreach ($final_products as $prod) {
             if (!empty($prod['permalink']) && empty($schema_product_seen[$prod['permalink']])) {
                 $schema_product_seen[$prod['permalink']] = true;
-                $schema_products[] = ['url' => $prod['permalink'], 'name' => $prod['name'] ?? '', 'image' => $prod['image'] ?? ''];
+                $schema_products[] = ['url' => $prod['permalink'], 'name' => $prod['name'], 'image' => $prod['image']];
             }
         }
     ?>
-      <section id="sec-<?php echo esc_attr($slug); ?>" data-track-section="sec-<?php echo esc_attr($slug); ?>" data-section-name="<?php echo esc_attr($def['name']); ?>" class="py-24 lg:py-28 px-4 lg:px-8 <?php echo $section_bg; ?> border-b border-slate-200/80 relative overflow-hidden scroll-mt-20">
-        
-        <!-- Giant Watermark Typography -->
-        <div class="absolute top-4 left-1/2 -translate-x-1/2 pointer-events-none select-none">
-          <span class="text-[18vw] font-black text-slate-100/90 leading-none tracking-tighter uppercase font-mono">
-            <?php echo esc_html($def['watermark']); ?>
-          </span>
+      <section id="sec-<?php echo esc_attr($slug); ?>" data-track-section="sec-<?php echo esc_attr($slug); ?>" data-section-name="<?php echo esc_attr($def['name']); ?>" class="py-12 sm:py-20 lg:py-24 px-4 lg:px-8 <?php echo $section_bg; ?> border-b border-slate-200/80 relative overflow-hidden scroll-mt-20">
+
+        <div class="hidden md:block absolute top-4 left-1/2 -translate-x-1/2 pointer-events-none select-none" aria-hidden="true">
+          <span class="text-[16vw] font-black text-slate-100/90 leading-none tracking-tighter uppercase font-mono"><?php echo esc_html($def['watermark']); ?></span>
         </div>
 
-        <div class="max-w-[1440px] mx-auto relative z-10 space-y-12">
-          
-          <!-- Section Header: Only Heading & Description -->
-          <div class="space-y-3 max-w-3xl">
-            <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight text-slate-900 leading-tight">
-              <?php echo esc_html($def['name']); ?> <span class="text-[#B31217]">HacoLED.</span>
-            </h2>
-            <p class="text-slate-500 text-xs sm:text-sm font-normal leading-relaxed">
-              <?php echo esc_html($def['desc']); ?>
-            </p>
-            <?php
-            // Liên kết xuống trang danh mục con (silo hub → danh mục), anchor đúng từ khóa của danh mục
-            $subcat_term = get_term_by('slug', $slug, 'product_cat');
-            $subcat_link = $subcat_term ? get_term_link($subcat_term) : '';
-            if ($subcat_link && !is_wp_error($subcat_link)): ?>
-            <a href="<?php echo esc_url($subcat_link); ?>" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#B31217] hover:underline" data-track-cta="link-subcat-<?php echo esc_attr($slug); ?>">
+        <div class="max-w-[1440px] mx-auto relative z-10 space-y-5 sm:space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+            <div class="space-y-2 max-w-3xl">
+              <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-slate-900 leading-tight">
+                <?php echo esc_html($def['name']); ?> <span class="text-[#B31217]">HacoLED.</span>
+              </h2>
+              <p class="text-slate-600 text-sm font-normal leading-relaxed"><?php echo esc_html($def['desc']); ?></p>
+            </div>
+            <?php if ($subcat_link): ?>
+            <a href="<?php echo esc_url($subcat_link); ?>" class="shrink-0 inline-flex items-center gap-1.5 text-sm font-bold text-[#B31217] hover:underline" data-track-cta="link-subcat-<?php echo esc_attr($slug); ?>">
               Xem tất cả <?php echo esc_html(mb_strtolower($def['name'])); ?> <i class="ph-bold ph-arrow-right text-xs"></i>
             </a>
             <?php endif; ?>
           </div>
 
-          <!-- Product Slider Carousel: TOÀN BỘ SẢN PHẨM NẰM TRÊN 1 HÀNG NGANG DUY NHẤT -->
-          <div class="product-slider-wrapper relative group/slider mt-6 md:mt-8">
+          <div class="product-slider-wrapper relative group/slider">
             <style>
-              .product-slider-wrapper {
-                  position: relative;
-                  overflow: visible !important;
-              }
-              .product-swiper {
-                  display: block !important;
-                  overflow-x: auto !important;
-                  overflow-y: hidden !important;
-                  scroll-behavior: smooth !important;
-                  scroll-snap-type: x mandatory !important;
-                  scrollbar-width: none !important;
-                  -ms-overflow-style: none !important;
-                  padding-top: 12px !important;
-                  padding-bottom: 16px !important;
-                  margin-top: 0 !important;
-                  margin-bottom: 0 !important;
-              }
-              .product-swiper::-webkit-scrollbar {
-                  display: none !important;
-                  width: 0 !important;
-                  height: 0 !important;
-              }
-              .product-swiper .swiper-wrapper {
-                  display: flex !important;
-                  flex-direction: row !important;
-                  flex-wrap: nowrap !important;
-                  align-items: stretch !important;
-                  gap: 1.25rem !important;
-                  width: max-content !important;
-                  min-width: 100% !important;
-                  padding-top: 0.5rem !important;
-                  padding-bottom: 0.5rem !important;
-              }
-              .product-swiper .swiper-slide {
-                  flex: 0 0 auto !important;
-                  width: 82vw !important;
-                  max-width: 320px !important;
-                  scroll-snap-align: start !important;
-              }
-              @media (min-width: 640px) {
-                  .product-swiper .swiper-slide {
-                      width: calc(50% - 0.65rem) !important;
-                      max-width: 360px !important;
-                  }
-              }
-              @media (min-width: 1024px) {
-                  .product-swiper .swiper-slide {
-                      width: calc(25% - 0.95rem) !important;
-                      max-width: 350px !important;
-                  }
-              }
-              .custom-swiper-prev:disabled,
-              .custom-swiper-next:disabled {
-                  opacity: 0 !important;
-                  visibility: hidden !important;
-                  pointer-events: none !important;
-              }
+              .product-slider-wrapper{position:relative;overflow:visible!important}
+              .product-swiper{display:block!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-behavior:smooth!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;-ms-overflow-style:none!important;padding:8px 0 12px!important;margin:0!important}
+              .product-swiper::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+              .product-swiper .swiper-wrapper{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:1rem!important;width:max-content!important;min-width:100%!important;padding:.25rem 0!important}
+              .product-swiper .swiper-slide{flex:0 0 auto!important;width:74vw!important;max-width:300px!important;scroll-snap-align:start!important}
+              @media (min-width:640px){.product-swiper .swiper-wrapper{gap:1.25rem!important}.product-swiper .swiper-slide{width:calc(50% - .65rem)!important;max-width:360px!important}}
+              @media (min-width:1024px){.product-swiper .swiper-slide{width:calc(25% - .95rem)!important;max-width:350px!important}}
+              .custom-swiper-prev:disabled,.custom-swiper-next:disabled{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
             </style>
-            
-            <div class="swiper product-swiper py-3 !overflow-visible">
+            <div class="swiper product-swiper !overflow-visible">
               <div class="swiper-wrapper">
-                <?php foreach ($final_products as $prod): 
-                  $product_url = !empty($prod['permalink']) ? $prod['permalink'] : hacoled_managed_page_url('contact');
+                <?php foreach ($final_products as $prod):
                   $product_img = !empty($prod['image']) ? $prod['image'] : ($theme_uri . '/assets/images/product-led-module-640.webp');
                 ?>
                   <div class="swiper-slide h-auto">
-                    <?php 
-                    $this->renderComponent('product-card', [
+                    <?php $this->renderComponent('product-card', [
                         'title'       => $prod['name'],
                         'description' => $prod['desc'],
-                        'permalink'   => $product_url,
+                        'permalink'   => $prod['permalink'],
                         'thumbnail'   => $product_img,
                         'price'       => !empty($prod['price_html']) ? $prod['price_html'] : __('Liên hệ', 'hacoled'),
                         'category'    => $def['name'],
-                    ]);
-                    ?>
+                    ]); ?>
                   </div>
                 <?php endforeach; ?>
               </div>
             </div>
-
-            <!-- Visible Navigation Buttons for 1-Row Horizontal Slider -->
-            <button class="custom-swiper-prev absolute top-1/2 -translate-y-1/2 -left-3 md:-left-6 w-11 h-11 md:w-12 md:h-12 bg-white text-gray-800 rounded-full shadow-2xl border border-gray-200 flex items-center justify-center hover:bg-[#B31217] hover:text-white hover:border-[#B31217] hover:scale-110 hover:shadow-[0_8px_25px_rgba(204,0,0,0.3)] transition-all duration-300 z-30 opacity-100 cursor-pointer" aria-label="Lướt sang trái">
-                <i class="ph-bold ph-caret-left text-lg md:text-xl"></i>
-            </button>
-            <button class="custom-swiper-next absolute top-1/2 -translate-y-1/2 -right-3 md:-right-6 w-11 h-11 md:w-12 md:h-12 bg-white text-gray-800 rounded-full shadow-2xl border border-gray-200 flex items-center justify-center hover:bg-[#B31217] hover:text-white hover:border-[#B31217] hover:scale-110 hover:shadow-[0_8px_25px_rgba(204,0,0,0.3)] transition-all duration-300 z-30 opacity-100 cursor-pointer" aria-label="Lướt sang phải">
-                <i class="ph-bold ph-caret-right text-lg md:text-xl"></i>
-            </button>
+            <button class="custom-swiper-prev hidden sm:flex absolute top-1/2 -translate-y-1/2 -left-3 md:-left-6 w-12 h-12 bg-white text-gray-800 rounded-full shadow-2xl border border-gray-200 items-center justify-center hover:bg-[#B31217] hover:text-white hover:border-[#B31217] transition-all duration-300 z-30 cursor-pointer" aria-label="Lướt sang trái"><i class="ph-bold ph-caret-left text-xl"></i></button>
+            <button class="custom-swiper-next hidden sm:flex absolute top-1/2 -translate-y-1/2 -right-3 md:-right-6 w-12 h-12 bg-white text-gray-800 rounded-full shadow-2xl border border-gray-200 items-center justify-center hover:bg-[#B31217] hover:text-white hover:border-[#B31217] transition-all duration-300 z-30 cursor-pointer" aria-label="Lướt sang phải"><i class="ph-bold ph-caret-right text-xl"></i></button>
           </div>
-
+          <p class="sm:hidden text-xs text-slate-500 flex items-center gap-1.5"><i class="ph-bold ph-hand-swipe-left"></i> Vuốt ngang để xem các mẫu khác</p>
         </div>
       </section>
     <?php endforeach; ?>
+
+    <?php if ($compact_groups): ?>
+      <section id="sec-dong-chuyen-biet" data-track-section="sec-dong-chuyen-biet" data-section-name="Dòng màn hình LED chuyên biệt" class="py-12 sm:py-20 lg:py-24 px-4 lg:px-8 bg-[#FAFAFA] border-b border-slate-200/80 relative scroll-mt-20">
+        <div class="max-w-[1440px] mx-auto space-y-6 sm:space-y-10">
+          <div class="space-y-2 max-w-3xl">
+            <p class="text-xs font-mono font-bold uppercase tracking-widest text-[#B31217]">Dòng chuyên biệt</p>
+            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-slate-900 leading-tight">Màn hình LED theo yêu cầu công trình</h2>
+            <p class="text-slate-600 text-sm leading-relaxed">Quảng cáo, mặt cong, dán kính, trường quay và giải pháp theo ngành: mỗi dòng được cấu hình riêng theo kết cấu, ánh sáng và nội dung trình chiếu của từng công trình.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+            <?php foreach ($compact_groups as $gi => $g):
+              $items = array_slice($g['items'], 0, 4);
+              $more  = count($g['items']) - count($items);
+              $wide  = ($gi === 0 && count($compact_groups) % 3 === 2);
+            ?>
+            <article id="sec-<?php echo esc_attr($g['slug']); ?>" data-track-section="sec-<?php echo esc_attr($g['slug']); ?>" data-section-name="<?php echo esc_attr($g['def']['name']); ?>" class="group flex flex-row <?php echo $wide ? 'md:flex-col lg:col-span-2 lg:flex-row' : 'md:flex-col'; ?> bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-lg hover:border-[#B31217]/30 transition-all scroll-mt-24">
+              <a href="<?php echo esc_url($g['link'] ?: '#'); ?>" class="relative shrink-0 w-28 sm:w-40 <?php echo $wide ? 'md:w-full md:h-52 lg:w-[45%] lg:h-auto lg:min-h-[260px]' : 'md:w-full md:h-52'; ?> bg-gradient-to-br from-slate-50 to-slate-100 overflow-hidden" tabindex="-1" aria-hidden="true">
+                <img src="<?php echo esc_url($g['image']); ?>" alt="<?php echo esc_attr($g['def']['name']); ?>" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full <?php echo $g['is_photo'] ? 'object-cover' : 'object-contain p-2 md:p-4'; ?> group-hover:scale-105 transition-transform duration-500">
+                <span class="hidden md:block absolute left-3 bottom-3 text-[10px] font-mono font-bold uppercase tracking-widest text-white bg-[#5C0612]/90 px-2 py-1 rounded"><?php echo esc_html($g['def']['watermark']); ?></span>
+              </a>
+              <div class="flex flex-col gap-2 p-4 sm:p-5 lg:p-6 min-w-0 flex-1">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                  <?php if ($g['link']): ?><a href="<?php echo esc_url($g['link']); ?>" class="hover:text-[#B31217]" data-track-cta="link-subcat-<?php echo esc_attr($g['slug']); ?>"><?php echo esc_html($g['def']['name']); ?></a><?php else: echo esc_html($g['def']['name']); endif; ?>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3 md:line-clamp-none"><?php echo esc_html($g['def']['desc']); ?></p>
+                <?php if ($items): ?>
+                <ul class="flex flex-wrap gap-1.5 pt-1">
+                  <?php foreach ($items as $it): ?>
+                  <li><a href="<?php echo esc_url($it['url']); ?>" class="inline-block text-[11px] sm:text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-[#B31217] hover:text-white rounded-full px-2.5 py-1 transition-colors"><?php echo esc_html(wp_html_excerpt($it['name'], 40, '…')); ?></a></li>
+                  <?php endforeach; ?>
+                  <?php if ($more > 0 && $g['link']): ?><li><a href="<?php echo esc_url($g['link']); ?>" class="inline-block text-[11px] sm:text-xs font-semibold text-[#B31217] rounded-full px-2.5 py-1">+<?php echo (int) $more; ?> mẫu</a></li><?php endif; ?>
+                </ul>
+                <?php endif; ?>
+                <?php if ($g['link']): ?>
+                <a href="<?php echo esc_url($g['link']); ?>" class="mt-auto pt-1 hidden sm:inline-flex items-center gap-1.5 text-sm font-bold text-[#B31217] hover:underline">Xem danh mục <i class="ph-bold ph-arrow-right text-xs"></i></a>
+                <?php endif; ?>
+              </div>
+            </article>
+            <?php endforeach; ?>
+          </div>
+        </div>
+      </section>
+    <?php endif; ?>
   </div>
+
+<?php include __DIR__ . "/partials/led-hub-guide.php"; ?>
 
   <!-- ==========================================
        SECTION 4: REAL PROJECTS STAGGERED MASONRY GALLERY WITH HOVER OVERLAY
