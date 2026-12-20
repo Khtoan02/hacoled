@@ -85,6 +85,7 @@ $g_url = static function ($path) {
           </tbody>
         </table></div>
         <p>Ngoài điểm ảnh, cần xét thêm nội dung trình chiếu: màn thường xuyên hiển thị văn bản, bảng tính nên chọn P nhỏ hơn một cấp so với màn chủ yếu chiếu video và hình ảnh.</p>
+        <p>Về kích thước, màn hình LED được ghép từ module nên kích thước thực tế luôn là bội số của module và lệch nhẹ so với số inch lý thuyết. Bảng quy đổi các cỡ phổ biến có tại trang <a href="<?php echo $g_url('/man-hinh-led-100-200-300-inch/'); ?>">màn hình LED 100, 200, 300 inch</a>.</p>
 
         <h3 id="led-gia">5. Giá màn hình LED bao nhiêu tiền 1m²?</h3>
         <p>Đơn giá màn hình LED được tính theo m² và phụ thuộc vào điểm ảnh, môi trường trong nhà hay ngoài trời, công nghệ SMD hay COB, thương hiệu module, IC điều khiển và cấu hình bộ xử lý. Khoảng đơn giá tham khảo HacoLED đang công bố:</p>
@@ -111,6 +112,7 @@ $g_url = static function ($path) {
           <li><strong>Thi công lắp đặt:</strong> theo tiến độ thống nhất trong hợp đồng.</li>
           <li><strong>Nghiệm thu, bàn giao:</strong> đối chiếu hồ sơ CO/CQ, hướng dẫn vận hành, bảo hành theo hợp đồng.</li>
         </ol>
+        <p>Phạm vi từng hạng mục, khác biệt khi thi công trong nhà và ngoài trời, cùng các khoản chi phí ngoài đơn giá màn được trình bày tại trang <a href="<?php echo $g_url('/lap-dat-man-hinh-led/'); ?>">thi công lắp đặt màn hình LED</a>.</p>
         <p>Từ năm 2019, HacoLED đã triển khai hơn 389 công trình cho cơ quan nhà nước, doanh nghiệp và trường học, trong đó có Tổng Công ty Đường sắt Việt Nam, Kiểm toán Nhà nước, Viettel Data Center và Sân bay Cam Ranh. Văn phòng tại Hà Nội, TP.HCM và Tây Nguyên giúp đội kỹ sư khảo sát và hỗ trợ kỹ thuật trên toàn quốc.</p>
       </div>
 

@@ -133,9 +133,50 @@ $this->renderHeader($header_type ?? 'default');
                      }
                    ">
             <?php 
-            echo apply_filters('the_content', $post['content']); 
+            echo apply_filters('the_content', $post['content']);
             ?>
           </article>
+
+          <?php
+          // Bài công trình (danh mục "Hạng mục đã thi công" và các danh mục con): thêm khối dẫn về trang dịch vụ
+          // thi công và danh mục sản phẩm tương ứng. Bỏ qua link nào đã có sẵn trong nội dung bài.
+          $hc_project_root = 243;
+          $hc_cat_ids = !empty($post['id']) ? wp_get_post_categories((int) $post['id']) : [];
+          $hc_is_project = false;
+          foreach ($hc_cat_ids as $hc_cid) {
+            if ((int) $hc_cid === $hc_project_root || cat_is_ancestor_of($hc_project_root, (int) $hc_cid)) {
+              $hc_is_project = true;
+              break;
+            }
+          }
+          if ($hc_is_project):
+            $hc_links = [];
+            $hc_content = (string) $post['content'];
+            $hc_map = [
+              646 => ['/man-hinh-led-trong-nha/', 'Màn hình LED trong nhà'],
+              647 => ['/man-hinh-led-ngoai-troi/', 'Màn hình LED ngoài trời'],
+              747 => ['/man-hinh-led-truong-hoc/', 'Màn hình LED trường học'],
+            ];
+            foreach ($hc_map as $hc_cid => $hc_item) {
+              if (in_array($hc_cid, array_map('intval', $hc_cat_ids), true) && strpos($hc_content, $hc_item[0]) === false) {
+                $hc_links[] = $hc_item;
+              }
+            }
+            $hc_show_service = strpos($hc_content, '/lap-dat-man-hinh-led/"') === false;
+            if ($hc_show_service || $hc_links):
+          ?>
+            <aside class="not-prose mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 text-sm text-slate-600 leading-relaxed">
+              <p class="font-bold text-slate-900 mb-2"><?php _e('Triển khai công trình tương tự', 'hacoled'); ?></p>
+              <?php if ($hc_show_service): ?>
+                <p class="mb-2">HacoLED khảo sát, thiết kế kết cấu, lắp đặt và nghiệm thu trọn gói. Xem phạm vi và quy trình tại trang <a class="font-semibold text-accent-red underline underline-offset-2" href="<?php echo esc_url(home_url('/lap-dat-man-hinh-led/')); ?>">thi công lắp đặt màn hình LED</a>.</p>
+              <?php endif; ?>
+              <?php if ($hc_links): ?>
+                <p class="mb-0">Cấu hình và giá theo m²:
+                  <?php foreach ($hc_links as $hc_i => $hc_item): ?><?php echo $hc_i ? ', ' : ' '; ?><a class="font-semibold text-accent-red underline underline-offset-2" href="<?php echo esc_url(home_url($hc_item[0])); ?>"><?php echo esc_html($hc_item[1]); ?></a><?php endforeach; ?>.
+                </p>
+              <?php endif; ?>
+            </aside>
+          <?php endif; endif; ?>
 
           <!-- Lightbox Modal -->
           <div x-show="lightboxOpen" 

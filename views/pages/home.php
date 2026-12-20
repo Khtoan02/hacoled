@@ -942,10 +942,12 @@ function haco_render_product_slides($categories) {
                 'desc'   => 'Giải pháp hiển thị đỉnh cao với công nghệ LED tiên tiến, mang lại hình ảnh sắc nét và rực rỡ cho mọi không gian, từ hội trường đến sân khấu ngoài trời.',
                 // Đoạn có link ngữ cảnh về hub: trang chủ là trang nhận nhiều link nhất, cần chỉ rõ trang đích của từ khóa "màn hình LED"
                 'desc_html' => sprintf(
-                    'HacoLED tư vấn, thiết kế và thi công <a href="%1$s" class="font-semibold text-brand-red underline underline-offset-2">màn hình LED</a> trọn gói P0.9 – P10: <a href="%2$s" class="font-semibold text-brand-red underline underline-offset-2">màn hình LED trong nhà</a> cho hội trường, phòng họp, sân khấu và <a href="%3$s" class="font-semibold text-brand-red underline underline-offset-2">màn hình LED ngoài trời</a> cho mặt tiền, sân trường, biển quảng cáo.',
+                    'HacoLED tư vấn, thiết kế và thi công <a href="%1$s" class="font-semibold text-brand-red underline underline-offset-2">màn hình LED</a> trọn gói P0.9 – P10: <a href="%2$s" class="font-semibold text-brand-red underline underline-offset-2">màn hình LED trong nhà</a> cho hội trường, phòng họp, sân khấu và <a href="%3$s" class="font-semibold text-brand-red underline underline-offset-2">màn hình LED ngoài trời</a> cho mặt tiền, sân trường, biển quảng cáo. Cỡ phổ biến từ <a href="%4$s" class="font-semibold text-brand-red underline underline-offset-2">màn hình LED 100 – 300 inch</a>, khảo sát và <a href="%5$s" class="font-semibold text-brand-red underline underline-offset-2">thi công lắp đặt màn hình LED</a> trên toàn quốc.',
                     esc_url(home_url('/man-hinh-led/')),
                     esc_url(home_url('/man-hinh-led-trong-nha/')),
-                    esc_url(home_url('/man-hinh-led-ngoai-troi/'))
+                    esc_url(home_url('/man-hinh-led-ngoai-troi/')),
+                    esc_url(home_url('/man-hinh-led-100-200-300-inch/')),
+                    esc_url(home_url('/lap-dat-man-hinh-led/'))
                 ),
                 'icon'   => 'ph-fill ph-monitor-play',
                 'link'   => home_url('/man-hinh-led/'),
