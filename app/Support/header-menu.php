@@ -32,6 +32,10 @@ function hacoled_header_menu_settings() {
     foreach ($defaults as $key => $default) {
         $override = isset($saved[$key]) && is_array($saved[$key]) ? $saved[$key] : [];
         $settings[$key] = array_merge($default, $override);
+        // URL "Dịch vụ" luôn theo hacoled_managed_page_url('services'); bản lưu cũ trong option còn trỏ /dich-vu/ (đã bỏ 21/12/2026).
+        if ($key === 'services' && isset($default['url'])) {
+            $settings[$key]['url'] = $default['url'];
+        }
         if (isset($default['visual'])) {
             $settings[$key]['visual'] = array_merge($default['visual'], is_array($override['visual'] ?? null) ? $override['visual'] : []);
 
