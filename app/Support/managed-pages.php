@@ -54,3 +54,12 @@ function hacoled_projects_hub_url($url, $page_key) {
     return ($link && !is_wp_error($link)) ? $link : home_url('/hang-muc-da-thi-cong/');
 }
 add_filter('hacoled_managed_page_url', 'hacoled_projects_hub_url', 10, 2);
+
+/**
+ * Danh mục /dich-vu/ đã bỏ (21/12/2026), URL cũ 301 về /lap-dat-man-hinh-led/.
+ * Mọi chỗ gọi hacoled_managed_page_url('services') (menu, llms.txt) trỏ thẳng về trang thi công trọn gói.
+ */
+function hacoled_services_hub_url($url, $page_key) {
+    return $page_key === 'services' ? home_url('/lap-dat-man-hinh-led/') : $url;
+}
+add_filter('hacoled_managed_page_url', 'hacoled_services_hub_url', 10, 2);

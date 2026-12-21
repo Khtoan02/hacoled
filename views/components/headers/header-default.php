@@ -46,7 +46,7 @@
     <?php
     $header_menu_configs = hacoled_header_menu_settings();
     $about_url = home_url('/gioi-thieu/');
-    $services_url = home_url('/dich-vu/');
+    $services_url = home_url('/lap-dat-man-hinh-led/'); // danh mục /dich-vu/ đã bỏ 21/12/2026, 301 về trang thi công
     $contact_url = home_url('/lien-he/');
     $news_url = home_url('/tin-tuc/');
     $posts_url = home_url('/bai-viet/');
@@ -686,7 +686,7 @@
   <?php
   // Define local variables for mobile bar
   $footer_about_url = home_url('/gioi-thieu/');
-  $footer_services_url = home_url('/dich-vu/');
+  $footer_services_url = home_url('/lap-dat-man-hinh-led/');
   $footer_contact_url = home_url('/lien-he/');
   $footer_news_url = home_url('/tin-tuc/');
   $footer_commitment_url = home_url('/cam-ket-chat-luong/');
