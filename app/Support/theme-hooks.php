@@ -1220,6 +1220,62 @@ function hacoled_save_product_cat_faq_meta($term_id, $tt_id = 0, $taxonomy = '')
     }
 }
 
+/**
+ * H1 hiển thị riêng cho danh mục sản phẩm (khác tên danh mục dùng ở menu, breadcrumb).
+ * Để trống thì H1 = tên danh mục. Mở REST cho H1, FAQ và tiêu đề/mô tả Rank Math để chỉnh từ wp-admin bằng API.
+ */
+function hacoled_product_cat_h1_field($term) {
+    $value = $term instanceof WP_Term ? (string) get_term_meta($term->term_id, 'hacoled_h1', true) : '';
+    echo '<tr class="form-field"><th scope="row"><label for="hacoled_h1">H1 hiển thị (SEO)</label></th><td>';
+    echo '<input type="text" name="hacoled_h1" id="hacoled_h1" value="' . esc_attr($value) . '" class="large-text" />';
+    echo '<p class="description">Để trống thì H1 dùng tên danh mục.</p></td></tr>';
+}
+add_action('product_cat_edit_form_fields', 'hacoled_product_cat_h1_field', 9);
+
+add_action('edited_product_cat', function ($term_id) {
+    if (!isset($_POST['hacoled_h1']) || !current_user_can('edit_term', $term_id)) {
+        return;
+    }
+    $value = sanitize_text_field(wp_unslash($_POST['hacoled_h1']));
+    if ($value === '') {
+        delete_term_meta($term_id, 'hacoled_h1');
+    } else {
+        update_term_meta($term_id, 'hacoled_h1', $value);
+    }
+}, 10, 1);
+
+add_action('init', function () {
+    $auth = static function ($allowed, $meta_key, $term_id) {
+        return current_user_can('edit_term', $term_id);
+    };
+    foreach (['hacoled_h1', 'rank_math_title', 'rank_math_description', 'product_cat_faq_title'] as $key) {
+        register_term_meta('product_cat', $key, [
+            'type'              => 'string',
+            'single'            => true,
+            'show_in_rest'      => true,
+            'sanitize_callback' => 'sanitize_text_field',
+            'auth_callback'     => $auth,
+        ]);
+    }
+    register_term_meta('product_cat', 'product_cat_faq_items', [
+        'type'          => 'array',
+        'single'        => true,
+        'auth_callback' => $auth,
+        'show_in_rest'  => [
+            'schema' => [
+                'type'  => 'array',
+                'items' => [
+                    'type'       => 'object',
+                    'properties' => [
+                        'question' => ['type' => 'string'],
+                        'answer'   => ['type' => 'string'],
+                    ],
+                ],
+            ],
+        ],
+    ]);
+});
+
 add_action('product_cat_add_form_fields', 'hacoled_add_product_cat_faq_fields', 20);
 add_action('product_cat_edit_form_fields', 'hacoled_edit_product_cat_faq_fields', 20);
 add_action('category_add_form_fields', 'hacoled_add_product_cat_faq_fields', 20);

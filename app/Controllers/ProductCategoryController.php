@@ -134,7 +134,7 @@ class ProductCategoryController extends Controller {
 
         $this->render($view, [
             'current_term'          => $term,
-            'category_name'         => $term ? $term->name : __('Danh mục sản phẩm', 'hacoled'),
+            'category_name'         => $term ? (trim((string) get_term_meta($term->term_id, 'hacoled_h1', true)) ?: $term->name) : __('Danh mục sản phẩm', 'hacoled'),
             'description'           => $term ? $term->description : '',
             'navigation_categories' => $catalog->categoryNavigation($term),
             'breadcrumbs'           => $catalog->breadcrumbs($term),
