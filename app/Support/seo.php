@@ -9,7 +9,7 @@
 defined('ABSPATH') || exit;
 
 function hacoled_home_seo_title() {
-    return 'HacoLED – Giải pháp màn hình LED, màn hình ghép & âm thanh B2B';
+    return 'HacoLED - Đối tác tin cậy cho các công trình lớn';
 }
 
 function hacoled_home_seo_description() {
@@ -37,7 +37,7 @@ function hacoled_is_blog_hub() {
 }
 
 function hacoled_blog_seo_title() {
-    return 'Tin tức màn hình LED, âm thanh & dự án | HacoLED';
+    return 'Tin tức | HacoLED';
 }
 
 function hacoled_blog_seo_description() {
