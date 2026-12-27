@@ -178,7 +178,7 @@ $price_html = $product->get_price_html();
                 </div>
 
                 <!-- RIGHT COLUMN: PRODUCT SHOWCASE GALLERY -->
-                <div class="w-full flex flex-col justify-start relative lg:sticky lg:top-8" x-data="spGallery()" x-init="init()">
+                <div class="w-full flex flex-col justify-start relative lg:sticky lg:top-8" x-data="spGallery()">
                     <?php
                     // Renders hooks if any are left
                     do_action( 'woocommerce_before_single_product_summary' );
