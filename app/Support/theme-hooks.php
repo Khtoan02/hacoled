@@ -557,9 +557,10 @@ add_action('wp_head', static function () {
     echo '<style id="hacoled-ds-css">.ds-bg,.hdr-logo-ds{transition:opacity .6s ease}html:not(.ds-on) .ds-bg,html:not(.ds-on) .hdr-logo-ds{opacity:0!important}</style>' . "\n";
 }, 9);
 add_action('wp_footer', static function () {
-    $src = get_template_directory_uri() . '/assets/images/dongson-optimized.webp';
+    $src  = get_template_directory_uri() . '/assets/images/dongson-optimized.webp';
+    $mask = get_template_directory_uri() . '/assets/images/dongson-logo-mask.webp'; // header desktop, dùng làm mask nên không bị tính LCP
     ?>
-<script id="hacoled-ds-js">(function(){var r=document.documentElement,u=<?php echo wp_json_encode($src); ?>;function go(){var i=new Image();i.onload=function(){r.style.setProperty('--ds','url("'+u+'")');setTimeout(function(){r.classList.add('ds-on')},150)};i.src=u}if(document.readyState==='complete'){go()}else{addEventListener('load',go)}})();</script>
+<script id="hacoled-ds-js">(function(){var r=document.documentElement,u=<?php echo wp_json_encode($src); ?>,k=<?php echo wp_json_encode($mask); ?>;function go(){var i=new Image();i.onload=function(){r.style.setProperty('--ds','url("'+u+'")');if(matchMedia('(min-width:1024px)').matches)r.style.setProperty('--dsl','url("'+k+'")');setTimeout(function(){r.classList.add('ds-on')},150)};i.src=u}if(document.readyState==='complete'){go()}else{addEventListener('load',go)}})();</script>
     <?php
 }, 99);
 

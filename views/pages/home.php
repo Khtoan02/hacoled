@@ -532,7 +532,10 @@ function haco_render_product_slides($categories) {
 
   <!-- Ambient Light glows -->
   <div class="absolute top-0 -left-20 w-[600px] h-[600px] bg-brand-red/15 rounded-full blur-[140px] pointer-events-none z-0"></div>
-  <div class="absolute -bottom-20 -right-10 w-[700px] h-[700px] bg-brand-gold/10 rounded-full blur-[160px] pointer-events-none z-0"></div>
+  <?php // Neo theo mép trên + transform để khi font tải xong làm khung cao thêm, mảng màu không bị tính là xê dịch bố cục (CLS). ?>
+  <div class="absolute inset-0 pointer-events-none z-0" style="container-type:size">
+    <div class="absolute top-0 -right-10 w-[700px] h-[700px] bg-brand-gold/10 rounded-full blur-[160px]" style="transform:translateY(calc(100cqh - 620px))"></div>
+  </div>
 
   <!-- CONTENT -->
   <div class="max-w-[1440px] mx-auto px-4 lg:px-8 relative z-10 w-full pt-10 md:pt-28 lg:pt-56 pb-12 md:pb-20">
