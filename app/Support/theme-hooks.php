@@ -577,10 +577,11 @@ function hacoled_preload_critical_fonts() {
     if (!is_front_page()) {
         return;
     }
+    // Đúng 2 độ đậm của tiêu đề và đoạn mô tả đầu trang; font đến muộn làm chữ xuống dòng lại (CLS).
     $font_dir = get_template_directory_uri() . '/assets/fonts/';
     ?>
-    <link rel="preload" href="<?php echo esc_url($font_dir . 'inter-vietnamese.woff2'); ?>" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="<?php echo esc_url($font_dir . 'inter-latin.woff2'); ?>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<?php echo esc_url($font_dir . 'ChakraPetch-Bold.woff2'); ?>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<?php echo esc_url($font_dir . 'ChakraPetch-Light.woff2'); ?>" as="font" type="font/woff2" crossorigin>
     <?php
 }
 add_action('wp_head', 'hacoled_preload_critical_fonts', 2);
