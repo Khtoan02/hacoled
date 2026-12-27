@@ -40,9 +40,8 @@ if (!function_exists('hacoled_setup')) {
 
         // Enable support for WooCommerce
         add_theme_support('woocommerce');
-        add_theme_support('wc-product-gallery-zoom');
-        add_theme_support('wc-product-gallery-lightbox');
-        add_theme_support('wc-product-gallery-slider');
+        // The product template has its own gallery and lightbox, so WooCommerce's
+        // zoom, PhotoSwipe and FlexSlider assets stay off.
 
         // Enable support for custom logo
         add_theme_support('custom-logo', [
@@ -69,16 +68,17 @@ remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
 function hacoled_scripts() {
     $theme_version = wp_get_theme()->get('Version');
 
-    // The homepage build already embeds font faces and style.css only contains
-    // theme metadata, so avoid two extra render-blocking requests there.
+    // style.css only contains theme metadata, so it is never enqueued. Font faces
+    // (3 KB) are inlined instead of costing a render-blocking request; the
+    // homepage build already embeds them.
     if (!is_front_page()) {
-        wp_enqueue_style('hacoled-core-style', get_stylesheet_uri(), [], $theme_version);
-        wp_enqueue_style(
-            'hacoled-fonts',
-            get_template_directory_uri() . '/assets/css/fonts.css',
-            [],
-            filemtime(get_template_directory() . '/assets/css/fonts.css')
-        );
+        wp_register_style('hacoled-fonts', false, [], $theme_version);
+        wp_enqueue_style('hacoled-fonts');
+        wp_add_inline_style('hacoled-fonts', str_replace(
+            '../fonts/',
+            get_template_directory_uri() . '/assets/fonts/',
+            file_get_contents(get_template_directory() . '/assets/css/fonts.css')
+        ));
     }
 
     // Use a homepage-specific Tailwind build to avoid shipping utilities that
@@ -152,6 +152,20 @@ function hacoled_scripts() {
             [],
             filemtime($icon_stylesheet_path)
         );
+
+        // Icons used by the theme are inlined so they show on first paint; the
+        // full sheet loads without blocking (see hacoled_async_styles) and only
+        // matters for icons typed into post content.
+        $phosphor_subset_path = get_template_directory() . '/assets/css/phosphor-home.min.css';
+        if (file_exists($phosphor_subset_path)) {
+            wp_register_style('phosphor-icons-subset', false, [], $theme_version);
+            wp_enqueue_style('phosphor-icons-subset');
+            wp_add_inline_style('phosphor-icons-subset', str_replace(
+                '../fonts/',
+                get_template_directory_uri() . '/assets/fonts/',
+                file_get_contents($phosphor_subset_path)
+            ));
+        }
     }
 
     // The homepage only needs Alpine and navigation behavior; GSAP and
@@ -225,6 +239,35 @@ function hacoled_front_page_asset_cleanup() {
 add_action('wp_enqueue_scripts', 'hacoled_front_page_asset_cleanup', 100);
 add_action('wp_print_styles', 'hacoled_front_page_asset_cleanup', 100);
 add_action('wp_print_scripts', 'hacoled_front_page_asset_cleanup', 100);
+
+/**
+ * Inner pages: print jQuery and the WooCommerce scripts in the footer. They were
+ * render-blocking in <head>, while no template needs jQuery before the footer.
+ * Cart, checkout and account keep WooCommerce's default order.
+ */
+function hacoled_move_blocking_scripts_to_footer() {
+    if (is_front_page() || is_customize_preview()) {
+        return;
+    }
+    if (function_exists('is_cart') && (is_cart() || is_checkout() || is_account_page())) {
+        return;
+    }
+
+    foreach ([
+        'jquery',
+        'jquery-core',
+        'jquery-migrate',
+        'wc-jquery-blockui',
+        'wc-js-cookie',
+        'wc-add-to-cart',
+        'woocommerce',
+        'wc-single-product',
+    ] as $script_handle) {
+        wp_script_add_data($script_handle, 'group', 1);
+    }
+}
+add_action('wp_enqueue_scripts', 'hacoled_move_blocking_scripts_to_footer', 1000);
+
 add_filter('wpcf7_load_js', static fn($load) => is_front_page() ? false : $load);
 add_filter('wpcf7_load_css', static fn($load) => is_front_page() ? false : $load);
 
@@ -498,8 +541,8 @@ function hacoled_async_styles($tag, $handle, $href, $media) {
     }
 
     if ('phosphor-icons' === $handle) {
-        $tag = '<link rel="preload" as="style" href="' . esc_url($href) . '" />' . "\n";
-        $tag .= '<link rel="stylesheet" id="' . esc_attr($handle) . '-css" href="' . esc_url($href) . '" media="all" />';
+        $tag = '<link rel="stylesheet" id="' . esc_attr($handle) . '-css" href="' . esc_url($href) . '" media="print" onload="this.onload=null;this.media=\'all\'" />' . "\n";
+        $tag .= '<noscript><link rel="stylesheet" href="' . esc_url($href) . '" /></noscript>' . "\n";
     }
 
     return $tag;

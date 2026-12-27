@@ -129,7 +129,7 @@ $price_html = $product->get_price_html();
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
                 
                 <!-- LEFT COLUMN: Info & Privileges -->
-                <div class="flex flex-col sp-fade-in z-20 justify-center">
+                <div class="flex flex-col z-20 justify-center">
                     
                     <!-- Breadcrumb (WooCommerce hooks handle this via woocommerce_before_main_content) -->
 
@@ -178,7 +178,7 @@ $price_html = $product->get_price_html();
                 </div>
 
                 <!-- RIGHT COLUMN: PRODUCT SHOWCASE GALLERY -->
-                <div class="sp-fade-in w-full flex flex-col justify-start relative lg:sticky lg:top-8" x-data="spGallery()" x-init="init()">
+                <div class="w-full flex flex-col justify-start relative lg:sticky lg:top-8" x-data="spGallery()" x-init="init()">
                     <?php
                     // Renders hooks if any are left
                     do_action( 'woocommerce_before_single_product_summary' );
@@ -211,7 +211,7 @@ $price_html = $product->get_price_html();
                                     <img src="<?php echo esc_url( $img_large ); ?>" 
                                          alt="<?php echo esc_attr( get_the_title() ); ?> - Ảnh <?php echo $img_index + 1; ?>" 
                                          class="sp-showcase-img"
-                                         loading="<?php echo $img_index === 0 ? 'eager' : 'lazy'; ?>" />
+                                         loading="<?php echo $img_index === 0 ? 'eager' : 'lazy'; ?>"<?php echo $img_index === 0 ? ' fetchpriority="high"' : ''; ?> />
                                 </div>
                             <?php endforeach; ?>
 
@@ -234,7 +234,7 @@ $price_html = $product->get_price_html();
                                         :class="active === <?php echo $thumb_index; ?> ? 'sp-thumb-active' : ''"
                                         @click="goTo(<?php echo $thumb_index; ?>)" 
                                         aria-label="Xem ảnh <?php echo $thumb_index + 1; ?>">
-                                    <?php echo wp_get_attachment_image( $thumb_id, 'thumbnail', false, array( 'class' => 'sp-thumb-img', 'alt' => ( get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) ?: get_the_title() . ' - ảnh ' . ( $thumb_index + 1 ) ) ) ); ?>
+                                    <?php echo wp_get_attachment_image( $thumb_id, 'thumbnail', false, array( 'class' => 'sp-thumb-img', 'loading' => 'lazy', 'decoding' => 'async', 'fetchpriority' => 'low', 'alt' => ( get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) ?: get_the_title() . ' - ảnh ' . ( $thumb_index + 1 ) ) ) ); ?>
                                 </button>
                             <?php endforeach; ?>
                         </div>
@@ -624,20 +624,6 @@ $price_html = $product->get_price_html();
     </div>
 
 </div>
-
-<!-- Fade-in Animation Script -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    var fadeEls = document.querySelectorAll('.sp-fade-in');
-    fadeEls.forEach(function(el, index) {
-        setTimeout(function() {
-            el.classList.add('visible');
-            // Dispatch custom event so Swiper can init after visibility
-            try { el.dispatchEvent(new Event('sp-visible')); } catch(e) {}
-        }, index * 200);
-    });
-});
-</script>
 
 <?php do_action( 'woocommerce_after_single_product' ); ?>
 

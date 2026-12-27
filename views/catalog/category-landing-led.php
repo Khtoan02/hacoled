@@ -733,7 +733,7 @@ $solutions_data = [
                 <div class="relative w-full aspect-[2481/1222] max-h-[420px] lg:max-h-[460px] rounded-2xl overflow-hidden border border-slate-200/90 shadow-md group cursor-pointer bg-slate-950"
                      onclick="openImageLightbox('<?php echo esc_url($sol['scene_img']); ?>', '<?php echo esc_js($sol['title']); ?>', 'Ảnh phối cảnh và sơ đồ thiết bị đồng bộ HacoLED')">
                   
-                  <img src="<?php echo esc_url($sol['scene_img']); ?>" 
+                  <img src="<?php echo esc_url($sol['scene_img']); ?>" loading="lazy" decoding="async" 
                        alt="<?php echo esc_attr($sol['title']); ?>" 
                        class="w-full h-full object-contain mx-auto group-hover:scale-[1.008] transition-transform duration-500" />
 

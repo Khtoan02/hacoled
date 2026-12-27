@@ -162,7 +162,7 @@ if ($popular_posts_query->have_posts()) {
               <!-- Left: Big image -->
               <div class="md:col-span-7 relative min-h-[240px] md:min-h-[360px] overflow-hidden bg-slate-50">
                 <?php if (!empty($featured_post['thumbnail'])): ?>
-                  <img src="<?php echo esc_url($featured_post['thumbnail']); ?>" 
+                  <img src="<?php echo esc_url($featured_post['thumbnail']); ?>" fetchpriority="high" 
                        alt="<?php echo esc_attr($featured_post['title']); ?>" 
                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-103" />
                 <?php else: ?>

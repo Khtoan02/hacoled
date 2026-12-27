@@ -202,15 +202,15 @@ $latest_articles = $latest_articles ?? [];
           <p class="text-sm font-bold text-slate-800">389+ công trình đã bàn giao cho cơ quan, doanh nghiệp</p>
         </div>
         <div class="w-full md:w-auto flex flex-wrap items-center justify-center md:justify-end gap-6 md:gap-8">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/viettel-logo.svg" alt="Viettel"
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/viettel-logo.svg" loading="lazy" alt="Viettel"
             class="h-6 md:h-8 object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/samsung-logo.svg" alt="Samsung"
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/samsung-logo.svg" loading="lazy" alt="Samsung"
             class="h-5 md:h-6 object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/vingroup-logo.svg" alt="Vingroup"
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/vingroup-logo.svg" loading="lazy" alt="Vingroup"
             class="h-6 md:h-8 object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/fpt-logo.svg" alt="FPT"
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/fpt-logo.svg" loading="lazy" alt="FPT"
             class="h-5 md:h-7 object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/evn-logo.svg" alt="EVN"
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/evn-logo.svg" loading="lazy" alt="EVN"
             class="h-6 md:h-8 object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
         </div>
       </div>
@@ -507,7 +507,7 @@ $latest_articles = $latest_articles ?? [];
             <a href="<?php echo esc_url($article['url']); ?>"
               class="group bg-white rounded-2xl border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_40px_rgba(0,0,0,0.08)] transition-all duration-500 p-3 flex flex-col justify-start">
               <div class="relative w-full aspect-[4/3] rounded-[14px] overflow-hidden mb-5">
-                <img src="<?php echo esc_url($thumbnail); ?>" alt="<?php echo esc_attr($article['title']); ?>"
+                <img src="<?php echo esc_url($thumbnail); ?>" alt="<?php echo esc_attr($article['title']); ?>" loading="lazy" decoding="async"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                 <div
                   class="absolute top-3 left-3 bg-[#D90429] text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-widest shadow-sm z-10">

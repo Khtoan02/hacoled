@@ -118,7 +118,7 @@ $featured_projects = $featured_projects ?? [];
             <?php foreach ($navigation_categories as $category): ?>
                 <a href="<?php echo esc_url($category['url']); ?>"
                   class="flex-shrink-0 flex items-center gap-3 px-4 py-2.5 rounded-2xl border bg-white text-slate-700 border-slate-100 hover:border-slate-300 hover:shadow-md transition-all duration-200 shadow-sm">
-                  <img src="<?php echo esc_url($category['image']); ?>" alt="<?php echo esc_attr($category['name']); ?>"
+                  <img src="<?php echo esc_url($category['image']); ?>" loading="lazy" decoding="async" alt="<?php echo esc_attr($category['name']); ?>"
                     class="w-8 h-8 rounded-lg object-cover bg-slate-50" />
                   <span class="text-xs md:text-sm font-bold tracking-tight"><?php echo esc_html($category['name']); ?></span>
                 </a>
@@ -290,7 +290,7 @@ $featured_projects = $featured_projects ?? [];
                     <div class="flex items-center gap-3 group">
                       <a href="<?php echo esc_url($project['url']); ?>"
                         class="w-14 h-10 rounded overflow-hidden flex-shrink-0 bg-gray-50">
-                        <?php if ($project['thumbnail']): ?><img src="<?php echo esc_url($project['thumbnail']); ?>" alt=""
+                        <?php if ($project['thumbnail']): ?><img src="<?php echo esc_url($project['thumbnail']); ?>" alt="" loading="lazy" decoding="async"
                               class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"><?php endif; ?>
                       </a>
                       <div class="min-w-0 flex-1">

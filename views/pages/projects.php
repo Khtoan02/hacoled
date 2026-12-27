@@ -94,7 +94,7 @@ $this->renderHeader($header_type ?? 'default');
             <!-- Thumbnail Cover -->
             <div class="aspect-[16/10] relative overflow-hidden bg-slate-900 border-b border-white/5">
               <?php if (!empty($project['thumbnail'])): ?>
-                <img src="<?php echo esc_url($project['thumbnail']); ?>" alt="<?php echo esc_attr($project['title']); ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                <img src="<?php echo esc_url($project['thumbnail']); ?>" loading="lazy" decoding="async" alt="<?php echo esc_attr($project['title']); ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
               <?php else: ?>
                 <div class="absolute inset-0 bg-gradient-to-br from-slate-900 to-primary flex items-center justify-center">
                   <i class="ph-bold ph-sketch-logo text-slate-800 text-6xl"></i>

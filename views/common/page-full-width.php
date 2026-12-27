@@ -28,7 +28,7 @@ $this->renderHeader($header_type ?? 'default');
 
     <?php if (!empty($page['thumbnail'])) : ?>
         <div class="mx-auto -mb-10 max-w-[1440px] px-4 pt-10 lg:px-8">
-            <img src="<?php echo esc_url($page['thumbnail']); ?>" alt="<?php echo esc_attr($page['title']); ?>" class="max-h-[680px] w-full rounded-3xl object-cover shadow-xl">
+            <img src="<?php echo esc_url($page['thumbnail']); ?>" fetchpriority="high" alt="<?php echo esc_attr($page['title']); ?>" class="max-h-[680px] w-full rounded-3xl object-cover shadow-xl">
         </div>
     <?php endif; ?>
 

@@ -26,7 +26,7 @@ $footer_logo = get_template_directory_uri() . '/assets/images/hacoled-logo.webp'
                style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/images/dongson-optimized.webp'); ?>'); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%);"></div>
           <a class="relative z-10 inline-block" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php echo esc_attr(get_bloginfo('name')); ?>">
             <img class="w-[220px] max-w-full h-auto object-contain transition-all duration-300 hover:scale-[1.02] rounded" 
-                 src="<?php echo esc_url($footer_logo); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>"
+                 loading="lazy" src="<?php echo esc_url($footer_logo); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>"
                  width="220" height="52" />
           </a>
         </div>
@@ -228,7 +228,7 @@ $footer_logo = get_template_directory_uri() . '/assets/images/hacoled-logo.webp'
           <a class="inline-block hover:opacity-85 transition-opacity" 
              href="https://www.dmca.com/Protection/Status.aspx?ID=4a1eb724-aeb4-4217-a7c4-a41a8aa95f1b&amp;refurl=https://hacoled.com/" 
              target="_blank" rel="nofollow noopener noreferrer">
-            <img class="h-9 w-auto" src="<?php echo get_template_directory_uri(); ?>/assets/images/dmca-badge.png" alt="DMCA.com Protection Status" />
+            <img class="h-9 w-auto" loading="lazy" src="<?php echo get_template_directory_uri(); ?>/assets/images/dmca-badge.png" alt="DMCA.com Protection Status" />
           </a>
         </div>
       </div>

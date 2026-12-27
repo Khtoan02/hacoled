@@ -29,7 +29,7 @@ if ( !$projects_query->have_posts() ) {
                     <a href="<?php the_permalink(); ?>" class="w-14 h-10 rounded overflow-hidden flex-shrink-0 bg-gray-50">
                         <?php 
                         if ( has_post_thumbnail() ) {
-                            the_post_thumbnail( 'thumbnail', array( 'class' => 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-110' ) );
+                            the_post_thumbnail( 'thumbnail', array( 'class' => 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-110', 'loading' => 'lazy', 'decoding' => 'async' ) );
                         } else {
                             echo '<div class="w-full h-full bg-slate-50 flex items-center justify-center"><i class="ph-bold ph-image text-slate-350 text-sm"></i></div>';
                         }

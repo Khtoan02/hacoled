@@ -51,7 +51,7 @@ $this->renderHeader($header_type ?? 'default');
         <!-- Featured Image -->
         <?php if (!empty($post['thumbnail'])): ?>
           <div class="w-full h-64 md:h-[380px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm group">
-            <img src="<?php echo esc_url($post['thumbnail']); ?>" alt="<?php echo esc_attr($post['title']); ?>" class="w-full h-full object-cover group-hover:scale-101 transition-transform duration-500">
+            <img src="<?php echo esc_url($post['thumbnail']); ?>" fetchpriority="high" alt="<?php echo esc_attr($post['title']); ?>" class="w-full h-full object-cover group-hover:scale-101 transition-transform duration-500">
           </div>
         <?php endif; ?>
 
