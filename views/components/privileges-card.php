@@ -39,8 +39,8 @@ $class         = $args['class'] ?? '';
 
     <!-- Trống đồng Đông Sơn image pattern (header brand asset) -->
     <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
-        <div class="w-[440px] h-[440px] md:w-[540px] md:h-[540px] bg-no-repeat bg-center bg-contain opacity-20"
-             style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/images/dongson-optimized.webp'); ?>'); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%);"></div>
+        <div class="ds-bg w-[440px] h-[440px] md:w-[540px] md:h-[540px] bg-no-repeat bg-center bg-contain opacity-20"
+             style="background-image: var(--ds); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%);"></div>
     </div>
 
     <!-- Base background gradient -->

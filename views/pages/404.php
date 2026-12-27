@@ -13,8 +13,8 @@ $this->renderHeader($header_type ?? 'default');
     <!-- Trống Đồng in a stylish shape badge -->
     <div class="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6 flex items-center justify-center rounded-3xl bg-red-50 border border-red-100/80 shadow-sm overflow-hidden group">
       <!-- Dong Son drum pattern inside the shape -->
-      <div class="absolute inset-0 bg-no-repeat bg-center bg-contain opacity-25 transition-transform duration-700 group-hover:scale-110"
-           style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/images/dongson-optimized.webp'); ?>'); filter: invert(20%) sepia(85%) saturate(3000%) hue-rotate(345deg) brightness(85%);"></div>
+      <div class="ds-bg absolute inset-0 bg-no-repeat bg-center bg-contain opacity-25 transition-transform duration-700 group-hover:scale-110"
+           style="background-image: var(--ds); filter: invert(20%) sepia(85%) saturate(3000%) hue-rotate(345deg) brightness(85%);"></div>
       
       <!-- 404 Badge Text -->
       <span class="relative z-10 text-2xl sm:text-3xl font-black text-[#D90429] tracking-tight">404</span>

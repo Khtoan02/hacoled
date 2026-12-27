@@ -1130,8 +1130,8 @@ function haco_render_product_slides($categories) {
                         <div class="lg:order-2 relative overflow-hidden rounded-[24px] lg:rounded-[28px] px-6 py-7 sm:px-8 sm:py-8 lg:px-8 lg:py-7 xl:px-9 xl:py-8 flex flex-col justify-between bg-gradient-to-br from-[#b41018] via-[#8b080e] to-[#5d0307] shadow-[0_22px_55px_-28px_rgba(126,7,13,0.8)] border border-[#79080d]">
 
                             <!-- Dong Son Drum Watermark -->
-                            <div class="absolute top-1/2 -translate-y-1/2 right-[-130px] w-[520px] h-[520px] lg:w-[620px] lg:h-[620px] bg-no-repeat bg-contain bg-center pointer-events-none mix-blend-screen opacity-[0.13] z-0"
-                                 style="background-image: url('<?php echo get_template_directory_uri(); ?>/assets/images/dongson-optimized.webp'); filter: invert(80%) sepia(30%) saturate(1400%) hue-rotate(345deg) brightness(110%);">
+                            <div class="ds-bg absolute top-1/2 -translate-y-1/2 right-[-130px] w-[520px] h-[520px] lg:w-[620px] lg:h-[620px] bg-no-repeat bg-contain bg-center pointer-events-none mix-blend-screen opacity-[0.13] z-0"
+                                 style="background-image: var(--ds); filter: invert(80%) sepia(30%) saturate(1400%) hue-rotate(345deg) brightness(110%);">
                             </div>
 
                             <!-- Ambient Glow Accents -->
@@ -1736,8 +1736,8 @@ function haco_render_product_slides($categories) {
           <div class="glow-gold top-1/2 -translate-y-1/2 -right-20 opacity-30 z-0"></div>
           
           <!-- Dong Son Drum watermark background -->
-          <div class="absolute -right-[20%] -bottom-[35%] w-[1000px] h-[1000px] bg-no-repeat bg-contain bg-center pointer-events-none mix-blend-screen opacity-[0.15] z-0" 
-               style="background-image: url('<?php echo get_template_directory_uri(); ?>/assets/images/dongson-optimized.webp'); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%);">
+          <div class="ds-bg absolute -right-[20%] -bottom-[35%] w-[1000px] h-[1000px] bg-no-repeat bg-contain bg-center pointer-events-none mix-blend-screen opacity-[0.15] z-0" 
+               style="background-image: var(--ds); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%);">
           </div>
           
           <div class="relative z-10">
@@ -1961,8 +1961,8 @@ function haco_render_product_slides($categories) {
                             <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-brand-red/10 blur-[100px] z-0"></div>
 
                     <!-- Dong Son Drum watermark background -->
-                            <div class="absolute -right-[30%] -bottom-[30%] w-[800px] h-[800px] bg-no-repeat bg-contain bg-center pointer-events-none mix-blend-screen opacity-[0.15] z-0" 
-                                 style="background-image: url('<?php echo get_template_directory_uri(); ?>/assets/images/dongson-optimized.webp'); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%);">
+                            <div class="ds-bg absolute -right-[30%] -bottom-[30%] w-[800px] h-[800px] bg-no-repeat bg-contain bg-center pointer-events-none mix-blend-screen opacity-[0.15] z-0" 
+                                 style="background-image: var(--ds); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%);">
                             </div>
                             <div class="relative z-10 flex flex-col items-start text-left">
                                 <!-- Accent micro-badge -->

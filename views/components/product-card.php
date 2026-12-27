@@ -37,8 +37,8 @@ $in_stock     = true; // placeholder
     <div class="pc-media">
       <div class="pc-media-inner">
           <!-- Họa tiết trống đồng mờ nhạt phía sau sản phẩm -->
-          <div class="pc-drum" 
-               style="background-image: url('<?php echo get_template_directory_uri(); ?>/assets/images/dongson-optimized.webp'); background-repeat: no-repeat; background-position: center; background-size: contain; filter: url(#to-gold-light);">
+          <div class="ds-bg pc-drum" 
+               style="background-image: var(--ds); background-repeat: no-repeat; background-position: center; background-size: contain; filter: url(#to-gold-light);">
           </div>
         
         <!-- Wrapper cho Ảnh và Tag -->

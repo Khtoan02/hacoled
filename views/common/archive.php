@@ -75,8 +75,8 @@ if ($popular_posts_query->have_posts()) {
 
       <!-- Trống đồng Đông Sơn image pattern overlay (Gold metallic filter) -->
       <div class="absolute -right-20 -bottom-20 w-[450px] h-[450px] md:w-[580px] md:h-[580px] pointer-events-none z-0 overflow-hidden opacity-25">
-        <div class="w-full h-full bg-no-repeat bg-center bg-contain animate-[spin_120s_linear_infinite]"
-             style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/images/dongson-optimized.webp'); ?>'); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%);"></div>
+        <div class="ds-bg w-full h-full bg-no-repeat bg-center bg-contain animate-[spin_120s_linear_infinite]"
+             style="background-image: var(--ds); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%);"></div>
       </div>
 
       <!-- Base background gradient -->

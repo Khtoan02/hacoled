@@ -140,7 +140,7 @@ function hacoled_scripts() {
     }
 
     // Enqueue minified Phosphor Icons stylesheet
-    $icon_min = '/assets/css/phosphor-icons.min.css';
+    $icon_min = '/assets/css/phosphor-icons-rules.min.css'; // no @font-face: see tools/build_phosphor_home.py
     $icon_stylesheet = file_exists(get_template_directory() . $icon_min) ? $icon_min : '/assets/css/phosphor-icons.css';
     $icon_stylesheet_path = get_template_directory() . $icon_stylesheet;
 
@@ -547,6 +547,29 @@ function hacoled_async_styles($tag, $handle, $href, $media) {
 
     return $tag;
 }
+
+/**
+ * Decorative Đông Sơn drum pattern (116 KB, used by header, cards and footer via
+ * the --ds CSS variable). It is fetched only after the page has loaded, painted
+ * at opacity 0 and then faded in, so it never competes with the real content.
+ */
+add_action('wp_head', static function () {
+    echo '<style id="hacoled-ds-css">.ds-bg,.hdr-logo-ds{transition:opacity .6s ease}html:not(.ds-on) .ds-bg,html:not(.ds-on) .hdr-logo-ds{opacity:0!important}</style>' . "\n";
+}, 9);
+add_action('wp_footer', static function () {
+    $src = get_template_directory_uri() . '/assets/images/dongson-optimized.webp';
+    ?>
+<script id="hacoled-ds-js">(function(){var r=document.documentElement,u=<?php echo wp_json_encode($src); ?>;function go(){var i=new Image();i.onload=function(){r.style.setProperty('--ds','url("'+u+'")');setTimeout(function(){r.classList.add('ds-on')},150)};i.src=u}if(document.readyState==='complete'){go()}else{addEventListener('load',go)}})();</script>
+    <?php
+}, 99);
+
+/**
+ * WordPress prefetches a link only on mouse/touch down by default. "moderate"
+ * starts when the pointer rests on a link, so the next page opens sooner.
+ */
+add_filter('wp_speculation_rules_configuration', static function ($config) {
+    return is_array($config) ? ['mode' => 'prefetch', 'eagerness' => 'moderate'] : $config;
+});
 
 // Preload critical fonts on front page to shorten Critical Request Chains and prevent layout shifts (FOUT)
 function hacoled_preload_critical_fonts() {
