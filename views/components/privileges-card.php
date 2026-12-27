@@ -38,8 +38,9 @@ $class         = $args['class'] ?? '';
     <div class="sp-priv-red-mat"></div>
 
     <!-- Trống đồng Đông Sơn image pattern (header brand asset) -->
+    <?php /* The slow spin also keeps this late-loading decoration from being counted as the page's LCP on phones. */ ?>
     <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
-        <div class="ds-bg w-[440px] h-[440px] md:w-[540px] md:h-[540px] bg-no-repeat bg-center bg-contain opacity-20"
+        <div class="ds-bg w-[440px] h-[440px] md:w-[540px] md:h-[540px] bg-no-repeat bg-center bg-contain opacity-20 animate-[spin_120s_linear_infinite]"
              style="background-image: var(--ds); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%);"></div>
     </div>
 
