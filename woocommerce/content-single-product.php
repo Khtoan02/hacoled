@@ -527,7 +527,7 @@ $price_html = $product->get_price_html();
                                     ?>
                                     <div class="flex items-center gap-3 group">
                                         <a href="<?php the_permalink(); ?>" class="w-12 h-12 rounded-lg border border-gray-100 overflow-hidden flex-shrink-0 bg-gray-50">
-                                            <?php the_post_thumbnail( 'thumbnail', array( 'class' => 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-110' ) ); ?>
+                                            <?php the_post_thumbnail( 'thumbnail', array( 'class' => 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-110', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
                                         </a>
                                         <div class="min-w-0 flex-1">
                                             <a href="<?php the_permalink(); ?>" class="text-xs font-semibold text-gray-800 hover:text-[#D90429] transition-colors line-clamp-2 leading-tight">
@@ -574,7 +574,7 @@ $price_html = $product->get_price_html();
                                 ?>
                                 <div class="flex items-center gap-3 group">
                                     <a href="<?php the_permalink(); ?>" class="w-12 h-12 rounded-lg border border-gray-100 overflow-hidden flex-shrink-0 bg-gray-50">
-                                        <?php the_post_thumbnail( 'thumbnail', array( 'class' => 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-110' ) ); ?>
+                                        <?php the_post_thumbnail( 'thumbnail', array( 'class' => 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-110', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
                                     </a>
                                     <div class="min-w-0 flex-1">
                                         <a href="<?php the_permalink(); ?>" class="text-xs font-semibold text-gray-800 hover:text-[#D90429] transition-colors line-clamp-2 leading-tight">
