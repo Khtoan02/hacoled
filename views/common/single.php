@@ -42,7 +42,7 @@ $this->renderHeader($header_type ?? 'default');
             <span class="text-slate-350">•</span>
             <span><?php echo esc_html($post['date']); ?></span>
           </div>
-          <a href="<?php echo esc_url(get_post_type_archive_link('post') ?: home_url('/')); ?>" class="text-slate-500 hover:text-accent-red transition-colors flex items-center gap-1">
+          <a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>" class="text-slate-500 hover:text-accent-red transition-colors flex items-center gap-1">
             <i class="ph-bold ph-arrow-left text-[11px]"></i>
             <?php _e('Quay lại danh sách', 'hacoled'); ?>
           </a>
