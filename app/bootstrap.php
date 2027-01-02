@@ -20,6 +20,7 @@ require_once __DIR__ . '/Support/render-cache.php';
 require_once __DIR__ . '/Support/lead-manager.php';
 require_once __DIR__ . '/Support/landing-analytics.php';
 require_once __DIR__ . '/Support/lead-tracking.php';
+require_once __DIR__ . '/Support/facebook-pixel.php';
 require_once __DIR__ . '/Support/quick-quote.php';
 
 if (is_admin()) {
